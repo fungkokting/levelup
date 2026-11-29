@@ -122,6 +122,18 @@ body:not(.student) .so{display:none!important}
 .combo{font:700 14px Outfit,sans-serif;color:var(--acc)}
 .stars{font-size:34px;letter-spacing:4px;color:#f2a541}.stars .off{color:var(--line)}
 .mlab{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft)}.mlab.m3{background:var(--hi);color:light-dark(#fff,#08140f)}.mlab.m0{background:transparent;border:1px solid var(--line)}
+.dg{width:100%;height:auto;max-height:260px;display:block}
+.dg .ln{stroke:var(--ink);stroke-width:2;fill:none}.dg .ln.hi{stroke:var(--hi);stroke-width:3}.dg .ln.acc{stroke:var(--acc)}.dg .ln.dash{stroke-dasharray:5 4}
+.dg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.5}.dg .b2{fill:var(--soft);stroke:var(--line);stroke-width:1.5}.dg .f1{fill:color-mix(in srgb,var(--hi) 55%,transparent);stroke:var(--hi);stroke-width:1.5}.dg .f2{fill:color-mix(in srgb,var(--acc) 45%,transparent);stroke:var(--acc);stroke-width:1.5}.dg .fi{fill:var(--ink)}
+.dg .tx{fill:var(--ink);font:13px "Nunito Sans",sans-serif}.dg .tx.b{font-weight:700}.dg .tx.big{font:700 24px Outfit,sans-serif}.dg .tx.acc{fill:var(--acc);font-weight:700}.dg .mu{fill:var(--mute);font:12px "Nunito Sans",sans-serif}
+.fig2{margin:0 0 14px;background:var(--bg);border-radius:14px;padding:12px}
+.bigidea{background:var(--soft);border-left:5px solid var(--hi);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:17px}
+ul.warn{margin:4px 0 14px;padding-left:20px}ul.warn li{margin:6px 0}ul.warn li::marker{content:"⚠ ";color:var(--acc)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.opt.sm2{min-height:40px;padding:6px 12px;margin:6px 0;font-size:15px}
+.plink{font-weight:700;color:var(--hi)}
+#lSub.reading>:not(#lBack):not(#lNote){display:none}
+#lNote h3{margin-top:18px}
 </style>
 </head>
 <body>
@@ -891,7 +903,7 @@ p_z_py:['拼音帮助我们读出汉字。','四个声调：ā á ǎ à。读的
 p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺。','“因为……所以”说原因和结果。'],
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
-const APPV='2026.11.28',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const APPV='2026.11.29',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const SEC_SUBS=['Math','English','Biology','Chemistry','Chinese'],PRI_SUBS=['English','Math','Science','Chinese'];
 const subs=()=>S.stage==='P'?PRI_SUBS:SEC_SUBS,lvOpts=()=>S.stage==='P'?['Standard','Foundation']:['G1','G2','G3'],maxYr=()=>S.stage==='P'?6:4;
 const yrLabel=n=>(S.stage==='P'?'P':'Sec ')+n,kidYr=k=>(k.stage==='P'?'Primary '+k.sec:'Sec '+k.sec);
@@ -901,7 +913,7 @@ const ICON={today:'<path d="M5 12l4 4 10-10"/>',focus:'<circle cx="12" cy="13" r
 const TABS=[['today','Today'],['learn','Learn'],['focus','Focus'],['homework','Tasks'],['chinese','华文'],['rewards','Rewards'],['parent','Admin']];
 const SLOTS={s:'Student device 1',s2:'Student device 2',s3:'Student device 3',s4:'Student device 4',s5:'Student device 5',s6:'Student device 6',p1:'Parent device 1',p2:'Parent device 2',p3:'Parent device 3'};
 const PARENT_ONLY=new Set(['kidAdd','kidDel','rc','setup','pin','name','cap','lv','sec','rwAdd','rwDel','give','decl','note','restore']);
-const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[]});
+const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[],read:[]});
 const def=()=>defKid('S'),defG=()=>({pins:{},rcH:null,kids:{},order:[]});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -984,6 +996,7 @@ const R={
   sec:(S,a)=>{S.sec=Math.min(S.stage==='P'?6:4,Math.max(1,+a.v||1));return 'School year set to '+(S.stage==='P'?'P':'Sec ')+S.sec},
   qAdd:(S,a)=>{S.myq.push({id:a.qid,s:a.s,q:a.q,c:a.c,w:a.w,e:a.e});return 'Question saved to '+a.s+' → My own questions'},
   exAdd:(S,a)=>{S.exams.push({id:a.eid,n:a.n,dt:a.dt,s:a.s||''});return 'Test added'},
+  noteRead:(S,a)=>{S.read=S.read||[];if(S.read.includes(a.t))return '';S.read.push(a.t);return gainS(S,a.d,5,'notes read')},
   exDel:(S,a)=>{S.exams=S.exams.filter(x=>x.id!==a.eid);return ''},
   quiz:(S,a)=>{S.quiz.push({d:a.d,mode:a.mode,sub:a.sub,lv:a.lv,title:a.title,c:a.c,n:a.n,byT:a.byT,secs:a.secs});if(S.quiz.length>400)S.quiz.splice(0,S.quiz.length-400);
     for(const w of a.wrong||[])if(!S.mist.some(m=>m.id===w.id))S.mist.push(w);if(S.mist.length>150)S.mist.splice(0,S.mist.length-150);
@@ -1124,15 +1137,38 @@ function renderLearn(){const run=!!QZ,sub=!run&&cfg.ui.lsub;$('lRun').classList.
   $('lsT').textContent=sub;if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
   $('lsNote').textContent=LVN[L]>LVN[base]?`Challenge mode: ${L} is above your ${base} level. Correct answers earn 50% more XP.`:LVN[base]<(S.stage==='P'?2:3)?`Your ${sub} level is ${base}. Practise a higher level for bonus XP.`:`Your ${sub} level is ${base}.`;
   const tops=topicsFor(sub,L,sec);
-  $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':yrLabel(t[4])}</span><br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
+  $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':yrLabel(t[4])}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
     <span class="row" style="flex-wrap:nowrap;gap:6px">${NOTES[t[0]]?`<button class="ghost sm" data-note="${esc(t[0])}">Notes</button>`:''}<button class="sm" data-prac="${esc(t[0])}">Practise</button></span><div class="bar"><i style="width:${x?x.p:0}%"></i></div></div>`}).join('')||`<p class="muted">${sub==='Science'&&S.stage==='P'?'Primary Science starts in P3.':'No topics for this level and year.'}</p>`;
-  const nk=cfg.ui.lnote;$('lNote').classList.toggle('hidden',!(nk&&NOTES[nk]));if(nk&&NOTES[nk])$('lNote').innerHTML=`<h3>${esc(topicName(nk))} · notes</h3><ul class="notes">${NOTES[nk].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button data-prac="${esc(nk)}">Practise this topic</button><button class="ghost" id="noteClose">Close</button></div>`;
+  renderNote();
   $('lsHist').innerHTML=S.quiz.filter(r=>r.sub===sub).slice(-6).reverse().map(r=>`<li><span class="txt">${esc(r.title)}<br><span class="muted">${fmtD(r.d)}</span></span><b class="num">${r.c}/${r.n}</b></li>`).join('')||'<li class="muted">No results yet.</li>'}
+
+let NV=null;
+function openNote(k){NV={k,ex:GEN[k]?[norm(GEN[k](),k,'g'+uid())]:exFor(k)||[],show:[],qc:itemsFor(k,3),qa:[]};cfg.ui.lnote=k}
+function renderNote(){const k=cfg.ui.lnote,on=!!(k&&NOTES[k]);$('lNote').classList.toggle('hidden',!on);$('lSub').classList.toggle('reading',on);if(!on)return;
+  if(!NV||NV.k!==k)openNote(k);const x=NX[k]||{},read=(S.read||[]).includes(k),sub=topicSub(k),tp=TMAP[k];
+  const exHtml=NV.ex.map((it,i)=>`<div class="ex"><p class="qtext" style="font-size:17px">${esc(it.q)}</p>${it.type==='mcq'?`<p class="muted" style="margin:4px 0">${it.opts.map(o=>esc(o)).join(' · ')}</p>`:''}
+    ${NV.show[i]?`<div class="note" style="margin:8px 0 0"><b>Answer: ${esc(ansText(it))}</b><br>${esc(it.e)}</div>`:`<button class="ghost sm" data-exshow="${i}">Show the working</button>`}</div>`).join('');
+  const qcHtml=NV.qc.map((it,i)=>{const a=NV.qa[i],done=a!==undefined,ok=done&&isRight(it,a);
+    return `<div class="ex"><p style="margin:0 0 6px"><b>${i+1}.</b> ${esc(it.q)}</p>${it.type==='mcq'?it.opts.map((o,j)=>`<button class="opt sm2 ${done?(j===it.c?'right':j===a?'wrong':''):''}" data-nq="${i}|${j}" ${done?'disabled':''}>${esc(o)}</button>`).join('')
+      :(done?'':`<div class="row"><input id="nqn${i}" inputmode="decimal" placeholder="Answer"><button class="sm" data-nqnum="${i}">Check</button></div>`)}
+      ${done?`<p class="${ok?'':'late'}" style="margin:6px 0 0"><b>${ok?'Correct!':'Answer: '+esc(ansText(it))}</b> <span class="muted">${esc(it.e)}</span></p>`:''}</div>`}).join('');
+  const score=NV.qa.filter((a,i)=>a!==undefined&&isRight(NV.qc[i],a)).length,answered=NV.qa.filter(a=>a!==undefined).length;
+  $('lNote').innerHTML=`<p class="kick" style="margin:0">${esc(sub)} notes · ${tp?yrLabel(tp[4])+' onwards':''}</p><h2 style="margin:4px 0 10px">${esc(topicName(k))}</h2>
+    ${x.i?`<div class="bigidea"><b>Big idea</b><br>${esc(x.i)}</div>`:''}
+    ${x.d&&DIAG[x.d]?`<figure class="fig2">${DIAG[x.d]()}</figure>`:''}
+    <h3>Key ideas</h3><ol class="notes">${NOTES[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+    ${exHtml?`<h3>Worked examples${GEN[k]?' <button class="ghost sm" data-exnew="1">New example</button>':''}</h3>${exHtml}`:''}
+    ${x.m?`<h3>Watch out for</h3><ul class="warn">${x.m.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    ${qcHtml?`<h3>Quick check ${answered===NV.qc.length?`<span class="tag">${score}/${NV.qc.length}</span>`:''}</h3>${qcHtml}`:''}
+    ${x.p?`<p style="margin:14px 0"><a class="plink" href="${photoUrl(x.p)}" target="_blank" rel="noopener">See real photos: ${esc(x.p)} ↗</a></p>`:''}
+    <div class="row" style="margin-top:14px"><button data-prac="${esc(k)}">Practise 10 questions</button>${read?'<span class="tag">✓ Read</span>':'<button class="ghost" id="noteRead">Mark as read · +5 XP</button>'}<button class="ghost" id="noteClose">Close</button></div>`}
 
 
 /* ---------- Today page, family dashboard, badges ---------- */
 const BADGES=[
  ['q1','First quiz','Finish your first practice quiz',S=>[S.quiz.length,1]],
+ ['nr5','Note reader','Read the notes for 5 topics',S=>[(S.read||[]).length,5]],
+ ['nr20','Bookworm','Read the notes for 20 topics',S=>[(S.read||[]).length,20]],
  ['m4','Mission complete','Finish all four daily missions in one day',S=>[Object.values(S.log).filter(l=>l.bonus).length,1]],
  ['st3','3-day streak','Be active three days in a row',S=>[bestStreak(S),3]],
  ['hw5','On time ×5','Finish 5 homework tasks on or before the due date',S=>[S.hw.filter(h=>h.done&&h.done<=h.due).length,5]],
@@ -1208,6 +1244,156 @@ function celebrate(got){if(role==='parent'||!cur)return;cfg.ui.seen=cfg.ui.seen|
 function showCeleb(icon,t,d){$('celebIcon').textContent=icon;$('celebT').textContent=t;$('celebD').textContent=d;$('celeb').classList.remove('hidden')}
 async function recentCode(){const since=Date.now()-60*864e5;let u=te.encode(JSON.stringify(A.filter(a=>a.ts>=since||RG[a.type]))),z=!!window.CompressionStream;if(z)u=await pipe(u,new CompressionStream('gzip'));return (z?'LUz.':'LU1.')+await seal(u)}
 async function copyOut(txt,msg){try{if(!navigator.clipboard)throw 0;await navigator.clipboard.writeText(txt);toast(msg)}catch(e){$('cpTxt').value=txt;$('cpBox').classList.remove('hidden');try{$('cpTxt').select()}catch(_){}}}
+
+
+/* ---------- lesson extras: big idea (i), watch-outs (m), diagram key (d), photo search (p) ---------- */
+const NX={
+m_int:{i:'Negative numbers and the order of operations are the foundation of all algebra.',m:['Doing + before ×: 2 + 3 × 4 = 14, not 20.','Writing −3² = 9. Without brackets, −3² = −(3²) = −9; only (−3)² = 9.'],d:'numline'},
+m_frac:{i:'A fraction is a division: the whole is shared into equal parts.',m:['Adding tops and bottoms: 1/2 + 1/3 is not 2/5. Use a common denominator first.','Forgetting to simplify the final answer.'],d:'fracbar'},
+m_pct:{i:'Percentages compare everything out of 100, so prices, discounts and marks are easy to compare.',m:['Finding the discount but forgetting to subtract it to get the sale price.','Working out percentage change using the new value instead of the original.'],d:'grid100'},
+m_ratio:{i:'A ratio shows how a total is split; a rate shows how much per unit.',m:['Mixing units (cm with m) before simplifying.','Dividing by one part instead of the total number of parts.'],d:'barmodel'},
+m_alg:{i:'Algebra uses letters for numbers, so one rule works for every case.',m:['Adding unlike terms: 3x + 2y is not 5xy.','Forgetting to multiply the second term: 3(x + 4) = 3x + 12, not 3x + 4.'],d:'terms'},
+m_lin:{i:'An equation is a balance. Keep both sides equal and the unknown ends up on its own.',m:['Moving a term without changing its sign: x + 5 = 9 gives x = 4, not 14.','Dividing only part of one side.'],d:'balance'},
+m_mens:{i:'Perimeter goes around, area covers the inside, volume fills a solid.',m:['Using the diameter instead of the radius in πr².','Wrong units: area is in cm², volume in cm³.'],d:'shapes'},
+m_stat:{i:'An average sums up a whole set of data in one number.',m:['Finding the median without putting the data in order first.','Mixing up the range (spread) and the mean (average).'],d:'stat'},
+m_pyth:{i:"Pythagoras' theorem links the three sides of every right-angled triangle.",m:['Adding the squares when finding a shorter side (subtract instead).','Forgetting the square root at the end.'],d:'pyth'},
+m_grad:{i:'Gradient measures steepness: how much y changes for each step of 1 in x.',m:['Subtracting the coordinates in a different order on top and bottom.','Reading the y-intercept off the x-axis.'],d:'grad'},
+m_sim:{i:'Simultaneous equations find the one point where both conditions are true.',m:['Adding when you should subtract (look at the signs).','Finding x and forgetting to work out y.'],d:'sim'},
+m_prob:{i:'Probability measures how likely something is, from 0 (impossible) to 1 (certain).',m:['A probability bigger than 1 is always wrong.','Leaving some outcomes out of the total.'],d:'bag'},
+m_money:{i:'Everyday money maths: interest on savings, GST on purchases and pay for work.',m:['Giving only the interest when the question asks for the total amount.','Working out the 9% GST but not adding it to the price.']},
+m_trig:{i:'Trigonometry finds unknown sides and angles in right-angled triangles.',m:['Labelling opposite and adjacent from the wrong angle.','Calculator set to radians instead of degrees.'],d:'trig'},
+m_idx:{i:'Indices are shorthand for repeated multiplication; standard form tames very big and very small numbers.',m:['Multiplying indices when you should add: a² × a³ = a⁵, not a⁶.','45 × 10³ is not standard form; the front number must be from 1 to less than 10.']},
+m_quad:{i:'A quadratic has an x² term. Its graph is a U-shaped curve and it can have two solutions.',m:['Factorising before making the equation equal to 0.','Sign slips: (x − 3)(x + 2) = 0 gives x = 3 or x = −2.'],d:'quad'},
+e_tense:{i:'Tenses tell the reader when something happens.',m:['Switching tenses in the middle of a story for no reason.','"I lived here since 2015" should be "I have lived here since 2015".'],d:'timeline'},
+e_sva:{i:'The verb must match its subject: singular with singular, plural with plural.',m:['Matching the verb to the nearest noun instead of the real subject.','Treating "everyone" as plural.']},
+e_prep:{i:'Small words such as prepositions and connectors hold sentences together.',m:['Using "although" and "but" in the same sentence.','"Discuss about the plan" should be "discuss the plan".']},
+e_punct:{i:'Punctuation tells the reader how to read your sentence.',m:['"The dog wagged it\'s tail" should be "its tail".','Joining two full sentences with only a comma.']},
+e_vocab:{i:'A wide vocabulary makes your writing precise and your reading faster.',m:['Picking a fancy word that does not quite fit the meaning.','Guessing a word\'s meaning without reading the sentence around it.']},
+e_comp:{i:'Comprehension checks that you can find, explain and infer meaning from a text.',m:['Copying whole sentences instead of answering the question.','Giving your own opinion when the question asks what the writer says.']},
+e_edit:{i:'Editing means spotting and fixing grammar and spelling errors line by line.',m:['Changing a word that was already correct.','Missing errors in small words like a/an and is/are.']},
+e_synth:{i:'Synthesis rewrites sentences with a new structure but the same meaning.',m:['Changing the meaning while rewriting.','Keeping "but" after "although".']},
+sc_cell:{i:'Cells are the building blocks of every living thing.',m:['Saying animal cells have a cell wall.','Mixing up the cell membrane (controls entry) with the cell wall (support).'],d:'cell',p:'animal and plant cells under a microscope'},
+b_nut:{i:'Digestion breaks food down so the body can absorb it.',m:['Saying food is absorbed in the stomach (it is mostly the small intestine).','Calling bile an enzyme: it emulsifies fats but is not an enzyme.'],d:'gut',p:'human digestive system model'},
+b_photo:{i:'Plants make their own food using light energy.',m:['Saying plants get their food from the soil.','Leaving light and chlorophyll out of the equation.'],d:'leaf',p:'leaf stomata under a microscope'},
+b_diff:{i:'Substances move in and out of cells by diffusion and osmosis.',m:['Saying osmosis moves salt or sugar: it moves water.','Saying diffusion needs energy from the cell.'],d:'diff',p:'onion cells plasmolysis microscope'},
+b_enz:{i:'Enzymes speed up the chemical reactions that keep us alive.',m:['Saying enzymes are "killed": they are denatured (they were never alive).','Thinking a higher temperature always means a faster reaction.'],d:'lock'},
+b_trans:{i:'The circulatory system carries oxygen and food to every cell.',m:['Saying every artery carries oxygenated blood (the pulmonary artery does not).','Mixing up left and right: in diagrams, the heart is drawn as if you are facing the person.'],d:'heart',p:'human heart model chambers'},
+b_resp:{i:'Respiration releases energy from food in every living cell.',m:['Saying respiration is the same as breathing.','Forgetting that anaerobic respiration releases much less energy.'],p:'alveoli lungs model'},
+b_repro:{i:'Reproduction passes genes from parents to offspring.',m:['Mixing up pollination and fertilisation.','Writing the dominant allele in lower case.'],d:'punnett',p:'parts of a flower stamen carpel'},
+sc_lab:{i:'Safe, accurate measurement is the start of every good experiment.',m:['Reading the meniscus from above or below eye level.','Pointing a heated test tube at someone.'],p:'school science lab apparatus pipette burette'},
+sc_matter:{i:'All matter is made of tiny particles that are always moving.',m:['Saying particles in a solid do not move: they vibrate.','Saying gas particles get bigger when heated: they move faster.'],d:'particles',p:'ice water steam states of matter'},
+sc_sep:{i:'Choose a separation method by asking what is different about the substances.',m:['Using filtration to remove a dissolved solid.','Mixing up the residue (stays on the filter paper) and the filtrate (passes through).'],d:'filter',p:'filtration experiment laboratory'},
+c_atom:{i:'Atoms are made of protons, neutrons and electrons.',m:['Counting electrons in the nucleon number.','Mixing up proton number and nucleon number.'],d:'bohr',p:'Bohr model of the atom'},
+c_pt:{i:'The Periodic Table arranges the elements so you can predict how they behave.',m:['Mixing up groups (columns) and periods (rows).','Thinking halogens get more reactive going down the group.'],d:'ptable',p:'periodic table of elements'},
+c_bond:{i:'Atoms bond so that each gets a stable, full outer shell.',m:['Saying ionic bonds share electrons: they transfer them.','Saying solid sodium chloride conducts electricity.'],d:'ionic',p:'sodium chloride crystal'},
+c_mole:{i:'The mole lets chemists count particles by weighing them.',m:['Using one atom\'s mass instead of adding up the whole formula.','Forgetting to change cm³ into dm³ (divide by 1000).']},
+c_acid:{i:'Acids and alkalis react and cancel each other out.',m:['Thinking every salt is sodium chloride.','Mixing up the tests for hydrogen and oxygen.'],d:'ph',p:'universal indicator colour chart'},
+c_react:{i:'Reactions go faster when particles collide more often and with more energy.',m:['Saying a catalyst is used up.','Saying a catalyst gives more product: it only makes the reaction faster.'],d:'energy',p:'marble chips reacting with hydrochloric acid'},
+c_redox:{i:'A more reactive metal pushes a less reactive metal out of its compounds.',m:['Saying copper displaces zinc: it is the other way round.','Saying rusting needs only water.'],d:'react',p:'rusting iron nail experiment'},
+z_ci:{i:'词语是说话和写作的基础。',m:['只记英文意思，不会用在句子里。','意思相近的词语气可能不同：“骄傲”可以是 proud，也可以是 arrogant；“自豪”是好的意思。']},
+z_liang:{i:'量词把数字和名词连起来。',m:['什么都用“个”。','“一只书”“一本猫”都是错的：一本书、一只猫。']},
+z_py:{i:'拼音帮助我们读准字音。',m:['忘记标声调，或标在错的字母上。','j、q、x 后面的 ü 不写两点：xué，不写 xüé。'],d:'tones'},
+z_ju:{i:'完成句子前，要先懂整个句子的意思。',m:['只看空格前后一个字就选。','关联词不配对，例如“虽然……所以”。']},
+z_yd:{i:'阅读理解考你能不能找到、明白文章里的信息。',m:['不先看问题就读，浪费时间。','答案只写一两个字，不完整。']},
+z_cy:{i:'成语用很少的字表达丰富的意思。',m:['写错字或改了成语的字。','不懂意思就用，用错地方。']},
+p_wn:{i:'Every digit has a value that depends on its place.',m:['Reading 4 052 as "four hundred and fifty-two".','Rounding 345 to the nearest hundred as 400: look at the tens digit (4), so it is 300.'],d:'placevalue'},
+p_addsub:{i:'Add and subtract carefully, one column at a time.',m:['Forgetting the regrouped (carried) 1.','Taking the smaller digit from the bigger one in every column: 52 − 18 is 34, not 46.'],d:'column'},
+p_muldiv:{i:'Multiplication is repeated adding; division is sharing equally.',m:['Mixing up 7 × 8 = 56 and 6 × 9 = 54. Practise the tricky tables.','Forgetting the remainder.'],d:'array'},
+p_money:{i:'Money uses dollars and cents, so it works like decimals.',m:['Writing $3.5 instead of $3.50.','Lining up the digits on the right instead of lining up the decimal points.']},
+p_time:{i:'Time uses 60 minutes in an hour, not 100.',m:['Thinking 1 h 30 min is 1.30 h (it is 1.5 h).','Mixing up a.m. and p.m. around 12 noon.'],d:'clock'},
+p_meas:{i:'Length, mass and volume each have their own units.',m:['Multiplying when changing to a bigger unit (you should divide).','Thinking 1 kg = 100 g (it is 1000 g).']},
+p_frac:{i:'A fraction shows equal parts of a whole or a set.',m:['Parts that are not equal are not fractions.','Adding the denominators: 1/5 + 2/5 = 3/5, not 3/10.'],d:'fracbar'},
+p_area:{i:'Perimeter goes around a shape; area covers it.',m:['Adding only two sides for the perimeter.','Writing area in cm instead of cm².'],d:'areagrid'},
+p_angle:{i:'Angles measure turns, and some angle facts always add up to the same total.',m:['Reading the wrong scale on the protractor.','Forgetting that the angles in a triangle add up to 180°.'],d:'angles'},
+p_dec:{i:'Decimals show parts smaller than one.',m:['Thinking 0.25 is bigger than 0.3 because 25 is bigger than 3.','Not lining up the decimal points when adding.'],d:'decpv'},
+p_pct:{i:'Percent means out of 100.',m:['Finding the discount but not the new price.','Writing one half as 0.5% (it is 50%).'],d:'grid100'},
+p_avg:{i:'The average shares the total equally among all the items.',m:['Dividing by the wrong number of items.','Forgetting to find the total first.'],d:'stat'},
+p_ratio:{i:'A ratio compares quantities using equal-sized units.',m:['Writing the ratio in the wrong order.','Dividing by one part instead of the total number of units.'],d:'barmodel'},
+p_speed:{i:'Speed tells how far something travels in each unit of time.',m:['Using minutes when the speed is in km/h.','Multiplying when you should divide.']},
+p_alg:{i:'In algebra, a letter stands for an unknown number.',m:['Reading 2n as 2 + n (it means 2 × n).','Writing 3a + 2b = 5ab.']},
+p_e_gram:{i:'Grammar rules help us write clear sentences.',m:['"He go to school" should be "He goes to school".','"a apple" should be "an apple".']},
+p_e_vocab:{i:'Knowing more words helps you understand and describe things better.',m:['Using the same word, like "nice", again and again.','Mixing up words that sound alike: there and their.']},
+p_e_punct:{i:'Punctuation marks show where sentences start, pause and end.',m:['Forgetting the full stop.','No capital letter for names like Siti or Singapore.']},
+p_e_comp:{i:'Read carefully to find what the story says and what it means.',m:['Answering from your own ideas instead of the passage.','Leaving out the reason in a "why" answer.']},
+p_e_synth:{i:'Join or change sentences without changing what they mean.',m:['Repeating the subject: "Mei likes to sing and Mei dance."','Using "which" for people (use "who").']},
+p_s_div:{i:'Living things can be sorted into groups by what they have in common.',m:['Saying mushrooms are plants (they are fungi).','Saying whales and dolphins are fish (they are mammals).'],d:'groups',p:'classification of living things plants animals fungi'},
+p_s_mat:{i:'We choose materials because of their properties.',m:['Mixing up "strong" and "hard".','Saying plastic is a good conductor of heat.'],p:'everyday materials and their properties'},
+p_s_mag:{i:'Magnets attract some metals and push or pull other magnets.',m:['Saying all metals are magnetic (aluminium and copper are not).','Saying like poles attract.'],d:'magnet',p:'bar magnet iron filings'},
+p_s_cyc:{i:'Living things go through stages as they grow and reproduce.',m:['Mixing up the order of the stages.','Saying seeds need light to germinate.'],d:'cycle',p:'butterfly life cycle'},
+p_s_plant:{i:'Each part of a plant has a job that keeps it alive.',m:['Saying plants take in food through their roots.','Mixing up the water-carrying and food-carrying tubes.'],d:'plant',p:'parts of a flowering plant'},
+p_s_matter:{i:'Everything that has mass and takes up space is matter.',m:['Saying air is not matter.','Saying gases have a fixed shape.'],d:'particles',p:'solid liquid gas examples'},
+p_s_light:{i:'We see things because light travels from them into our eyes.',m:['Saying our eyes give out light.','Saying transparent objects make dark shadows.'],d:'shadow',p:'shadow formation torch experiment'},
+p_s_heat:{i:'Heat is energy that flows from hotter places to colder places.',m:['Saying "cold flows" into things.','Mixing up heat and temperature.'],d:'heat',p:'laboratory thermometer'},
+p_s_human:{i:'The body\'s systems work together to keep us alive.',m:['Saying digestion starts in the stomach (it starts in the mouth).','Saying the heart cleans the blood (it pumps it).'],d:'gut',p:'human body systems model'},
+p_s_water:{i:'Water moves round and round between the sea, the sky and the land.',m:['Saying water on a cold glass leaked through it.','Saying clouds are water vapour (they are tiny droplets).'],d:'water',p:'water cycle'},
+p_s_elec:{i:'Electricity flows only around a complete circuit.',m:['Thinking a bulb lights with one wire.','Saying plastic conducts electricity.'],d:'circuit',p:'simple circuit with battery and bulb'},
+p_s_force:{i:'Forces are pushes and pulls that change how things move.',m:['Saying friction only happens on rough surfaces.','Forgetting gravity acts on objects even when they are not falling.'],p:'friction in everyday life'},
+p_s_env:{i:'Living things depend on each other for food.',m:['Drawing food-chain arrows the wrong way: arrows point to the eater.','Saying the Sun is a producer (plants are).'],d:'chain',p:'Singapore mangrove food chain'},
+p_z_ci:{i:'认识更多词语，说话和写作会更好。',m:['只会读，不会用。','写错笔画。']},
+p_z_liang:{i:'数字和东西之间要用量词。',m:['一只书 ✗ → 一本书 ✓','一个笔 → 一支笔 更好'] },
+p_z_py:{i:'拼音帮我们读出汉字。',m:['不标声调。','把 b 和 d、p 和 q 弄混。'],d:'tones'},
+p_z_ju:{i:'句子要通顺，意思要对。',m:['选的词和句子的意思不配。','没有把整个句子读完。']},
+p_z_yd:{i:'慢慢读，在文章里找答案。',m:['答案不完整。','没有在文章里找根据。']}};
+
+/* ---------- diagrams drawn as SVG (theme colours come from page CSS) ---------- */
+const dS=(w,h,label,body)=>`<svg class="dg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fi"/></marker></defs>${body}</svg>`;
+const dT=(x,y,t,c='tx',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
+const dL=(x1,y1,x2,y2,c='ln',arr)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${arr?' marker-end="url(#ar)"':''}/>`;
+const dR=(x,y,w,h,c='bx',r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
+const dC=(x,y,r,c='bx')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const dBoxes=(labels,y0=14,lab='Flow')=>dS(360,y0+labels.length*44,lab,labels.map((l,i)=>dR(70,y0+i*44,220,30,i%2?'bx':'b2')+dT(180,y0+i*44+20,l)+(i<labels.length-1?dL(180,y0+i*44+30,180,y0+i*44+43,'ln',1):'')).join(''));
+const DIAG={
+numline:()=>dS(360,110,'Number line',dL(20,60,340,60)+[...Array(11)].map((_,i)=>dL(30+i*30,54,30+i*30,66)+dT(30+i*30,84,i-5===0?'0':(i<5?'−':'')+Math.abs(i-5))).join('')+`<path d="M120 50 Q195 10 270 50" class="ln hi" marker-end="url(#ar)"/>`+dT(195,22,'−2 + 5 = 3','tx b')+dT(180,104,'Left is smaller, right is bigger','mu')),
+fracbar:()=>dS(360,150,'Fraction bars',[0,1,2,3].map(i=>dR(30+i*75,20,75,34,i<3?'f1':'bx',0)).join('')+dT(330,43,'3/4','tx b','start')+[...Array(8)].map((_,i)=>dR(30+i*37.5,74,37.5,34,i<6?'f2':'bx',0)).join('')+dT(330,97,'6/8','tx b','start')+dT(180,135,'3/4 = 6/8: the same amount, cut into more pieces','mu')),
+grid100:()=>dS(360,180,'Hundred grid',[...Array(100)].map((_,i)=>dR(20+(i%10)*15,10+Math.floor(i/10)*15,14,14,i<25?'f1':'bx',2)).join('')+dT(250,70,'25 out of 100','tx b')+dT(250,94,'= 25%','tx b')+dT(250,118,'= 1/4 = 0.25','mu')),
+barmodel:()=>dS(360,130,'Bar model',dT(40,40,'Ali','tx','end')+[0,1].map(i=>dR(50+i*50,22,50,28,'f1',0)).join('')+dT(40,82,'Ben','tx','end')+[0,1,2].map(i=>dR(50+i*50,64,50,28,'f2',0)).join('')+`<path d="M210 22 L220 22 L220 92 L210 92" class="ln"/>`+dT(230,62,'5 units = 40','tx','start')+dT(230,82,'1 unit = 8','tx b','start')+dT(180,120,'Ratio 2 : 3 → Ali 16, Ben 24','mu')),
+terms:()=>dS(360,120,'Like terms',[['3x','f1'],['+ 2y','f2'],['− x','f1'],['+ 4y','f2']].map(([t,c],i)=>dR(20+i*82,18,72,34,c)+dT(56+i*82,41,t,'tx b')).join('')+dL(180,60,180,78,'ln',1)+dR(100,82,160,32,'bx')+dT(180,104,'2x + 6y','tx b')),
+balance:()=>dS(360,170,'Balance',`<path d="M180 40 L160 150 L200 150 Z" class="b2"/>`+dL(50,40,310,40)+dR(40,40,110,40,'f1')+dT(95,66,'3x + 5','tx b')+dR(210,40,110,40,'f2')+dT(265,66,'20','tx b')+dT(180,166,'Do the same to both sides: −5, then ÷3 → x = 5','mu')),
+shapes:()=>dS(360,170,'Shapes',dR(15,30,100,70,'f1',0)+dT(65,120,'l × b','tx b')+`<path d="M140 100 L240 100 L190 30 Z" class="b2"/>`+dL(190,30,190,100,'ln dash')+dT(190,120,'½ × b × h','tx b')+dC(305,65,40,'f2')+dL(305,65,345,65)+dT(325,58,'r')+dT(305,120,'πr²','tx b')+dT(180,155,'Area is in square units: cm², m²','mu')),
+stat:()=>dS(360,170,'Bar chart with mean',[4,7,5,8,6].map((v,i)=>dR(40+i*56,140-v*14,40,v*14,'f1',2)+dT(60+i*56,156,v)).join('')+dL(30,140-6*14,330,140-6*14,'ln acc dash')+dT(335,140-6*14-4,'mean 6','tx b','end')+dL(30,140,330,140)),
+pyth:()=>dS(360,170,'Right-angled triangle',`<path d="M60 140 L240 140 L240 30 Z" class="b2"/>`+dR(226,126,14,14,'ln',0)+dT(150,160,'a')+dT(256,90,'b','tx','start')+dT(140,78,'c (hypotenuse)','tx b','end')+dT(300,150,'a² + b² = c²','tx b')),
+grad:()=>dS(360,190,'Gradient',dL(30,160,340,160)+dL(60,180,60,10)+dL(70,150,300,30,'ln hi')+`<path d="M110 129 L230 129 L230 66" class="ln acc dash"/>`+dT(170,146,'run','tx b')+dT(240,100,'rise','tx b','start')+dT(250,180,'gradient = rise ÷ run','tx b')),
+sim:()=>dS(360,190,'Two lines meet',dL(30,170,340,170)+dL(50,185,50,10)+dL(60,40,320,160,'ln hi')+dL(60,160,320,40,'ln acc')+dC(190,100,6,'fi')+dT(190,128,'(x, y) = the solution','tx b')),
+bag:()=>dS(360,150,'Bag of balls',`<path d="M60 40 Q50 140 130 140 Q210 140 200 40 Z" class="b2"/>`+[[90,80,'f2'],[120,105,'f2'],[150,80,'f2'],[105,120,'f1'],[160,112,'f1']].map(([x,y,c])=>dC(x,y,14,c)).join('')+dT(280,70,'3 orange, 2 green','tx','middle')+dT(280,96,'P(orange) = 3/5','tx b')),
+trig:()=>dS(360,190,'Trig ratios',`<path d="M40 150 L250 150 L250 40 Z" class="b2"/>`+dR(236,136,14,14,'ln',0)+dT(80,142,'θ','tx b')+dT(145,170,'adjacent')+dT(258,100,'opposite','tx','start')+dT(130,84,'hypotenuse','tx','end')+dT(300,30,'SOH CAH TOA','tx b')),
+quad:()=>dS(360,190,'Quadratic graph',dL(20,130,340,130)+dL(180,165,180,10)+`<path d="M70 20 Q180 250 290 20" class="ln hi"/>`+dC(110,130,5,'fi')+dC(250,130,5,'fi')+dT(110,150,'x = p')+dT(250,150,'x = q')+dT(180,182,'Roots: where the curve crosses the x-axis','mu')),
+timeline:()=>dS(360,120,'Timeline',dL(20,60,340,60,'ln',1)+[[70,'Past','walked'],[180,'Now','walk / is walking'],[290,'Future','will walk']].map(([x,a,b])=>dC(x,60,7,'fi')+dT(x,40,a,'tx b')+dT(x,86,b,'mu')).join('')),
+cell:()=>dS(360,190,'Animal and plant cell',`<ellipse cx="90" cy="90" rx="70" ry="55" class="b2"/>`+dC(80,85,18,'f2')+dT(90,170,'Animal cell','tx b')+dR(200,30,140,120,'ln',4)+dR(208,38,124,104,'b2',4)+dR(240,60,70,60,'bx',20)+dC(225,55,9,'f2')+[[322,60],[318,125],[215,125]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="5" class="f1"/>`).join('')+dT(270,170,'Plant cell','tx b')+dT(80,124,'nucleus','mu')+dT(275,94,'vacuole','mu')+dT(330,22,'cell wall','mu','end')),
+gut:()=>dBoxes(['Mouth: teeth & saliva','Oesophagus (gullet)','Stomach: acid & protease','Small intestine: absorbs food','Large intestine: absorbs water'],10,'Digestive system'),
+leaf:()=>dS(360,190,'Photosynthesis',`<path d="M110 150 Q60 40 200 30 Q260 120 110 150 Z" class="f1"/>`+dL(110,150,195,40,'ln')+dL(40,30,110,70,'ln acc',1)+dT(40,22,'light','tx b')+dL(20,110,95,105,'ln',1)+dT(20,128,'CO₂ in','tx','start')+dL(150,185,150,140,'ln',1)+dT(160,182,'water from roots','tx','start')+dL(220,90,300,70,'ln',1)+dT(305,66,'O₂ out','tx','start')+dT(250,140,'glucose made','tx b','start')),
+diff:()=>dS(360,170,'Diffusion',dL(180,20,180,150,'ln dash')+[...Array(14)].map((_,i)=>dC(30+(i*37)%130,30+(i*53)%110,6,'f1')).join('')+[...Array(4)].map((_,i)=>dC(220+(i*41)%110,40+(i*47)%100,6,'f1')).join('')+dL(130,165,230,165,'ln acc',1)+dT(180,14,'membrane','mu')+dT(80,165,'high','tx b')+dT(290,165,'low','tx b')),
+lock:()=>dS(360,160,'Lock and key',`<path d="M40 40 L150 40 L150 70 L125 70 L115 90 L105 70 L40 70 Z" class="f1"/>`+dT(95,30,'substrate','tx b')+`<path d="M40 100 L105 100 L115 80 L125 100 L150 100 L150 140 L40 140 Z" class="f2"/>`+dT(95,128,'enzyme','tx b')+dL(170,90,220,90,'ln',1)+dT(290,80,'fits the','tx')+dT(290,100,'active site','tx b')),
+heart:()=>dS(360,190,'Heart chambers',dR(70,30,100,60,'f1')+dT(120,65,'Right atrium','tx b')+dR(70,100,100,70,'f1')+dT(120,140,'Right ventricle','tx b')+dR(190,30,100,60,'f2')+dT(240,65,'Left atrium','tx b')+dR(190,100,100,70,'f2')+dT(240,140,'Left ventricle','tx b')+dT(120,186,'to lungs','mu')+dT(240,186,'to body','mu')+dT(180,18,'drawn as if facing the person','mu')),
+punnett:()=>dS(360,170,'Punnett square',dT(150,26,'t','tx b')+dT(210,26,'t','tx b')+dT(106,70,'T','tx b')+dT(106,130,'t','tx b')+[[0,0,'Tt'],[1,0,'Tt'],[0,1,'tt'],[1,1,'tt']].map(([c,r,t])=>dR(120+c*60,36+r*60,60,60,t==='Tt'?'f1':'bx',0)+dT(150+c*60,72+r*60,t,'tx b')).join('')+dT(300,80,'2 tall : 2 short','tx b')+dT(300,104,'= 50% tall','mu')),
+particles:()=>dS(360,150,'Particles',['Solid','Liquid','Gas'].map((n,k)=>dR(10+k*118,20,104,96,'b2',4)+(k===0?[...Array(16)].map((_,i)=>dC(30+(i%4)*21,38+Math.floor(i/4)*21,9,'f1')).join(''):k===1?[[140,90],[160,95],[180,88],[200,96],[150,72],[172,70],[195,74],[214,82],[140,52],[207,56]].map(([x,y])=>dC(x,y,9,'f1')).join(''):[[270,40],[320,55],[290,95],[335,100],[255,80]].map(([x,y])=>dC(x,y,9,'f1')).join(''))+dT(62+k*118,136,n,'tx b')).join('')),
+filter:()=>dS(360,190,'Filtration',`<path d="M110 30 L210 30 L170 90 L150 90 Z" class="b2"/>`+dR(155,90,10,30,'b2',0)+`<path d="M120 120 L200 120 L195 180 L125 180 Z" class="ln"/>`+dR(128,150,64,28,'f1',0)+dT(240,50,'residue (on paper)','tx','start')+dT(240,165,'filtrate','tx','start')+dL(236,46,190,50,'ln',1)+dL(236,161,195,162,'ln',1)),
+bohr:()=>dS(360,200,'Atom',dC(180,100,22,'f2')+dT(180,98,'11p','tx b')+dT(180,113,'12n','tx')+[40,62,84].map(r=>dC(180,100,r,'ln')).join('')+[[0,40],[180,40],[0,62],[45,62],[90,62],[135,62],[180,62],[225,62],[270,62],[315,62],[0,84]].map(([a,r])=>dC(180+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180),5,'f1')).join('')+dT(320,40,'sodium 2.8.1','tx b')),
+ptable:()=>dS(360,170,'Periodic table',[...Array(4)].map((_,r)=>[...Array(18)].map((_,c)=>(r===0&&c>0&&c<17)||(r<2&&c>1&&c<12)?'':dR(10+c*19,20+r*24,17,22,c===0?'f1':c===16?'f2':c===17?'b2':'bx',2)).join('')).join('')+dT(19,128,'Group 1','tx b','start')+dT(332,128,'17 · 18','tx b','end')+dT(180,155,'Columns = groups · rows = periods','mu')),
+ionic:()=>dS(360,150,'Ionic bonding',dC(80,70,34,'f1')+dT(80,76,'Na','tx b')+dC(270,70,34,'f2')+dT(270,76,'Cl','tx b')+`<path d="M110 50 Q175 10 240 50" class="ln acc" marker-end="url(#ar)"/>`+dT(175,24,'1 electron','tx b')+dT(80,128,'Na⁺')+dT(270,128,'Cl⁻')+dT(175,146,'opposite charges attract','mu')),
+ph:()=>dS(360,120,'pH scale',[...Array(15)].map((_,i)=>`<rect x="${12+i*22.5}" y="30" width="22" height="36" fill="hsl(${i*18},70%,55%)"/>`+dT(23+i*22.5,84,i)).join('')+dT(50,106,'acid','tx b')+dT(180,106,'neutral 7','tx b')+dT(310,106,'alkali','tx b')),
+energy:()=>dS(360,190,'Energy profile',dL(40,170,340,170)+dL(40,170,40,10)+`<path d="M50 110 L110 110 Q170 20 230 140 L330 140" class="ln hi"/>`+dL(160,110,160,64,'ln acc dash',1)+dT(166,90,'activation energy','tx','start')+dT(70,100,'reactants','mu')+dT(290,134,'products','mu')+dT(200,186,'exothermic: products lower','mu')),
+react:()=>dS(360,200,'Reactivity series',['potassium','sodium','calcium','magnesium','zinc','iron','copper','silver','gold'].map((m,i)=>dR(110,8+i*21,140,19,i<4?'f1':i<6?'b2':'bx',3)+dT(180,22+i*21,m)).join('')+dL(290,190,290,12,'ln acc',1)+dT(298,40,'more','tx b','start')+dT(298,56,'reactive','tx','start')),
+tones:()=>dS(360,150,'Four tones',[['ā','M20 40 L70 40'],['á','M110 90 L160 40'],['ǎ','M200 60 L222 95 L250 40'],['à','M290 40 L340 95']].map(([t,d],i)=>`<path d="${d}" class="ln hi" style="stroke-width:5"/>`+dT(45+i*90,128,t,'tx b')+dT(45+i*90,146,['第一声','第二声','第三声','第四声'][i],'mu')).join('')),
+placevalue:()=>dS(360,140,'Place value',['Ten thousands','Thousands','Hundreds','Tens','Ones'].map((h,i)=>dR(10+i*69,16,66,40,'b2',0)+dT(43+i*69,40,h.split(' ').length>1?'10 000s':h==='Thousands'?'1000s':h==='Hundreds'?'100s':h==='Tens'?'10s':'1s','tx b')+dR(10+i*69,56,66,44,'bx',0)+dT(43+i*69,86,['2','4','5','7','3'][i],'tx big')).join('')+dT(180,126,'24 573: the 5 is worth 500','mu')),
+column:()=>dS(360,150,'Column addition',dT(222,22,'1','tx acc','end')+dT(240,46,'4 7','tx big','end')+dT(240,82,'+ 3 5','tx big','end')+dL(150,92,250,92)+dT(240,124,'8 2','tx big','end')+dT(262,46,'7 + 5 = 12','mu','start')+dT(262,64,'write 2, carry 1','mu','start')),
+array:()=>dS(360,140,'Array',[...Array(12)].map((_,i)=>dC(40+(i%4)*30,30+Math.floor(i/4)*30,10,'f1')).join('')+dT(240,52,'3 rows of 4','tx b')+dT(240,76,'3 × 4 = 12','tx b')+dT(240,100,'12 ÷ 3 = 4','mu')),
+clock:()=>dS(360,190,'Clock',dC(110,95,80,'b2')+[...Array(12)].map((_,i)=>dT(110+64*Math.sin((i+1)*Math.PI/6),101-64*Math.cos((i+1)*Math.PI/6),i+1)).join('')+dL(110,95,110+44*Math.sin(3.75*Math.PI/6),95-44*Math.cos(3.75*Math.PI/6),'ln hi')+dL(110,95,110-62,95,'ln acc')+dT(270,85,'3:45','tx big')+dT(270,110,'quarter to 4','mu')),
+angles:()=>dS(360,150,'Angles',[['right 90°','M20 110 L80 110 M20 110 L20 50'],['acute < 90°','M110 110 L170 110 M110 110 L150 60'],['obtuse > 90°','M200 110 L260 110 M200 110 L175 55'],['straight 180°','M285 110 L345 110']].map(([t,d],i)=>`<path d="${d}" class="ln hi"/>`+dT(48+i*90,136,t,'tx')).join('')+dR(20,96,14,14,'ln',0)),
+areagrid:()=>dS(360,150,'Area grid',[...Array(15)].map((_,i)=>dR(30+(i%5)*26,20+Math.floor(i/5)*26,26,26,'f1',0)).join('')+dT(95,112,'5 cm','tx')+dT(172,62,'3 cm','tx','start')+dT(260,56,'Area = 15 cm²','tx b')+dT(260,80,'Perimeter = 16 cm','tx b')),
+decpv:()=>dS(360,130,'Decimal place value',['Ones','.','tenths','hundredths'].map((h,i)=>dR(30+i*76,16,72,36,i===1?'bx':'b2',0)+dT(66+i*76,39,h,'tx b')+dT(66+i*76,84,['3','.','2','5'][i],'tx big')).join('')+dT(180,120,'3.25 = 3 + 2/10 + 5/100','mu')),
+groups:()=>dS(360,170,'Living things',dR(130,10,100,30,'b2')+dT(180,30,'Living things','tx b')+['Plants','Animals','Fungi','Bacteria'].map((g,i)=>dL(180,40,45+i*90,80,'ln',1)+dR(5+i*90,82,80,30,i%2?'f2':'f1')+dT(45+i*90,102,g,'tx b')).join('')+dT(180,150,'Animals: mammals, birds, fish, reptiles, amphibians, insects','mu')),
+magnet:()=>dS(360,150,'Magnets',dR(20,30,70,30,'f2',0)+dR(90,30,70,30,'f1',0)+dT(55,50,'N','tx b')+dT(125,50,'S','tx b')+dR(200,30,70,30,'f2',0)+dR(270,30,70,30,'f1',0)+dT(235,50,'N','tx b')+dT(305,50,'S','tx b')+dL(165,45,195,45,'ln acc',1)+dT(180,90,'S facing N: attract','tx b')+dT(180,116,'N facing N, or S facing S: repel','mu')),
+cycle:()=>dS(360,200,'Life cycle',[['Egg',180,30],['Larva',300,100],['Pupa',180,170],['Adult',60,100]].map(([t,x,y])=>dC(x,y,26,'f1')+dT(x,y+5,t,'tx b')).join('')+`<path d="M210 38 Q280 50 290 72" class="ln" marker-end="url(#ar)"/><path d="M290 128 Q280 160 210 166" class="ln" marker-end="url(#ar)"/><path d="M150 166 Q80 160 70 128" class="ln" marker-end="url(#ar)"/><path d="M70 72 Q80 40 150 36" class="ln" marker-end="url(#ar)"/>`),
+plant:()=>dS(360,200,'Plant parts',dL(140,170,140,70,'ln hi')+`<path d="M140 120 Q100 100 90 120 Q110 135 140 120 Z M140 100 Q180 80 190 100 Q170 115 140 100 Z" class="f1"/>`+dC(140,58,16,'f2')+`<path d="M140 170 L120 195 M140 170 L140 198 M140 170 L162 195" class="ln"/>`+[['flower: makes seeds',58],['leaf: makes food',100],['stem: holds the plant up',150],['roots: water & support',188]].map(([t,y])=>dL(170,y,212,y,'ln dash')+dT(216,y+4,t,'tx','start')).join('')),
+water:()=>dS(360,190,'Water cycle',dR(10,150,340,34,'f1',0)+dT(60,172,'sea','tx b')+dC(320,34,18,'f2')+`<path d="M150 50 Q160 25 190 32 Q215 18 235 40 Q255 44 245 60 L160 60 Q140 58 150 50 Z" class="b2"/>`+dL(90,140,140,70,'ln',1)+dT(70,110,'evaporation','tx','end')+dT(135,30,'condensation','tx','end')+[230,245,260].map(x=>dL(x,66,x-8,130,'ln acc',1)).join('')+dT(300,110,'rain','tx b')),
+circuit:()=>dS(360,170,'Circuit',`<path d="M60 40 L300 40 L300 140 L60 140 Z" class="ln"/>`+dR(40,72,40,36,'bx',0)+dL(50,80,50,100,'ln hi')+dL(70,74,70,106,'ln')+dT(60,128,'battery','tx')+dC(300,90,16,'f2')+dT(330,94,'bulb','tx','start')+dR(160,30,40,20,'bx',0)+dL(165,40,195,34,'ln')+dT(180,22,'switch (closed)','tx b')+dT(180,165,'A complete loop lets electricity flow','mu')),
+shadow:()=>dS(360,160,'Shadow',dR(20,60,40,30,'f2',4)+dT(40,110,'torch')+[[60,64,320,20],[60,86,320,140]].map(a=>dL(...a,'ln dash')).join('')+dR(160,58,24,44,'f1',2)+dT(172,120,'object')+dR(320,10,10,140,'bx',0)+dR(320,40,10,80,'fi',0)+dT(300,156,'shadow on screen','tx b','end')),
+heat:()=>dS(360,150,'Heat flow',dR(40,50,80,70,'f2',8)+dT(80,90,'hot','tx b')+dL(130,85,220,85,'ln acc',1)+dT(175,74,'heat flows','tx b')+dR(230,50,80,70,'f1',8)+dT(270,90,'cold','tx b')+dT(180,145,'until both reach the same temperature','mu')),
+chain:()=>dS(360,130,'Food chain',[['grass','f1'],['grasshopper','b2'],['bird','f2']].map(([t,c],i)=>dR(10+i*120,40,100,40,c)+dT(60+i*120,65,t,'tx b')+(i<2?dL(110+i*120,60,128+i*120,60,'ln',1):'')).join('')+dT(180,110,'Arrows point to the eater · grass is the producer','mu'))};
+
+/* ---------- worked examples for topics without a generator: use the first two bank questions ---------- */
+const exFor=k=>{if(GEN[k])return null;return poolFor(k).slice(0,2).map(b=>norm(b,k,b.id))};
+const photoUrl=q=>'https://www.google.com/search?tbm=isch&safe=active&q='+encodeURIComponent(q);
 
 /* ---------- views ---------- */
 const day=()=>S.log[dk()]||{};
@@ -1323,8 +1509,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(D.exdel)act('exDel',{eid:D.exdel});
   else if(D.lsub){cfg.ui.lsub=D.lsub;cfg.ui.lnote=null;saveUI();scrollTo(0,0)}
   else if(b.id==='lBack'){cfg.ui.lsub=null;saveUI()}
-  else if(D.note){cfg.ui.lnote=D.note;saveUI();scrollTo(0,0)}
-  else if(b.id==='noteClose'){cfg.ui.lnote=null;saveUI()}
+  else if(D.note){openNote(D.note);saveUI();scrollTo(0,0)}
+  else if(D.exshow&&NV){NV.show[+D.exshow]=true;renderNote()}
+  else if(D.exnew&&NV&&GEN[NV.k]){NV.ex=[norm(GEN[NV.k](),NV.k,'g'+uid())];NV.show=[];renderNote()}
+  else if(D.nq&&NV){const [i,j]=D.nq.split('|').map(Number);if(NV.qa[i]===undefined){NV.qa[i]=j;renderNote()}}
+  else if(D.nqnum&&NV){const i=+D.nqnum,v=$('nqn'+i).value.trim();if(!v)return toast('Type your answer first.');NV.qa[i]=v;renderNote()}
+  else if(b.id==='noteRead'&&NV)act('noteRead',{t:NV.k});
+  else if(b.id==='noteClose'){cfg.ui.lnote=null;NV=null;saveUI()}
   else if(D.prac){cfg.ui.lnote=null;practise(D.prac,D.lv||$('lsLv').value)}
   else if(D.ns==='daily')daily();
   else if(D.mocksub)mock(D.mocksub,S.lv[D.mocksub]||lvOpts()[0],S.sec);
