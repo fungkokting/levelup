@@ -903,7 +903,7 @@ p_z_py:['拼音帮助我们读出汉字。','四个声调：ā á ǎ à。读的
 p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺。','“因为……所以”说原因和结果。'],
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
-const APPV='2026.11.29',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const APPV='2026.11.30',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const SEC_SUBS=['Math','English','Biology','Chemistry','Chinese'],PRI_SUBS=['English','Math','Science','Chinese'];
 const subs=()=>S.stage==='P'?PRI_SUBS:SEC_SUBS,lvOpts=()=>S.stage==='P'?['Standard','Foundation']:['G1','G2','G3'],maxYr=()=>S.stage==='P'?6:4;
 const yrLabel=n=>(S.stage==='P'?'P':'Sec ')+n,kidYr=k=>(k.stage==='P'?'Primary '+k.sec:'Sec '+k.sec);
@@ -1394,6 +1394,378 @@ chain:()=>dS(360,130,'Food chain',[['grass','f1'],['grasshopper','b2'],['bird','
 /* ---------- worked examples for topics without a generator: use the first two bank questions ---------- */
 const exFor=k=>{if(GEN[k])return null;return poolFor(k).slice(0,2).map(b=>norm(b,k,b.id))};
 const photoUrl=q=>'https://www.google.com/search?tbm=isch&safe=active&q='+encodeURIComponent(q);
+
+
+/* ---------- syllabus expansion (MOE 2021 primary maths, 2023 primary science, SEC 2027 G3 biology/chemistry, secondary maths) ---------- */
+TOPICS.push(
+['m_hcf','Math','Primes, HCF & LCM','123','1'],['m_approx','Math','Approximation & estimation','123','1'],['m_pattern','Math','Number patterns','123','1'],['m_angle','Math','Angles, triangles & polygons','123','1'],
+['m_statd','Math','Statistical diagrams','123','1'],['m_factor','Math','Expansion & factorisation','23','2'],['m_varn','Math','Direct & inverse proportion','23','2'],['m_cong','Math','Congruence & similarity','23','2'],
+['m_ineq','Math','Linear inequalities','23','3'],['m_graph','Math','Graphs of functions','23','3'],['m_sets','Math','Set language & notation','23','3'],['m_circ','Math','Properties of circles','3','3'],['m_vect','Math','Vectors in two dimensions','3','4'],
+['b_mol','Biology','Biological molecules','23','3'],['b_plant','Biology','Nutrition & transport in plants','23','3'],['b_excr','Biology','Excretion in humans','23','4'],['b_homeo','Biology','Homeostasis, co-ordination & response','23','4'],
+['b_disease','Biology','Infectious diseases','23','4'],['b_eco','Biology','Organisms & their environment','123','4'],['b_dna','Biology','Molecular genetics','3','4'],
+['c_qa','Chemistry','Qualitative analysis','23','4'],['c_electro','Chemistry','Electrolysis','23','4'],['c_org','Chemistry','Organic chemistry','23','4'],['c_air','Chemistry','Maintaining air quality','123','4'],
+['e_art','English','Articles & quantifiers','123','1'],['e_cond','English','Conditionals','123','2'],['e_speech','English','Direct & reported speech','123','2'],['e_summary','English','Summary skills','23','3'],['e_visual','English','Visual text','123','1'],
+['z_guan','Chinese','关联词 Connectives','123','1'],['z_xiuci','Chinese','修辞 Figures of speech','23','2'],['z_yyw','Chinese','应用文 Functional writing','123','2'],
+['p_shapes','Math','Shapes & patterns','12','1','P'],['p_graph','Math','Tables & graphs','12','2','P'],['p_fm','Math','Factors & multiples','12','4','P'],['p_mixed','Math','Mixed numbers & improper fractions','12','4','P'],
+['p_symm','Math','Symmetry & nets','12','4','P'],['p_tri','Math','Triangles & quadrilaterals','2','5','P'],['p_volume','Math','Volume of cubes & cuboids','12','5','P'],['p_rate','Math','Rate','12','5','P'],
+['p_circle','Math','Circles','2','6','P'],['p_pie','Math','Pie charts','12','6','P'],
+['p_e_tense','English','Tenses','12','2','P'],['p_e_prep','English','Prepositions','12','2','P'],['p_e_conj','English','Connectors','12','3','P'],
+['p_s_resp','Science','Respiratory & circulatory systems','12','5','P'],['p_s_repro','Science','Reproduction in plants & humans','12','5','P'],['p_s_photo','Science','Photosynthesis','12','6','P'],
+['p_s_energy','Science','Energy forms & conversion','12','6','P'],['p_s_adapt','Science','Adaptations','12','6','P'],['p_s_impact','Science',"Man's impact on the environment",'12','6','P'],
+['p_z_guan','Chinese','关联词 Connectives','12','4','P']);
+TOPICS.forEach(t=>TMAP[t[0]]=t);
+
+Q('m_sets','A = {1, 2, 3, 4} and B = {3, 4, 5}. What is A ∩ B?',['{3, 4}','{1, 2, 3, 4, 5}','{1, 2}','{5}'],'∩ (intersection) means elements in both sets.');
+Q('m_sets','A = {1, 2, 3, 4} and B = {3, 4, 5}. What is A ∪ B?',['{1, 2, 3, 4, 5}','{3, 4}','{1, 2}','{1, 2, 3, 4, 3, 4, 5}'],'∪ (union) means elements in either set, each listed once.');
+Q('m_sets','A = {a, e, i, o, u}. What is n(A)?',['5','4','6','1'],'n(A) is the number of elements in A.');
+Q('m_sets','ξ = {1, 2, …, 10} and A = {even numbers}. What is A′?',['{1, 3, 5, 7, 9}','{2, 4, 6, 8, 10}','{1, 2, …, 10}','∅'],'A′ (complement) is everything in ξ that is not in A.');
+Q('m_sets','In a class of 30, 18 like tea, 15 like coffee and 5 like both. How many like neither?',['2','7','12','0'],'n(tea ∪ coffee) = 18 + 15 − 5 = 28, so 30 − 28 = 2 like neither.');
+Q('m_graph','The graph of y = x² is…',['a U-shaped curve (parabola)','a straight line','a circle','two separate curves'],'Quadratic graphs are parabolas.');
+Q('m_graph','The graph of y = 1/x is…',['two separate curves (a hyperbola)','a straight line','a parabola','a circle'],'Reciprocal graphs never touch the axes.');
+Q('m_graph','Which line is parallel to y = 3x + 1?',['y = 3x − 5','y = −3x + 1','y = x + 3','y = x/3'],'Parallel lines have the same gradient (3).');
+Q('m_graph','What is the maximum value of y = −x² + 4?',['4','−4','0','2'],'−x² is never positive, so y is largest when x = 0: y = 4.');
+Q('m_graph','Which point lies on the line y = 2x − 1?',['(3, 5)','(2, 4)','(0, 1)','(1, 2)'],'Substitute x = 3: 2(3) − 1 = 5. ✓');
+Q('b_mol','Glucose is a…',['simple sugar (carbohydrate)','protein','fat','mineral'],'Glucose is the simplest sugar used in respiration.');
+Q('b_mol','Proteins are made of…',['amino acids','glucose','fatty acids and glycerol','starch'],'Amino acids join in chains to form proteins.');
+Q('b_mol','In the biuret test, protein gives a…',['violet (purple) colour','blue-black colour','brick-red precipitate','cloudy white emulsion'],'Biuret solution turns from blue to violet with protein.');
+Q('b_mol','A main function of fats in the body is to…',['store energy and insulate the body','carry oxygen','speed up reactions','carry genetic information'],'Fats store a lot of energy and form an insulating layer under the skin.');
+Q('b_mol','Starch is a large molecule made of many…',['glucose units','amino acids','fatty acids','glycerol molecules'],'Starch is a polysaccharide built from glucose.');
+Q('b_plant','What does xylem transport?',['Water and mineral salts','Sugars','Oxygen only','Starch'],'Xylem carries water and minerals up from the roots.');
+Q('b_plant','What does phloem transport?',['Sugars (sucrose) and amino acids','Water only','Mineral salts only','Carbon dioxide'],'Phloem carries food made in the leaves to other parts.');
+Q('b_plant','Transpiration is…',['the loss of water vapour from leaves','water uptake by roots','making food in leaves','moving sugar to roots'],'Water evaporates from leaf cells and diffuses out through stomata.');
+Q('b_plant','Transpiration is fastest when it is…',['hot, dry and windy','humid and still','dark and cold','raining'],'Heat, wind and dry air increase evaporation from the leaf.');
+Q('b_plant','How are root hair cells adapted to absorb water?',['A long, thin extension gives a large surface area','They have many chloroplasts','They have no cell membrane','They are dead cells'],'More surface area means faster absorption.');
+Q('b_excr','Which nitrogen-containing waste do the kidneys remove?',['Urea','Carbon dioxide','Glucose','Bile'],'Urea comes from the breakdown of excess amino acids.');
+Q('b_excr','Where is urea made?',['Liver','Kidney','Bladder','Lungs'],'The liver breaks down excess amino acids into urea (deamination).');
+Q('b_excr','The working unit of the kidney is the…',['nephron','alveolus','neurone','villus'],'Each kidney has about a million nephrons.');
+Q('b_excr','In a healthy person, the glucose filtered by the kidney is…',['all reabsorbed into the blood','passed out in urine','turned into urea','stored in the bladder'],'Glucose in urine is a sign of diabetes.');
+Q('b_excr','A dialysis machine is used when…',['the kidneys fail','the lungs fail','the liver fails','the heart fails'],'It filters the blood instead of the kidneys.');
+Q('b_homeo','Homeostasis means…',['keeping the internal environment constant','growing taller','digesting food','reproducing'],'Body temperature, blood glucose and water levels are kept steady.');
+Q('b_homeo','What does insulin do?',['Lowers blood glucose','Raises blood glucose','Digests starch','Speeds up the heart'],'Insulin from the pancreas helps cells and the liver take in glucose.');
+Q('b_homeo','When the body is too hot, it…',['sweats more and widens blood vessels near the skin','shivers','narrows blood vessels near the skin','stops sweating'],'Vasodilation and sweating both lose heat.');
+Q('b_homeo','What is the order of a reflex arc?',['receptor → sensory neurone → relay neurone → motor neurone → effector','effector → motor neurone → receptor → brain','receptor → motor neurone → sensory neurone → effector','brain → receptor → effector'],'Reflexes are fast and automatic.');
+Q('b_homeo','Hormones are carried around the body by…',['the blood','nerves','bones','air'],'Hormones are chemical messengers made by glands.');
+Q('b_disease','Which disease is caused by a virus?',['Influenza (flu)','Type 2 diabetes','Scurvy','Lung cancer'],'The others are not infectious diseases.');
+Q('b_disease','Antibiotics work against…',['bacteria','viruses','colds and flu','allergies'],'Antibiotics do not work on viruses.');
+Q('b_disease','How do vaccines work?',['They train the immune system to make antibodies','They kill all bacteria','They replace white blood cells','They cure an infection instantly'],'A harmless form of the pathogen triggers an immune response and memory cells.');
+Q('b_disease','In Singapore, dengue is spread by…',['Aedes mosquitoes','dirty water','sneezing','touching'],'Remove stagnant water to stop mosquitoes breeding.');
+Q('b_eco','An ecosystem is…',['a community of organisms and their physical environment','one species','a food chain','a single habitat'],'It includes both living and non-living parts.');
+Q('b_eco','Energy is lost between trophic levels mainly as…',['heat from respiration','light','sound','sugar'],'Only about 10% passes to the next level.');
+Q('b_eco','Which process removes carbon dioxide from the air?',['Photosynthesis','Respiration','Combustion','Decomposition'],'The other three release CO₂.');
+Q('b_eco','Eutrophication is caused by…',['excess fertiliser washing into water','overfishing','deforestation','global warming'],'Algae grow fast, die, and bacteria using up oxygen kill fish.');
+Q('b_eco','A population is…',['all the individuals of one species in an area','all species in an area','the habitat','a food chain'],'A community is all the populations together.');
+Q('b_dna','Where is DNA mainly found?',['In the nucleus','In the cytoplasm','In the cell membrane','In the cell wall'],'DNA is coiled into chromosomes in the nucleus.');
+Q('b_dna','A gene is…',['a section of DNA that codes for a protein','a whole chromosome','a cell','a protein'],'Genes are the instructions; proteins are the products.');
+Q('b_dna','In DNA, adenine (A) pairs with…',['thymine (T)','cytosine (C)','guanine (G)','uracil (U)'],'A–T and C–G.');
+Q('b_dna','A mutation is…',['a change in the DNA','a new cell','a hormone','a protein'],'Mutations can be harmful, harmless or helpful.');
+Q('b_dna','Which is an example of genetic engineering?',['Bacteria making human insulin','Washing hands','Eating vegetables','Exercising'],'A human gene is inserted into bacteria.');
+Q('c_qa','Adding aqueous sodium hydroxide to Cu²⁺ ions gives a…',['light blue precipitate','white precipitate','green precipitate','red-brown precipitate'],'Copper(II) hydroxide is light blue.');
+Q('c_qa','Adding aqueous sodium hydroxide to Fe³⁺ ions gives a…',['red-brown precipitate','green precipitate','white precipitate','light blue precipitate'],'Iron(III) hydroxide is red-brown.');
+Q('c_qa','Adding aqueous sodium hydroxide to Fe²⁺ ions gives a…',['green precipitate','red-brown precipitate','white precipitate','light blue precipitate'],'Iron(II) hydroxide is green.');
+Q('c_qa','To test for chloride ions, acidify with dilute nitric acid then add…',['silver nitrate: a white precipitate forms','barium nitrate: a white precipitate forms','limewater: it turns milky','litmus: it turns red'],'Silver chloride is a white precipitate.');
+Q('c_qa','How do you test for ammonia gas?',['It turns damp red litmus paper blue','It turns limewater milky','It pops with a lighted splint','It relights a glowing splint'],'Ammonia is the only common alkaline gas.');
+Q('c_electro','Electrolysis uses electricity to…',['break down an ionic compound','melt a metal','mix two metals','neutralise an acid'],'Ions move to the electrodes and are discharged.');
+Q('c_electro','Positive ions (cations) move to the…',['cathode (negative electrode)','anode (positive electrode)','both electrodes','neither electrode'],'Opposite charges attract.');
+Q('c_electro','Electrolysis of molten sodium chloride gives… at the cathode.',['sodium','chlorine','hydrogen','oxygen'],'Na⁺ gains electrons at the cathode; chlorine forms at the anode.');
+Q('c_electro','In electroplating, the object to be plated is the…',['cathode','anode','electrolyte','power supply'],'Metal ions gain electrons and coat the cathode.');
+Q('c_electro','An electrolyte must be…',['molten or dissolved in water','a solid','a gas','a metal'],'Ions must be free to move.');
+Q('c_org','What is the general formula of the alkanes?',['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁OH'],'Methane CH₄, ethane C₂H₆, propane C₃H₈.');
+Q('c_org','An alkene is shaken with bromine water. What happens?',['It turns from reddish-brown to colourless','It turns blue','It turns milky','No change'],'The C=C double bond reacts with bromine.');
+Q('c_org','How is ethanol made?',['Fermentation of glucose, or hydration of ethene','Cracking','Combustion','Polymerisation'],'Fermentation uses yeast; hydration uses steam and a catalyst.');
+Q('c_org','What is the formula of methane?',['CH₄','C₂H₆','CH₃OH','C₂H₄'],'Methane is the simplest alkane.');
+Q('c_org','Poly(ethene) is made by…',['addition polymerisation of ethene','fermentation','cracking ethanol','combustion'],'Many ethene molecules join together.');
+Q('c_org','Crude oil is separated into fractions by…',['fractional distillation','filtration','chromatography','electrolysis'],'Fractions have different boiling points.');
+Q('c_air','Which gas makes up about 78% of clean air?',['Nitrogen','Oxygen','Carbon dioxide','Argon'],'Oxygen is about 21%.');
+Q('c_air','Why is carbon monoxide poisonous?',['It combines with haemoglobin, so blood carries less oxygen','It causes acid rain','It smells bad','It makes clouds'],'CO binds to haemoglobin more strongly than oxygen.');
+Q('c_air','A catalytic converter changes…',['CO and nitrogen oxides into CO₂ and N₂','CO₂ into O₂','SO₂ into sulfuric acid','N₂ into NO'],'It reduces harmful car exhaust gases.');
+Q('c_air','Acid rain is mainly caused by…',['sulfur dioxide and nitrogen oxides','argon','methane','oxygen'],'They dissolve in rainwater to form acids.');
+Q('c_air','Which are greenhouse gases?',['Carbon dioxide and methane','Nitrogen and oxygen','Argon and neon','Hydrogen and helium'],'They trap heat in the atmosphere.');
+Q('e_art','She is ___ honest girl.',['an','a','the','(no article)'],'"Honest" begins with a vowel sound (the h is silent).');
+Q('e_art','___ sun rises in the east.',['The','A','An','(no article)'],'There is only one sun, so we use "the".');
+Q('e_art','Can you give me ___ advice?',['some','an','a','many'],'"Advice" is uncountable.');
+Q('e_art','There isn\'t ___ milk left.',['much','many','a','few'],'Use "much" with uncountable nouns.');
+Q('e_art','There are ___ apples in the basket.',['a few','a little','much','an'],'Use "a few" with countable plurals.');
+Q('e_cond','If I had wings, I ___ fly.',['would','will','can','am'],'Second conditional (imaginary): if + past, would + verb.');
+Q('e_cond','If you heat ice, it ___.',['melts','melted','would melt','will melted'],'Zero conditional (always true): if + present, present.');
+Q('e_cond','If she had studied, she ___ passed.',['would have','will have','would','had'],'Third conditional (past regret): if + had + past participle, would have + past participle.');
+Q('e_cond','Unless you hurry, you ___ miss the bus.',['will','would','did','have'],'"Unless" = "if not" in a first conditional.');
+Q('e_speech','He said, "I will call you." → Reported speech:',['He said that he would call me.','He said that I will call you.','He said he will called me.','He says he would call me.'],'Pronouns change and "will" becomes "would".');
+Q('e_speech','She asked, "Where do you live?" → Reported speech:',['She asked where I lived.','She asked where do I live?','She asked where did I live.','She asked me where you live.'],'Reported questions use statement word order and no question mark.');
+Q('e_speech','"Don\'t touch that," Mum said. → Reported speech:',['Mum told me not to touch that.','Mum told me don\'t touch that.','Mum said me not touch that.','Mum told to not touching that.'],'Commands become told + object + (not) to + verb.');
+Q('e_speech','In reported speech, "tomorrow" usually becomes…',['the next day','yesterday','today','tomorrow'],'Time words shift: today → that day, yesterday → the day before.');
+Q('e_summary','A good summary should…',['include only the key points, in your own words','copy whole sentences','include every example','add your opinion'],'Paraphrase the main ideas.');
+Q('e_summary','When summarising, leave out…',['examples and repeated details','main ideas','the topic','key facts'],'Keep the points; drop the illustrations.');
+Q('e_summary','The summary word limit is 80 words. You should…',['stay within 80 words','write 150 words to show more','ignore the limit','write exactly 10 words'],'Words past the limit are usually not marked.');
+Q('e_summary','"Exercise improves health. For example, running strengthens the heart." What is the main idea?',['Exercise improves health','Running','For example','The heart'],'The first sentence states the point; the second is an example.');
+Q('e_visual','The main purpose of most posters is to…',['inform or persuade an audience','tell a long story','list prices only','confuse readers'],'Ask: who is it for, and what does it want them to do?');
+Q('e_visual','Why do posters use large, bold headlines?',['To catch the reader\'s attention','To hide information','To save ink','To show the date'],'Size and colour draw the eye first.');
+Q('e_visual','"Act now! Limited seats!" creates a sense of…',['urgency','calm','sadness','confusion'],'It pushes readers to act quickly.');
+Q('e_visual','The target audience of a poster for a toy fair is most likely…',['children and parents','retirees','doctors','engineers'],'Look at the product, pictures and language used.');
+Q('z_guan','___下雨，比赛___取消了。',['因为……所以','虽然……但是','如果……就','不但……而且'],'因果关系：因为……所以。');
+Q('z_guan','他___聪明，___很努力。',['不但……而且','因为……所以','虽然……但是','如果……就'],'递进关系：不但……而且。');
+Q('z_guan','___你努力，___一定会进步。',['只要……就','虽然……但是','因为……所以','不但……而且'],'条件关系：只要……就。');
+Q('z_guan','___天气很冷，他___穿短袖。',['虽然……还是','因为……所以','只要……就','如果……就'],'转折关系：虽然……还是。');
+Q('z_xiuci','“她的脸红得像苹果。”用了什么修辞？',['比喻','拟人','夸张','排比'],'用“像”把脸比作苹果，是比喻。');
+Q('z_xiuci','“小鸟在树上唱歌。”用了什么修辞？',['拟人','比喻','夸张','设问'],'把鸟当作人来写（唱歌），是拟人。');
+Q('z_xiuci','“我等了你一万年！”用了什么修辞？',['夸张','比喻','拟人','排比'],'故意说得很夸大，是夸张。');
+Q('z_xiuci','“他爱读书，爱写作，爱思考。”用了什么修辞？',['排比','比喻','拟人','夸张'],'三个结构相同的句子连在一起，是排比。');
+Q('z_yyw','写电邮给校长，称呼应该写：',['尊敬的校长：','嘿校长！','亲爱的小明：','喂：'],'正式电邮要礼貌、有称呼。');
+Q('z_yyw','正式电邮的结尾常写：',['祝好 / 此致 敬礼','拜拜','哈哈','完了'],'结尾要有礼貌的祝福语和署名。');
+Q('z_yyw','写投诉电邮时，语气应该：',['礼貌、清楚','生气、骂人','很随便','用很多表情符号'],'有礼貌才能让对方愿意帮忙。');
+Q('z_yyw','应用文要写清楚：',['目的、事情经过和要求','自己的爱好','天气','无关的故事'],'按照题目要求，把重点写清楚。');
+Q('p_shapes','How many sides does a hexagon have?',['6','5','8','4'],'Hexa means six.');
+Q('p_shapes','Which shape has 4 equal sides and 4 right angles?',['Square','Rectangle','Triangle','Circle'],'A rectangle has 4 right angles but its sides are not all equal.');
+Q('p_shapes','What comes next? circle, square, circle, square, ___',['circle','square','triangle','star'],'The pattern repeats every two shapes.');
+Q('p_shapes','How many corners does a triangle have?',['3','4','2','5'],'Tri means three.');
+Q('p_shapes','Half of a circle is called a…',['semicircle','quarter circle','oval','cone'],'Semi means half.');
+Q('p_symm','How many lines of symmetry does a square have?',['4','2','1','0'],'Two through the middles of the sides and two along the diagonals.');
+Q('p_symm','How many lines of symmetry does a rectangle (not a square) have?',['2','4','1','0'],'Its diagonals are not lines of symmetry.');
+Q('p_symm','How many lines of symmetry does an equilateral triangle have?',['3','1','2','0'],'One from each corner to the middle of the opposite side.');
+Q('p_symm','How many squares are in the net of a cube?',['6','4','5','8'],'A cube has 6 faces.');
+Q('p_symm','Which capital letter has a line of symmetry?',['A','F','G','J'],'A has a vertical line of symmetry.');
+Q('p_e_tense','She ___ the piano every day.',['plays','played','playing','play'],'Every day = habit: simple present.');
+Q('p_e_tense','Yesterday we ___ to the zoo.',['went','go','goes','going'],'Yesterday = past tense.');
+Q('p_e_tense','Look! The baby ___.',['is sleeping','sleeps','slept','sleep'],'"Look!" shows it is happening now.');
+Q('p_e_tense','Tomorrow I ___ visit Grandma.',['will','did','was','am'],'Tomorrow = future: will.');
+Q('p_e_prep','The cat is hiding ___ the table.',['under','on','at','of'],'Hiding below the table: under.');
+Q('p_e_prep','We have Art ___ Monday.',['on','in','at','by'],'Days take "on".');
+Q('p_e_prep','My birthday is ___ June.',['in','on','at','to'],'Months take "in".');
+Q('p_e_prep','School starts ___ 7.30 a.m.',['at','on','in','by'],'Clock times take "at".');
+Q('p_e_conj','I was hungry, ___ I ate an apple.',['so','but','or','because'],'"So" shows the result.');
+Q('p_e_conj','She cried ___ she fell down.',['because','so','but','or'],'"Because" gives the reason.');
+Q('p_e_conj','Do you want tea ___ coffee?',['or','and','but','so'],'"Or" gives a choice.');
+Q('p_e_conj','He is small ___ strong.',['but','so','because','or'],'"But" shows a contrast.');
+Q('p_s_resp','Air we breathe in goes through the windpipe into the…',['lungs','stomach','heart','kidneys'],'The lungs are part of the respiratory system.');
+Q('p_s_resp','Where is oxygen taken into the blood?',['In the air sacs of the lungs','In the windpipe','In the heart','In the mouth'],'Air sacs have thin walls and many blood vessels.');
+Q('p_s_resp','What does blood carry around the body?',['Oxygen and digested food','Only water','Only air','Bones'],'Blood also carries away carbon dioxide and waste.');
+Q('p_s_resp','How do fish take in oxygen?',['Through their gills','Through lungs','Through their fins','Through their scales'],'Gills take in oxygen dissolved in water.');
+Q('p_s_repro','Pollination is the transfer of pollen from…',['the anther to the stigma','the stigma to the ovary','the seed to the soil','the petal to the leaf'],'Insects and wind carry pollen.');
+Q('p_s_repro','Seeds dispersed by wind are usually…',['light, with wing-like or hairy parts','heavy and hard','inside juicy fruits','hooked'],'They can be carried far by the wind.');
+Q('p_s_repro','In humans, fertilisation happens when…',['a sperm joins with an egg','a baby is born','an egg is laid','a seed germinates'],'The fertilised egg grows in the womb.');
+Q('p_s_repro','Which part of a flower makes pollen?',['Anther','Stigma','Ovary','Petal'],'Anther (male part) makes pollen; ovary (female part) has ovules.');
+Q('p_s_repro','Fruits with hooks are dispersed by…',['animals','water','wind','splitting'],'Hooks catch on fur or clothes.');
+Q('p_s_photo','To make food, plants need…',['light, carbon dioxide and water','soil and sugar','oxygen and darkness','salt and sand'],'Chlorophyll traps the light energy.');
+Q('p_s_photo','Which part of the leaf traps light?',['Chlorophyll','Root hair','Petal','Stem'],'Chlorophyll makes leaves green.');
+Q('p_s_photo','Which gas do plants give out when they make food?',['Oxygen','Carbon dioxide','Nitrogen','Smoke'],'We breathe in this oxygen.');
+Q('p_s_photo','What do plants make during photosynthesis?',['Sugar (food)','Salt','Stones','Plastic'],'Extra sugar is stored as starch.');
+Q('p_s_energy','What is the main source of energy for the Earth?',['The Sun','The Moon','Batteries','The wind'],'Plants capture the Sun\'s energy; we get it from food.');
+Q('p_s_energy','A torch changes chemical energy from its battery into…',['light and heat energy','sound energy only','magnetic energy','food energy'],'Some energy is always changed to heat.');
+Q('p_s_energy','A ball held high above the ground has…',['gravitational potential energy','light energy','sound energy','electrical energy'],'When dropped, it changes to kinetic energy.');
+Q('p_s_energy','Which is a renewable energy source?',['Solar energy','Coal','Petrol','Natural gas'],'Sunlight will not run out.');
+Q('p_s_adapt','A camel\'s hump stores…',['fat','water','air','bones'],'The fat can be used for energy when food is scarce.');
+Q('p_s_adapt','Thick fur helps a polar bear to…',['keep warm','swim faster','see better','eat more'],'Fur traps air, a poor conductor of heat.');
+Q('p_s_adapt','A cactus has spines instead of leaves to…',['reduce water loss','catch insects','make more food','attract bees'],'Fewer, smaller surfaces lose less water.');
+Q('p_s_adapt','Mangrove trees have breathing roots that stick out of the mud to…',['get air in waterlogged soil','store food','catch fish','attract animals'],'The mud has very little oxygen.');
+Q('p_s_impact','Cutting down forests can cause…',['loss of habitats for animals','more wildlife','cleaner air','more food for animals'],'Many animals lose their homes and food.');
+Q('p_s_impact','Which action reduces air pollution?',['Taking public transport','Burning rubbish','Leaving engines running','Leaving lights on'],'Fewer cars mean fewer exhaust gases.');
+Q('p_s_impact','Why is plastic in the sea harmful?',['Animals can swallow it or get trapped in it','It feeds fish','It cleans the water','It warms the sea'],'Plastic takes hundreds of years to break down.');
+Q('p_s_impact','What are the 3Rs?',['Reduce, Reuse, Recycle','Read, Rest, Run','Remove, Replace, Repeat','Rain, River, Rock'],'They help cut down waste.');
+Q('p_z_yd','“小明每天早上七点起床，刷牙洗脸后，吃妈妈做的早餐，然后走路去学校。”\n\n小明怎么去学校？',['走路','坐巴士','坐地铁','骑脚踏车'],'“然后走路去学校”。');
+Q('p_z_yd','“小明每天早上七点起床，刷牙洗脸后，吃妈妈做的早餐，然后走路去学校。”\n\n小明几点起床？',['七点','六点','八点','九点'],'“每天早上七点起床”。');
+Q('p_z_guan','___下雨，___我们在家里玩。',['因为……所以','虽然……但是','一边……一边','不但……而且'],'下雨是原因，在家玩是结果。');
+Q('p_z_guan','妹妹___唱歌，___跳舞。',['一边……一边','因为……所以','虽然……但是','如果……就'],'同时做两件事：一边……一边。');
+Q('p_z_guan','___明天天晴，我们___去公园。',['如果……就','虽然……但是','因为……所以','一边……一边'],'假设：如果……就。');
+Q('p_z_guan','他___很累，___还是做完了功课。',['虽然……但是','因为……所以','如果……就','一边……一边'],'转折：虽然……但是。');
+
+const supE=(p,e)=>e===1?String(p):p+sup(e);
+Object.assign(GEN,{
+m_hcf:()=>{const v=ri(0,2);
+  if(v<2){let x,y;do{x=ri(2,9);y=ri(2,9)}while(x===y||gcd(x,y)!==1);const g=ri(2,12),a=g*x,b=g*y;
+    return v===0?num(`Find the HCF of ${a} and ${b}.`,g,`${a} = ${g} × ${x}, ${b} = ${g} × ${y}. ${x} and ${y} share no common factor, so HCF = ${g}.`)
+      :num(`Find the LCM of ${a} and ${b}.`,g*x*y,`LCM = HCF × ${x} × ${y} = ${g} × ${x} × ${y} = ${g*x*y}.`)}
+  const e2=ri(1,4),e3=ri(0,2),e5=ri(0,2),N=2**e2*3**e3*5**e5,f=(a,b,c)=>[a?supE(2,a):'',b?supE(3,b):'',c?supE(5,c):''].filter(Boolean).join(' × ');
+  return mcq(`Write ${N} as a product of its prime factors.`,[f(e2,e3,e5),f(e2+1,e3,e5),f(e2,e3+1,e5),f(Math.max(1,e2-1),e3,e5+1),f(e2,e3,e5+1)],`Keep dividing by primes: ${N} = ${f(e2,e3,e5)}.`)},
+m_approx:()=>{const v=ri(0,2);
+  if(v===0){const x=ri(10000,999999)/10000;return num(`Round ${x} to 2 decimal places.`,r2(x),`Look at the third decimal place to decide whether to round up: ${r2(x).toFixed(2)}.`,0.0001)}
+  if(v===1){const N=ri(10000,999999),a=Number(N.toPrecision(3));return num(`Round ${N.toLocaleString('en-SG')} to 3 significant figures.`,a,`The first 3 significant figures, then zeros as placeholders: ${a.toLocaleString('en-SG')}.`)}
+  const x=ri(1001,9999)/100000,a=Number(x.toPrecision(1));return num(`Round ${x} to 1 significant figure.`,a,`Leading zeros are not significant. The first non-zero digit is rounded: ${a}.`,1e-9)},
+m_pattern:()=>{const a=ri(-5,12),d=pick([-4,-3,-2,2,3,4,5,6,7]),seq=[0,1,2,3].map(i=>a+i*d).map(fN).join(', ');
+  if(ri(0,1)){const c=a-d;return mcq(`Find the general term Tₙ of the sequence ${seq}, …`,[`Tₙ = ${tm(d,'n')} ${sg(c)}`.replace(' + 0',''),`Tₙ = ${tm(d,'n')} ${sg(a)}`,`Tₙ = ${tm(a,'n')} ${sg(d)}`,`Tₙ = n ${sg(d)}`],`The difference is ${fN(d)}, so Tₙ = ${fN(d)}n + c. With n = 1: ${fN(a)} = ${fN(d)} + c, so c = ${fN(c)}.`)}
+  const n=ri(10,30);return num(`Find the ${n}th term of ${seq}, …`,a+(n-1)*d,`Tₙ = ${fN(a)} + (n − 1) × ${fP(d)}. T${n} = ${fN(a)} + ${n-1} × ${fP(d)} = ${fN(a+(n-1)*d)}.`)},
+m_angle:()=>{const v=ri(0,3);
+  if(v===0){const n=ri(5,10);return num(`Find the sum of the interior angles of a ${n}-sided polygon (in degrees).`,(n-2)*180,`Sum = (n − 2) × 180° = ${n-2} × 180° = ${(n-2)*180}°.`)}
+  if(v===1){const n=pick([5,6,8,9,10,12]);return num(`Find one interior angle of a regular ${n}-sided polygon (in degrees).`,(n-2)*180/n,`Each exterior angle = 360° ÷ ${n} = ${360/n}°, so interior = 180° − ${360/n}° = ${(n-2)*180/n}°.`)}
+  if(v===2){const n=pick([5,6,8,9,10,12,15,18,20]);return num(`Find one exterior angle of a regular ${n}-sided polygon (in degrees).`,360/n,`Exterior angles add up to 360°: 360° ÷ ${n} = ${360/n}°.`)}
+  const x=ri(10,80)*2;return num(`An isosceles triangle has an apex angle of ${x}°. Find one base angle (in degrees).`,(180-x)/2,`The base angles are equal: (180° − ${x}°) ÷ 2 = ${(180-x)/2}°.`)},
+m_statd:()=>{const T=pick([36,60,72,90,120,180]),c=ri(1,T/6)*(360%T===0?1:1),k=Math.round(c);
+  if(ri(0,1))return num(`In a pie chart of ${T} students, ${k} chose swimming. What angle is the swimming sector (in degrees)?`,k/T*360,`Angle = ${k}/${T} × 360° = ${r2(k/T*360)}°.`,0.01);
+  let ang;do{ang=pick([30,45,60,72,90,120])}while((ang*T*2)%360);return num(`A pie chart shows how ${T*2} students travel to school. The bus sector is ${ang}°. How many students take the bus?`,r2(ang/360*T*2),`${ang}/360 × ${T*2} = ${r2(ang/360*T*2)}.`,0.01)},
+m_factor:()=>{const v=ri(0,2),a=pick([-7,-5,-4,-3,-2,-1,1,2,3,4,5,6]),b=pick([-6,-5,-3,-2,1,2,3,4,5,7]);
+  const quad=(B,C)=>['x²',B?sg2(B,'x'):'',C?sg(C):''].filter(Boolean).join(' ');
+  if(v===0)return mcq(`Expand (x ${sg(a)})(x ${sg(b)})`,[quad(a+b,a*b),quad(a+b,a+b),quad(a*b,a+b),quad(a-b,a*b),quad(a+b,-a*b)],`x × x + x × ${fP(b)} + ${fP(a)} × x + ${fP(a)} × ${fP(b)} = ${quad(a+b,a*b)}.`);
+  if(v===1)return mcq(`Factorise ${quad(a+b,a*b)}`,[`(x ${sg(a)})(x ${sg(b)})`,`(x ${sg(-a)})(x ${sg(-b)})`,`(x ${sg(a)})(x ${sg(-b)})`,`(x ${sg(a*b)})(x ${sg(1)})`],`Find two numbers that multiply to ${fN(a*b)} and add to ${fN(a+b)}: ${fN(a)} and ${fN(b)}.`);
+  const k=ri(2,12);return mcq(`Factorise x² − ${k*k}`,[`(x + ${k})(x − ${k})`,`(x − ${k})²`,`(x + ${k})²`,`(x − ${k*k})(x + 1)`],`Difference of two squares: a² − b² = (a + b)(a − b), with b = ${k}.`)},
+m_varn:()=>{const k=ri(2,9),x1=ri(2,8),x2=ri(2,12);
+  if(ri(0,1))return num(`y is directly proportional to x. When x = ${x1}, y = ${k*x1}. Find y when x = ${x2}.`,k*x2,`y = kx. k = ${k*x1} ÷ ${x1} = ${k}. So y = ${k} × ${x2} = ${k*x2}.`);
+  const K=k*x1*x2;return num(`y is inversely proportional to x. When x = ${x1}, y = ${K/x1}. Find y when x = ${x2}.`,K/x2,`y = k/x. k = ${x1} × ${K/x1} = ${K}. So y = ${K} ÷ ${x2} = ${K/x2}.`)},
+m_cong:()=>{const k=pick([2,3,4,1.5,2.5]),a=ri(2,9),b=ri(2,9);
+  if(ri(0,1))return num(`Triangle ABC is similar to triangle PQR. AB = ${a} cm, BC = ${b} cm and PQ = ${a*k} cm. Find QR in cm.`,b*k,`Scale factor = ${a*k} ÷ ${a} = ${k}. QR = ${b} × ${k} = ${b*k} cm.`,0.001);
+  const A=ri(3,20);return num(`Two similar shapes have lengths in the ratio 1 : ${k}. The smaller has an area of ${A} cm². Find the area of the larger in cm².`,A*k*k,`Area scale factor = ${k}² = ${k*k}. Area = ${A} × ${k*k} = ${A*k*k} cm².`,0.001)},
+m_ineq:()=>{const x=ri(-5,8),a=ri(2,7),b=ri(-9,9),c=a*x+b,v=ri(0,1);
+  if(v===0)return mcq(`Solve ${a}x ${sg(b)} > ${fN(c)}`,[`x > ${fN(x)}`,`x < ${fN(x)}`,`x > ${fN(x+1)}`,`x ≥ ${fN(x)}`],`${a}x > ${fN(c-b)}, so x > ${fN(x)}. Dividing by a positive number keeps the sign.`);
+  return mcq(`Solve −${a}x ≥ ${fN(-a*x)}`,[`x ≤ ${fN(x)}`,`x ≥ ${fN(x)}`,`x ≤ ${fN(-x)}`,`x > ${fN(x)}`],`Divide by −${a} and reverse the sign: x ≤ ${fN(x)}.`)},
+m_circ:()=>{const v=ri(0,3),x=ri(20,80);
+  if(v===0)return num(`A, B and C lie on a circle with centre O. ∠ACB = ${x}°. Find ∠AOB (in degrees).`,2*x,`The angle at the centre is twice the angle at the circumference: 2 × ${x}° = ${2*x}°.`);
+  if(v===1){const y=ri(60,130);return num(`ABCD is a cyclic quadrilateral and ∠A = ${y}°. Find ∠C (in degrees).`,180-y,`Opposite angles of a cyclic quadrilateral add up to 180°: 180° − ${y}° = ${180-y}°.`)}
+  if(v===2)return num(`AB is a diameter and C is on the circle. ∠CAB = ${x}°. Find ∠CBA (in degrees).`,90-x,`The angle in a semicircle (∠ACB) is 90°, so ∠CBA = 180° − 90° − ${x}° = ${90-x}°.`);
+  return num(`TA is a tangent to a circle with centre O at A. ∠AOT = ${x}°. Find ∠ATO (in degrees).`,90-x,`A tangent is perpendicular to the radius, so ∠OAT = 90°. ∠ATO = 180° − 90° − ${x}° = ${90-x}°.`)},
+m_vect:()=>{const p=ri(-5,6),q=ri(-5,6),r=ri(-5,6),s=ri(-5,6),V=(x,y)=>`(${fN(x)}, ${fN(y)})`,v=ri(0,2);
+  if(v===0)return mcq(`a = ${V(p,q)} and b = ${V(r,s)} as column vectors. Find a + b.`,[V(p+r,q+s),V(p-r,q-s),V(p*r,q*s),V(p+s,q+r),V(p+r+1,q+s),V(p+r,q+s-1)],`Add the top numbers and the bottom numbers: ${V(p+r,q+s)}.`);
+  if(v===1)return mcq(`a = ${V(p,q)} and b = ${V(r,s)}. Find 2a − b.`,[V(2*p-r,2*q-s),V(2*p+r,2*q+s),V(p-2*r,q-2*s),V(2*p-r,2*q+s),V(2*p-r+1,2*q-s),V(2*p-r,2*q-s-2)],`2a = ${V(2*p,2*q)}, then subtract b: ${V(2*p-r,2*q-s)}.`);
+  const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);return num(`Find |v| where v = ${V(a,-b)}.`,c,`|v| = √(${a}² + ${b}²) = √${a*a+b*b} = ${c}.`)},
+p_graph:()=>{const days=['Mon','Tue','Wed','Thu','Fri'],d=days.map(()=>ri(3,25));let i=ri(0,4),j=ri(0,4);if(j===i)j=(i+1)%5;if(d[i]===d[j])d[i]++;if(d[i]<d[j])[i,j]=[j,i];const tb=days.map((x,k)=>`${x} ${d[k]}`).join(', ');
+  return ri(0,1)?num(`Books read by a class: ${tb}. How many more books were read on ${days[i]} than on ${days[j]}?`,d[i]-d[j],`${d[i]} − ${d[j]} = ${d[i]-d[j]}.`)
+    :num(`Books read by a class: ${tb}. How many books were read altogether?`,d.reduce((a,x)=>a+x,0),`Add them all: ${d.join(' + ')} = ${d.reduce((a,x)=>a+x,0)}.`)},
+p_fm:()=>{const v=ri(0,2);
+  if(v===0){const a=ri(3,12),n=ri(3,10);return num(`What is the ${n}th multiple of ${a}?`,a*n,`${a} × ${n} = ${a*n}.`)}
+  if(v===1){const [N,c]=pick([[12,6],[18,6],[20,6],[24,8],[30,8],[36,9],[16,5],[28,6],[40,8]]);return num(`How many factors does ${N} have?`,c,`List them in pairs that multiply to ${N}. There are ${c} factors.`)}
+  const a=ri(2,6),b=ri(3,8),l=a*b/gcd(a,b);return num(`What is the smallest common multiple of ${a} and ${b}?`,l,`Multiples of ${a} and ${b}: the first one in both lists is ${l}.`)},
+p_mixed:()=>{const d=pick([3,4,5,6,8]),w=ri(1,5);let n;do{n=ri(1,d-1)}while(gcd(n,d)!==1);const I=w*d+n,v=ri(0,2);
+  if(v===0)return mcq(`Write ${I}/${d} as a mixed number.`,[`${w} ${n}/${d}`,`${w+1} ${n}/${d}`,`${n} ${w}/${d}`,`${w} ${d-n}/${d}`,`${w-1||w+2} ${n}/${d}`],`${I} ÷ ${d} = ${w} remainder ${n}, so ${w} ${n}/${d}.`);
+  if(v===1)return mcq(`Write ${w} ${n}/${d} as an improper fraction.`,[`${I}/${d}`,`${w+n}/${d}`,`${w*n}/${d}`,`${I+1}/${d}`],`${w} × ${d} + ${n} = ${I}, so ${I}/${d}.`);
+  const k=ri(2,8)*d;return num(`Find ${n}/${d} × ${k}.`,n*k/d,`${k} ÷ ${d} × ${n} = ${n*k/d}.`)},
+p_tri:()=>{const v=ri(0,2),x=ri(35,145);
+  if(v===0)return num(`In a parallelogram, one angle is ${x}°. What is the angle next to it (in degrees)?`,180-x,`Angles next to each other in a parallelogram add up to 180°: 180° − ${x}° = ${180-x}°.`);
+  if(v===1){const y=ri(10,80)*2;return num(`An isosceles triangle has one angle of ${y}° between its two equal sides. Find each of the other angles (in degrees).`,(180-y)/2,`(180° − ${y}°) ÷ 2 = ${(180-y)/2}°.`)}
+  return num(`In a parallelogram, one angle is ${x}°. What is the angle opposite it (in degrees)?`,x,`Opposite angles of a parallelogram are equal: ${x}°.`)},
+p_volume:()=>{const l=ri(2,15),b=ri(2,10),h=ri(2,12),v=ri(0,2);
+  if(v===0)return num(`A cuboid is ${l} cm long, ${b} cm wide and ${h} cm high. Find its volume in cm³.`,l*b*h,`Volume = length × breadth × height = ${l} × ${b} × ${h} = ${l*b*h} cm³.`);
+  if(v===1){const s=ri(2,10);return num(`A cube has edges of ${s} cm. Find its volume in cm³.`,s**3,`${s} × ${s} × ${s} = ${s**3} cm³.`)}
+  return num(`A tank ${l} cm by ${b} cm is filled with water to a height of ${h} cm. How many ml of water are there? (1 cm³ = 1 ml)`,l*b*h,`${l} × ${b} × ${h} = ${l*b*h} cm³ = ${l*b*h} ml.`)},
+p_rate:()=>{const v=ri(0,1);
+  if(v===0){const r=ri(4,20),t=ri(3,12);return num(`A tap fills ${r} litres of water every minute. How many litres does it fill in ${t} minutes?`,r*t,`${r} × ${t} = ${r*t} litres.`)}
+  const u=ri(2,9),n=ri(2,5),m=ri(6,12);return num(`${n} kg of rice cost $${u*n}. How much do ${m} kg cost (in $)?`,u*m,`1 kg costs $${u*n} ÷ ${n} = $${u}. ${m} kg cost ${m} × $${u} = $${u*m}.`)},
+p_circle:()=>{const r=ri(2,20),v=ri(0,2);
+  if(v===0)return num(`A circle has a radius of ${r} cm. What is its diameter in cm?`,2*r,`Diameter = 2 × radius = ${2*r} cm.`);
+  if(v===1)return num(`Find the circumference of a circle of diameter ${2*r} cm. Take π = 3.14.`,r2(3.14*2*r),`Circumference = π × d = 3.14 × ${2*r} = ${r2(3.14*2*r)} cm.`,0.006);
+  return num(`Find the area of a circle of radius ${r} cm. Take π = 3.14.`,r2(3.14*r*r),`Area = π × r × r = 3.14 × ${r} × ${r} = ${r2(3.14*r*r)} cm².`,0.006)},
+p_pie:()=>{const T=pick([40,60,80,100,120,200]),f=pick([[1,2],[1,4],[3,4],[1,5],[1,10]]);
+  if(ri(0,1))return num(`A pie chart shows the favourite fruits of ${T} pupils. The apple sector is ${f[0]}/${f[1]} of the circle. How many pupils chose apples?`,T*f[0]/f[1],`${f[0]}/${f[1]} × ${T} = ${T*f[0]/f[1]}.`);
+  const a=pick([90,180,45]);return mcq(`A sector of a pie chart has an angle of ${a}°. What fraction of the whole is it?`,[frac(a,360),frac(a,180),frac(a,100),frac(360,a)],`${a}° out of 360° = ${frac(a,360)}.`)}
+});
+
+Object.assign(NOTES,{
+m_hcf:['A prime number has exactly two factors: 1 and itself (2, 3, 5, 7, 11…). 1 is not prime.','Prime factorisation: keep dividing by primes, e.g. 360 = 2³ × 3² × 5.','HCF (highest common factor): multiply the primes common to both, using the lowest powers.','LCM (lowest common multiple): multiply every prime that appears, using the highest powers.'],
+m_approx:['Decimal places count digits after the decimal point.','Significant figures start at the first non-zero digit: 0.00352 to 2 s.f. is 0.0035.','If the next digit is 5 or more, round up; otherwise round down.','Estimate by rounding each number to 1 s.f. before calculating, then check your real answer is close.'],
+m_pattern:['A linear sequence goes up or down by the same amount each time (the common difference d).','General term: Tₙ = dn + c. Find d, then use T₁ to find c.','Check your formula with the second or third term.','Other patterns: square numbers (1, 4, 9, 16 …), cube numbers, and patterns of shapes.'],
+m_angle:['Angles on a straight line = 180°; at a point = 360°; vertically opposite angles are equal.','With parallel lines: corresponding angles are equal, alternate angles are equal, interior angles add up to 180°.','Angles in a triangle add up to 180°; the exterior angle equals the sum of the two interior opposite angles.','Polygon interior angles add up to (n − 2) × 180°. Exterior angles always add up to 360°.'],
+m_statd:['Bar graphs compare categories; line graphs show change over time; pie charts show parts of a whole.','Pie chart angle = (frequency ÷ total) × 360°.','Dot diagrams and stem-and-leaf diagrams show every data value.','Read the scale and the key carefully before answering.'],
+m_factor:['Expand (a + b)(c + d) by multiplying every term: ac + ad + bc + bd.','Special results: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; (a + b)(a − b) = a² − b².','Factorise by taking out the common factor first: 6x + 9 = 3(2x + 3).','x² + bx + c: find two numbers that multiply to c and add to b.'],
+m_varn:['Direct proportion: y = kx. When x doubles, y doubles. The graph is a straight line through the origin.','Inverse proportion: y = k/x. When x doubles, y halves.','Find k first using the given pair of values, then use the equation.','Also y ∝ x² (y = kx²) and y ∝ 1/x² (y = k/x²).'],
+m_cong:['Congruent shapes are identical in shape and size. Tests for triangles: SSS, SAS, ASA, AAS, RHS.','Similar shapes have the same angles and their sides in the same ratio.','Length scale factor k: corresponding sides are multiplied by k.','Area scale factor is k²; volume scale factor is k³.'],
+m_ineq:['Solve inequalities like equations: < (less than), > (greater than), ≤, ≥.','If you multiply or divide by a negative number, reverse the inequality sign.','Show solutions on a number line: an open circle for < or >, a filled circle for ≤ or ≥.','If x must be an integer, list the whole numbers that fit.'],
+m_graph:['Linear graphs y = mx + c are straight lines.','Quadratic graphs y = ax² + bx + c are parabolas: U-shaped if a > 0, ∩-shaped if a < 0. The line of symmetry passes through the turning point.','Cubic graphs y = ax³ have an S-shape; reciprocal graphs y = a/x have two separate branches.','To check if a point is on a graph, substitute x and see if you get the y value.'],
+m_sets:['ξ is the universal set; ∅ is the empty set; n(A) is the number of elements in A.','A ∩ B (intersection): in both. A ∪ B (union): in either. A′ (complement): not in A.','Use a Venn diagram: fill in the overlap first, then the rest of each circle.','n(A ∪ B) = n(A) + n(B) − n(A ∩ B).'],
+m_circ:['The angle in a semicircle is 90°.','The angle at the centre is twice the angle at the circumference subtended by the same arc.','Angles in the same segment are equal; opposite angles of a cyclic quadrilateral add up to 180°.','A tangent is perpendicular to the radius at the point of contact; two tangents from an external point are equal in length.'],
+m_vect:['A vector has size (magnitude) and direction. Write it as a column vector (x over y).','Add or subtract vectors by adding or subtracting their components.','Magnitude |(x, y)| = √(x² + y²).','Parallel vectors are multiples of each other: b = ka.'],
+b_mol:['Carbohydrates: simple sugars (glucose) and large molecules (starch, glycogen, cellulose). Main energy source.','Proteins: chains of amino acids. Used for growth, repair, enzymes and antibodies.','Fats: made of fatty acids and glycerol. Store energy and insulate.','Water is the solvent for reactions and transport.','Tests: iodine (starch), Benedict\'s (reducing sugar), biuret (protein), ethanol emulsion (fat).'],
+b_plant:['Leaves are adapted for photosynthesis: broad, thin, with many chloroplasts and stomata.','Xylem carries water and mineral salts up from the roots; phloem carries sugars and amino acids around the plant.','Water enters root hair cells by osmosis and moves up the xylem in the transpiration stream.','Transpiration is the loss of water vapour through stomata. It is faster when hot, dry, windy and bright.','Wilting happens when a plant loses water faster than it takes it in.'],
+b_excr:['Excretion removes metabolic waste: CO₂ (lungs), urea (kidneys), excess water and salts.','Excess amino acids are broken down in the liver (deamination) to form urea.','Each kidney has many nephrons: blood is filtered under pressure, then useful substances (all glucose, some water and salts) are reabsorbed.','Urine (water, urea, salts) passes down the ureters to the bladder.','Kidney failure is treated with dialysis or a kidney transplant.'],
+b_homeo:['Homeostasis keeps the internal environment steady (temperature, blood glucose, water) using negative feedback.','Blood glucose: insulin lowers it; glucagon raises it. Both come from the pancreas.','Too hot: sweating and vasodilation. Too cold: shivering and vasoconstriction.','The nervous system sends fast electrical impulses; hormones are slower chemical messages carried in the blood.','Reflex arc: receptor → sensory neurone → relay neurone → motor neurone → effector.'],
+b_disease:['Pathogens are microorganisms that cause disease: viruses, bacteria, fungi.','They spread through air (droplets), water, food, contact and vectors such as mosquitoes.','White blood cells engulf pathogens and make antibodies.','Vaccines give immunity; antibiotics kill bacteria but not viruses.','Prevent spread: wash hands, cover sneezes, remove stagnant water, get vaccinated.'],
+b_eco:['Ecosystem = community (all populations) + physical environment.','Energy flows from the Sun through producers to consumers. About 90% is lost at each step, mostly as heat.','Food chains and food webs; pyramids of numbers and biomass.','Carbon cycle: photosynthesis removes CO₂; respiration, combustion and decomposition release it.','Human impact: deforestation, pollution, eutrophication and overfishing. Conservation protects biodiversity.'],
+b_dna:['DNA is a double helix made of nucleotides with four bases: A, T, C and G. A pairs with T, C pairs with G.','A gene is a section of DNA that codes for one protein.','Chromosomes are long DNA molecules found in the nucleus.','A mutation is a change in the DNA sequence.','Genetic engineering moves a gene from one organism into another, e.g. bacteria making human insulin.'],
+c_qa:['Test for cations with aqueous NaOH (and NH₃): Cu²⁺ light blue; Fe²⁺ green; Fe³⁺ red-brown; Zn²⁺, Al³⁺, Ca²⁺ white.','Some white precipitates dissolve in excess NaOH (Zn²⁺, Al³⁺); Zn²⁺ also dissolves in excess NH₃.','Anions: carbonate (add acid, CO₂ turns limewater milky); chloride (HNO₃ then AgNO₃, white ppt); sulfate (acid then Ba(NO₃)₂, white ppt).','Gases: H₂ pops; O₂ relights a glowing splint; CO₂ limewater milky; NH₃ turns damp red litmus blue; Cl₂ bleaches damp litmus.'],
+c_electro:['Electrolysis breaks down an ionic compound using electricity. The electrolyte must be molten or in solution.','Cations go to the cathode (−) and gain electrons (reduction); anions go to the anode (+) and lose electrons (oxidation).','Molten NaCl gives sodium at the cathode and chlorine at the anode.','In solutions, the less reactive ion is usually discharged (e.g. hydrogen instead of sodium).','Uses: electroplating (the object is the cathode), purifying copper, extracting reactive metals.'],
+c_org:['Organic compounds contain carbon. A homologous series has the same general formula and similar chemical properties.','Alkanes CₙH₂ₙ₊₂ are saturated and burn as fuels. Alkenes CₙH₂ₙ have a C=C bond and decolourise bromine water.','Crude oil is separated by fractional distillation; cracking breaks long chains into smaller, more useful ones.','Alcohols (–OH), e.g. ethanol, are made by fermentation or by hydration of ethene. Carboxylic acids (–COOH) react like weak acids.','Addition polymers (poly(ethene)) are made from alkenes; plastics are hard to biodegrade.'],
+c_air:['Clean air is about 78% nitrogen, 21% oxygen, plus argon, carbon dioxide and water vapour.','Pollutants: carbon monoxide (incomplete combustion; poisonous), sulfur dioxide and nitrogen oxides (acid rain), unburnt hydrocarbons.','Catalytic converters change CO, NOₓ and unburnt hydrocarbons into CO₂, N₂ and H₂O.','Greenhouse gases (CO₂, methane) trap heat and cause global warming.','Reduce pollution: cleaner fuels, public transport, renewable energy.'],
+e_art:['"a" before consonant sounds, "an" before vowel sounds (an hour, a university).','"the" for something specific or unique (the sun, the book I lent you).','Countable nouns: many, a few, fewer. Uncountable nouns: much, a little, less.','No article for general plurals and uncountable nouns: Dogs are loyal. Water is precious.'],
+e_cond:['Zero conditional (always true): If you heat ice, it melts.','First conditional (likely future): If it rains, we will stay in.','Second conditional (imaginary present): If I had wings, I would fly.','Third conditional (past that did not happen): If she had studied, she would have passed.'],
+e_speech:['Direct speech uses the exact words inside quotation marks.','Reported speech: change pronouns and move tenses back (am → was, will → would, can → could).','Change time and place words: today → that day, tomorrow → the next day, here → there.','Questions become statements: She asked where I lived. Commands use to-infinitives: He told me to sit.'],
+e_summary:['Read the question to know exactly what to summarise.','Underline the key points in the passage; ignore examples, repetition and description.','Rewrite the points in your own words and join them with connectors.','Keep within the word limit and check you have covered every key point.'],
+e_visual:['Identify the purpose (inform, persuade, entertain) and the target audience.','Look at headlines, images, colours, fonts and layout: each choice has an effect.','Persuasive techniques: imperatives (Act now!), questions, statistics, testimonials, urgency.','Support answers with specific evidence from the text.'],
+z_guan:['关联词把两个句子连成一个。','因果：因为……所以；转折：虽然……但是／还是；条件：只要……就；假设：如果……就；递进：不但……而且。','关联词要前后配对，不能乱配。'],
+z_xiuci:['比喻：用“像、好像、仿佛”把一样东西比作另一样东西。','拟人：把东西当作人来写，让它会说、会笑、会哭。','夸张：故意说得很大或很小，加强感情。','排比：三个或更多结构相同的句子连在一起，加强语气。'],
+z_yyw:['应用文包括电邮、书信、通知、投诉、建议等。','格式：称呼、问候、正文、结尾祝福语、署名、日期。','正文要写清楚目的、经过和要求，分段写。','语气要礼貌，用词要正式，对象不同用词也不同。'],
+p_shapes:['2D shapes: circle, triangle (3 sides), square and rectangle (4 sides), pentagon (5), hexagon (6).','Half circle = semicircle; quarter circle is one quarter of a circle.','Patterns repeat by shape, size, colour or direction. Find the repeating part first.','We can make new shapes by putting shapes together.'],
+p_graph:['Picture graphs use pictures; check the key (e.g. 1 picture = 2 children).','Bar graphs compare amounts using bars. Read the scale carefully.','Line graphs show how something changes over time.','Use subtraction for "how many more" and addition for "altogether".'],
+p_fm:['A factor divides a number exactly: the factors of 12 are 1, 2, 3, 4, 6, 12.','Multiples are the times table of a number: multiples of 4 are 4, 8, 12, 16 …','A common factor is a factor of both numbers; a common multiple is a multiple of both.','Find factors in pairs: 1 × 12, 2 × 6, 3 × 4.'],
+p_mixed:['A proper fraction is less than 1 (3/4). An improper fraction is 1 or more (7/4).','A mixed number has a whole number and a fraction: 1 3/4.','Improper to mixed: divide. 7 ÷ 4 = 1 remainder 3, so 1 3/4.','Mixed to improper: whole × denominator + numerator. 1 3/4 = (1 × 4 + 3)/4 = 7/4.'],
+p_symm:['A line of symmetry splits a shape into two matching halves.','Square: 4 lines. Rectangle: 2. Equilateral triangle: 3. Circle: many.','A net is a flat shape that folds into a solid. A cube\'s net has 6 squares.','Check symmetry by folding the shape along the line.'],
+p_tri:['Angles in a triangle add up to 180°. Isosceles triangles have two equal sides and two equal angles; equilateral triangles have all angles 60°.','Parallelogram: opposite sides parallel and equal; opposite angles equal; angles next to each other add up to 180°.','Rhombus: a parallelogram with all four sides equal.','Trapezium: exactly one pair of parallel sides.'],
+p_volume:['Volume is the space a solid takes up, in cubic units (cm³, m³).','Cuboid: volume = length × breadth × height. Cube: edge × edge × edge.','1 ℓ = 1000 ml = 1000 cm³; 1 ml = 1 cm³.','Water in a tank: volume = base area × height of water.'],
+p_rate:['A rate tells how much for each unit: $3 per kg, 12 litres per minute.','Total = rate × number of units.','Find the value of 1 unit first (unitary method), then multiply.','Read the units carefully (per minute, per hour).'],
+p_circle:['The radius goes from the centre to the edge; the diameter goes across through the centre. d = 2r.','Circumference (distance around) = π × d = 2 × π × r.','Area = π × r × r.','Use π = 3.14 or 22/7 as the question says.'],
+p_pie:['A pie chart shows parts of a whole. The whole circle is 360°.','Half = 180°, quarter = 90°, one-eighth = 45°.','To find a number: fraction of the circle × total.','All the parts add up to the total.'],
+p_e_tense:['Simple present for habits: She plays every day.','Present continuous for now: The baby is sleeping.','Simple past for finished actions: We went yesterday.','Future: will + verb: I will visit tomorrow.'],
+p_e_prep:['Place: in (inside), on (on top), under (below), beside (next to), between.','Time: at (clock times), on (days and dates), in (months, years, seasons).','Movement: into, out of, across, through.','Read the whole sentence to choose the best preposition.'],
+p_e_conj:['and: adds ideas. but: shows a contrast. or: gives a choice.','so: shows a result. because: gives a reason.','Use connectors to join two short sentences into one.','Check that the joined sentence still makes sense.'],
+p_s_resp:['We breathe in through the nose, down the windpipe, into the lungs.','In the air sacs, oxygen enters the blood and carbon dioxide leaves it.','The heart pumps blood through blood vessels to all parts of the body.','Fish use gills; plants take in air through tiny openings in their leaves.'],
+p_s_repro:['Flower parts: anther (makes pollen), stigma (receives pollen), ovary (contains ovules).','Pollination → fertilisation → the ovary becomes the fruit, the ovules become seeds.','Seeds are dispersed by wind, water, animals or splitting.','In humans, a sperm fertilises an egg; the baby grows in the womb.'],
+p_s_photo:['Plants make their own food (sugar) by photosynthesis.','They need light, water and carbon dioxide; chlorophyll traps the light.','Oxygen is given out.','Extra sugar is stored as starch in leaves, stems, roots or fruits.'],
+p_s_energy:['The Sun is our main source of energy.','Forms of energy: light, heat, sound, electrical, kinetic (moving), potential (stored), chemical (in food and fuels).','Energy changes form but is not used up; some is always changed to heat.','Renewable sources: solar, wind, water. Non-renewable: coal, oil, natural gas.'],
+p_s_adapt:['Adaptations are features or behaviours that help living things survive.','For getting food: long beaks, sharp claws, sticky tongues.','For protection: camouflage, thick shells, spines, warning colours.','For the environment: thick fur for cold, water storage in cacti, breathing roots in mangroves.'],
+p_s_impact:['People change the environment by cutting forests, building, polluting air, water and land.','This destroys habitats and can make species extinct.','Pollution harms living things: plastic in the sea, smoke in the air.','We can help: 3Rs (reduce, reuse, recycle), save water and electricity, protect nature reserves.'],
+p_z_guan:['关联词让句子连在一起。','因为……所以（原因和结果）；虽然……但是（意思相反）。','如果……就（假设）；一边……一边（同时做两件事）。']});
+
+Object.assign(NX,{
+m_hcf:{i:'Every whole number is built from primes, like a number\'s DNA.',m:['Calling 1 a prime number.','Mixing up HCF (biggest shared factor) and LCM (smallest shared multiple).'],d:'tree'},
+m_approx:{i:'Rounding gives sensible answers; estimating checks if an answer is reasonable.',m:['Counting leading zeros as significant figures.','Dropping placeholder zeros: 45 678 to 2 s.f. is 46 000, not 46.']},
+m_pattern:{i:'Patterns let you predict any term without listing them all.',m:['Using the first term as c: for 5, 8, 11 … Tₙ = 3n + 2, not 3n + 5.','Forgetting d is negative in a decreasing sequence.']},
+m_angle:{i:'A few angle facts let you find any missing angle.',m:['Using 360° for the angles in a triangle.','Mixing up alternate (Z) and corresponding (F) angles.'],d:'parallel'},
+m_statd:{i:'Choose the diagram that tells the story of the data best.',m:['Forgetting to multiply by 360° for pie-chart angles.','Reading the bar height without checking the scale.'],d:'pie'},
+m_factor:{i:'Expanding and factorising are opposites: one opens brackets, the other closes them.',m:['(x + 3)² = x² + 9 is wrong: it is x² + 6x + 9.','Not taking out the common factor first.']},
+m_varn:{i:'Proportion tells you how one quantity changes when another changes.',m:['Using y = kx for inverse proportion (it should be y = k/x).','Forgetting to find k first.']},
+m_cong:{i:'Similar shapes are enlargements of each other.',m:['Using the length scale factor for areas (use k²).','Matching the wrong corresponding sides.']},
+m_ineq:{i:'Inequalities describe a range of answers, not just one.',m:['Forgetting to reverse the sign when dividing by a negative.','Using a filled circle for < on the number line.']},
+m_graph:{i:'The shape of a graph tells you the type of relationship.',m:['Joining plotted points of a curve with straight lines.','Mixing up the y-intercept and the x-intercept.'],d:'quad'},
+m_sets:{i:'Sets organise things into groups so you can count overlaps.',m:['Counting the overlap twice in A ∪ B.','Leaving out the elements outside both circles.'],d:'venn'},
+m_circ:{i:'Circles have hidden angle facts that unlock geometry problems.',m:['Using the angle-at-centre rule when the angles stand on different arcs.','Forgetting the tangent makes a right angle with the radius.'],d:'circlethm'},
+m_vect:{i:'Vectors describe a movement: how far and in which direction.',m:['Adding magnitudes instead of components.','Swapping the top and bottom numbers.'],d:'vector'},
+b_mol:{i:'Living things are made of a few types of large molecules.',m:['Saying proteins are made of glucose.','Mixing up the food tests and their colours.']},
+b_plant:{i:'Plants move water up and food around using two kinds of tubes.',m:['Mixing up xylem (water) and phloem (food).','Saying transpiration is the same as respiration.'],d:'plant'},
+b_excr:{i:'Excretion removes the waste our cells make.',m:['Saying faeces are excretion (they are egestion: undigested food).','Saying urea is made in the kidneys (it is made in the liver).'],d:'kidney'},
+b_homeo:{i:'The body keeps conditions steady using nerves and hormones.',m:['Saying blood vessels move towards the skin (they widen or narrow).','Saying insulin is an enzyme (it is a hormone).'],d:'reflex'},
+b_disease:{i:'Infectious diseases spread; the body and medicine fight back.',m:['Taking antibiotics for a cold or flu.','Saying a vaccine cures an infection you already have.']},
+b_eco:{i:'Every living thing depends on others and on its environment.',m:['Drawing food chain arrows towards the food (they point to the eater).','Saying energy is recycled (energy flows; nutrients cycle).'],d:'chain'},
+b_dna:{i:'DNA carries the instructions for building every living thing.',m:['Pairing A with C.','Saying a gene is a whole chromosome.'],d:'dna'},
+c_qa:{i:'Colour changes and precipitates reveal which ions are present.',m:['Mixing up Fe²⁺ (green) and Fe³⁺ (red-brown).','Using hydrochloric acid in the chloride test (it adds chloride ions).']},
+c_electro:{i:'Electricity can pull ionic compounds apart.',m:['Mixing up anode and cathode: remember PANIC (Positive Anode, Negative Is Cathode).','Saying solid ionic compounds can be electrolysed.'],d:'electro'},
+c_org:{i:'Carbon forms chains and rings that make fuels, plastics and medicines.',m:['Writing the alkene formula as CₙH₂ₙ₊₂.','Saying cracking separates crude oil (fractional distillation does).']},
+c_air:{i:'Clean air needs us to control what we burn and release.',m:['Saying CO₂ causes acid rain (SO₂ and NOₓ mainly do).','Saying catalytic converters remove CO₂.']},
+e_art:{i:'Small words like a, an, the and some tell the reader exactly what you mean.',m:['"a hour" should be "an hour".','"many advices" should be "a lot of advice".']},
+e_cond:{i:'Conditionals talk about what happens if something else happens.',m:['"If I will see him, I tell him" should be "If I see him, I will tell him".','"If I was you" in formal writing: "If I were you".']},
+e_speech:{i:'Reported speech tells what someone said without quoting them exactly.',m:['Keeping the question word order: "She asked where did I live".','Forgetting to change the pronouns.']},
+e_summary:{i:'A summary gives the main points briefly, in your own words.',m:['Copying sentences word for word.','Going over the word limit.']},
+e_visual:{i:'Visual texts combine words and images to inform or persuade.',m:['Describing the picture without explaining its effect.','Ignoring the audience and purpose.']},
+z_guan:{i:'关联词让句子之间的关系更清楚。',m:['“虽然……所以”不配对。','关联词的位置放错。']},
+z_xiuci:{i:'修辞让文章更生动。',m:['把有“像”字但不是比喻的句子当作比喻，例如“他好像生病了”是推测。','分不清拟人和比喻。']},
+z_yyw:{i:'应用文要格式正确、目的清楚、语气得体。',m:['忘了写称呼或署名。','语气太随便或不礼貌。']},
+p_shapes:{i:'Shapes are all around us, and patterns repeat in a rule.',m:['Thinking a square is not a rectangle (it is a special rectangle).','Counting the same side twice.'],d:'shapes'},
+p_graph:{i:'Graphs turn numbers into pictures that are easy to compare.',m:['Forgetting the key in picture graphs.','Misreading the scale on bar graphs.'],d:'stat'},
+p_fm:{i:'Factors divide into a number; multiples come from its times table.',m:['Mixing up factors and multiples.','Forgetting 1 and the number itself are factors.'],d:'array'},
+p_mixed:{i:'Mixed numbers and improper fractions are two ways of writing the same amount.',m:['Adding the whole number to the numerator without multiplying.','Leaving the remainder out.'],d:'fracbar'},
+p_symm:{i:'Symmetrical shapes look the same on both sides of a line.',m:['Thinking a rectangle\'s diagonals are lines of symmetry.','Thinking any 6 squares joined together make a cube net.'],d:'symm'},
+p_tri:{i:'Triangles and four-sided shapes have angle rules you can use.',m:['Thinking all angles in a parallelogram are equal.','Mixing up rhombus and trapezium.'],d:'angles'},
+p_volume:{i:'Volume measures the space inside a solid.',m:['Adding the lengths instead of multiplying them.','Writing cm² instead of cm³.'],d:'cuboid'},
+p_rate:{i:'A rate tells you how much for each one.',m:['Dividing when you should multiply.','Mixing up the units (per minute, per hour).']},
+p_circle:{i:'Every point on a circle is the same distance from the centre.',m:['Using the diameter in the area formula.','Mixing up circumference and area.'],d:'circlethm'},
+p_pie:{i:'A pie chart shows how a whole is shared out.',m:['Forgetting the whole circle is 360°.','Adding parts that do not make the total.'],d:'pie'},
+p_e_tense:{i:'Tenses show when something happens.',m:['"Yesterday I go" should be "Yesterday I went".','"He sleeping" should be "He is sleeping".'],d:'timeline'},
+p_e_prep:{i:'Prepositions show where and when.',m:['"in Monday" should be "on Monday".','"at June" should be "in June".']},
+p_e_conj:{i:'Connectors join ideas into longer sentences.',m:['Using "so" when you mean "because".','Joining two ideas that do not fit together.']},
+p_s_resp:{i:'Our lungs and heart work together to bring oxygen to every part of the body.',m:['Saying we breathe in only oxygen (air is mostly nitrogen).','Saying the heart cleans the blood.'],d:'heart',p:'human lungs and heart model'},
+p_s_repro:{i:'Living things reproduce to make more of their own kind.',m:['Mixing up pollination and fertilisation.','Saying all seeds are dispersed by wind.'],d:'flower',p:'parts of a flower pollination'},
+p_s_photo:{i:'Plants make their own food using sunlight.',m:['Saying plants get food from the soil.','Saying plants give out carbon dioxide when making food.'],d:'leaf',p:'leaf photosynthesis'},
+p_s_energy:{i:'Energy is never used up; it changes from one form to another.',m:['Saying energy disappears.','Saying batteries store electricity (they store chemical energy).']},
+p_s_adapt:{i:'Animals and plants have special features to survive where they live.',m:['Saying a camel\'s hump stores water.','Saying animals choose to grow adaptations.'],p:'animal adaptations camouflage'},
+p_s_impact:{i:'People can harm or protect the environment.',m:['Thinking recycling alone solves pollution (reducing matters most).','Saying only factories pollute.'],p:'Singapore nature reserve conservation'},
+p_z_guan:{i:'关联词把两个意思连在一起。',m:['前后关联词不配对。','用错关联词，意思不通。']}});
+
+Object.assign(DIAG,{
+tree:()=>dS(360,210,'Factor tree',dC(180,24,18,'f1')+dT(180,29,'60','tx b')+dL(170,40,120,70)+dL(190,40,240,70)+dC(110,82,15,'f2')+dT(110,87,'2','tx b')+dC(250,82,15,'b2')+dT(250,87,'30','tx b')+dL(240,96,200,124)+dL(260,96,300,124)+dC(195,136,15,'f2')+dT(195,141,'2','tx b')+dC(305,136,15,'b2')+dT(305,141,'15','tx b')+dL(298,150,275,172)+dL(312,150,335,172)+dC(275,184,14,'f2')+dT(275,189,'3','tx b')+dC(335,184,14,'f2')+dT(335,189,'5','tx b')+dT(90,170,'60 = 2² × 3 × 5','tx b')+dT(90,192,'primes are the circled ends','mu')),
+parallel:()=>dS(360,160,'Parallel lines',dL(20,50,340,50,'ln hi')+dL(20,120,340,120,'ln hi')+dL(110,10,250,155)+`<path d="M139 50 A20 20 0 0 1 132 36" class="ln acc"/><path d="M231 120 A20 20 0 0 1 224 106" class="ln acc"/>`+dT(170,40,'a','tx b')+dT(260,112,'a','tx b')+dT(20,148,'alternate angles are equal (Z)','mu','start')),
+pie:()=>dS(360,170,'Pie chart',`<path d="M90 85 L90 15 A70 70 0 0 1 160 85 Z" class="f1"/><path d="M90 85 L160 85 A70 70 0 0 1 20 85 Z" class="f2"/><path d="M90 85 L20 85 A70 70 0 0 1 90 15 Z" class="b2"/>`+dT(115,60,'90°','tx b')+dT(90,128,'180°','tx b')+dT(65,62,'90°','tx b')+dT(270,70,'angle =','tx')+dT(270,92,'part ÷ total × 360°','tx b')),
+venn:()=>dS(360,170,'Venn diagram',dR(20,10,320,150,'ln',4)+`<circle cx="140" cy="85" r="58" class="f1" style="opacity:.6"/><circle cx="220" cy="85" r="58" class="f2" style="opacity:.6"/>`+dT(110,88,'A only','tx b')+dT(180,88,'A ∩ B','tx b')+dT(250,88,'B only','tx b')+dT(320,30,'ξ','tx b','end')+dT(60,150,'neither','mu')),
+circlethm:()=>dS(360,190,'Circle',dC(110,95,75,'b2')+dC(110,95,3,'fi')+dL(110,95,185,95)+dT(150,88,'r')+dL(35,95,185,95,'ln dash')+dT(110,115,'d = 2r','tx b')+dT(270,60,'angle in a','tx')+dT(270,80,'semicircle = 90°','tx b')+dT(270,120,'tangent ⟂ radius','tx b')),
+vector:()=>dS(360,170,'Vector',[...Array(9)].map((_,i)=>dL(30+i*30,20,30+i*30,150,'ln dash')).join('').replace(/class="ln dash"/g,'class="ln dash" style="opacity:.25"')+dL(60,140,180,50,'ln hi',1)+dT(100,85,'v','tx b')+`<path d="M60 140 L180 140 L180 50" class="ln acc dash"/>`+dT(120,158,'4 right','tx')+dT(186,100,'3 up','tx','start')+dT(290,80,'v = (4, 3)','tx b')+dT(290,104,'|v| = 5','tx b')),
+kidney:()=>dBoxes(['Blood enters the kidney','Filtered in the nephron','Glucose & some water reabsorbed','Urine → ureter → bladder'],10,'Kidney'),
+reflex:()=>dBoxes(['Receptor (e.g. skin)','Sensory neurone','Relay neurone (spinal cord)','Motor neurone','Effector (muscle)'],10,'Reflex arc'),
+dna:()=>dS(360,170,'DNA',[...Array(8)].map((_,i)=>{const y=20+i*18,x1=120+30*Math.sin(i*0.8),x2=240-30*Math.sin(i*0.8);return dL(x1,y,x2,y,'ln')+dC(x1,y,5,'f1')+dC(x2,y,5,'f2')+dT((x1+x2)/2,y-3,['A–T','C–G','T–A','G–C'][i%4],'mu')}).join('')+dT(345,20,'double helix','tx b','end')),
+electro:()=>dS(360,180,'Electrolysis',dR(70,60,220,100,'b2',4)+dR(110,30,16,110,'bx',2)+dR(234,30,16,110,'bx',2)+dL(118,30,118,14)+dL(242,30,242,14)+dL(118,14,242,14)+dR(165,6,30,16,'f2',2)+dT(118,160,'cathode (−)','tx b')+dT(242,160,'anode (+)','tx b')+dT(160,110,'← + ions','mu')+dT(200,86,'− ions →','mu')),
+symm:()=>dS(360,160,'Symmetry',dR(40,30,100,100,'f1',0)+dL(90,20,90,140,'ln acc dash')+dL(30,80,150,80,'ln acc dash')+dL(35,25,145,135,'ln acc dash')+dL(145,25,35,135,'ln acc dash')+dT(90,154,'square: 4 lines','tx b')+dR(200,50,130,60,'f2',0)+dL(265,40,265,120,'ln dash')+dL(190,80,340,80,'ln dash')+dT(265,154,'rectangle: 2 lines','tx b')),
+cuboid:()=>dS(360,170,'Cuboid',`<path d="M60 60 L200 60 L240 30 L100 30 Z" class="b2"/><path d="M200 60 L240 30 L240 110 L200 140 Z" class="f2"/>`+dR(60,60,140,80,'f1',0)+dT(130,158,'length','tx')+dT(230,140,'breadth','tx','start')+dT(50,104,'height','tx','end')+dT(300,60,'V = l × b × h','tx b')),
+flower:()=>dS(360,190,'Flower parts',[0,72,144,216,288].map(a=>`<ellipse cx="${120+38*Math.cos(a*Math.PI/180)}" cy="${80+38*Math.sin(a*Math.PI/180)}" rx="24" ry="14" transform="rotate(${a} ${120+38*Math.cos(a*Math.PI/180)} ${80+38*Math.sin(a*Math.PI/180)})" class="f2"/>`).join('')+dC(120,80,18,'f1')+dL(120,98,120,180,'ln hi')+[['petal: attracts insects',40],['anther: makes pollen',80],['stigma: receives pollen',115],['ovary: becomes the fruit',150]].map(([t,y])=>dL(175,y,205,y,'ln dash')+dT(210,y+4,t,'tx','start')).join(''))});
 
 /* ---------- views ---------- */
 const day=()=>S.log[dk()]||{};
