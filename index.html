@@ -143,6 +143,27 @@ ruby.py{display:inline-flex;vertical-align:bottom;flex-direction:column-reverse;
 .spk{border:0;background:var(--soft);color:var(--ink);border-radius:999px;width:34px;height:34px;min-height:0;padding:0;font-size:16px;line-height:1;margin:0 8px 0 0;vertical-align:middle;cursor:pointer;flex:none}
 .zh>.spk,.note>.spk,.bigidea>.spk,td>.spk,h3>.spk{margin:0 0 0 8px}.spk.on{background:var(--hi);color:var(--card);animation:spk 1s infinite}
 @keyframes spk{50%{transform:scale(1.12)}}.opt ruby.py rt{font-size:.55em}
+
+nav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}@media(max-width:420px){nav button{font-size:11px}}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+label.btn,a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:0 16px;background:var(--hi);color:light-dark(#fff,#08140f);font-weight:700;font-size:16px;cursor:pointer;margin:0;text-decoration:none}
+label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
+.ftagrow{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.ftagrow:empty{display:none}
+.fchip{min-height:32px;padding:0 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;flex:none}.fchip.on{background:var(--hi);color:var(--card)}
+.fmonth{margin:18px 0 8px;font-size:15px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fcard{display:flex;flex-direction:column;align-items:stretch;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;font-weight:400;min-height:0}
+.fth{position:relative;display:block;aspect-ratio:4/3;background:var(--soft)}.fth img{width:100%;height:100%;object-fit:cover;display:block}
+.fic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px}.fic small{font-size:12px;font-weight:700;color:var(--mute)}
+.fcloud{position:absolute;right:6px;top:6px;background:var(--card);border-radius:999px;padding:1px 7px;font-size:13px}
+.fmeta{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px;font-size:13px}.fmeta b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftags{color:var(--hi);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center}
+.ovl{position:fixed;inset:0;z-index:40;background:rgba(10,20,15,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.ovbox{background:var(--card);border-radius:18px;padding:16px;width:100%;max-width:520px;max-height:calc(100dvh - 24px);overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.ovbox.wide{max-width:760px}
+@media(min-width:700px){.ovl{align-items:center}}
+.fview{background:var(--soft);border-radius:12px;display:flex;justify-content:center;align-items:center;min-height:160px;overflow:hidden}
+.fview img,.fview video{max-width:100%;max-height:62dvh;display:block}.fview audio{width:100%;margin:20px}
+.fbig{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px;text-align:center;font-size:44px}.fbig b{font-size:16px}.fbig .muted{font-size:14px}
 </style>
 </head>
 <body>
@@ -208,6 +229,19 @@ ruby.py{display:inline-flex;vertical-align:bottom;flex-direction:column-reverse;
     <div class="card"><h3>Done recently</h3><ul class="list" id="hwDone"></ul></div>
   </section>
 
+  <section id="files">
+    <h2>My Files</h2>
+    <div class="card"><div class="row"><label class="btn" for="fCam">📷 Take a photo</label><label class="btn ghost" for="fPick">📎 Add files</label></div>
+      <input type="file" id="fCam" accept="image/*" capture="environment" class="vh"><input type="file" id="fPick" multiple accept="image/*,application/pdf,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.rtf,.key,.pages,.numbers,audio/*,video/*" class="vh">
+      <p class="muted" style="margin:8px 0 0">Worksheets, teacher's notes, mind maps, test papers, voice notes. Up to 20 MB each. Files are kept on your family's own devices and copied between them encrypted. They are not stored on any server.</p></div>
+    <div class="card"><input id="fQ" type="search" placeholder="Search title, tag or note" autocomplete="off">
+      <div class="row" style="margin-top:8px"><select id="fSubF" aria-label="Subject"></select><select id="fMonF" aria-label="Month"></select></div>
+      <div class="ftagrow" id="fTagF"></div>
+      <div class="row" style="margin-top:6px;justify-content:space-between"><span class="muted" id="fCount"></span><button class="ghost sm hidden" id="fClear">Clear filters</button></div></div>
+    <div id="fList"></div>
+    <p class="muted" id="fStore" style="font-size:13px"></p>
+  </section>
+
   <section id="chinese">
     <h2>华文 Chinese corner</h2>
     <div class="card"><h3>Today's speaking challenge</h3>
@@ -247,7 +281,7 @@ ruby.py{display:inline-flex;vertical-align:bottom;flex-direction:column-reverse;
     <div id="lSub" class="hidden">
       <button class="ghost sm" id="lBack">← All subjects</button><div class="row zhtools hidden" id="lZhT" style="margin-top:8px"></div>
       <h2 id="lsT" style="margin-top:12px"></h2>
-      <div id="lNote" class="card hidden"></div>
+      <div id="lFiles" style="margin-top:10px"></div><div id="lNote" class="card hidden"></div>
       <div class="card"><div class="row"><div><label for="lsLv">Level</label><select id="lsLv"><option>G1</option><option>G2</option><option>G3</option></select></div>
         <div><label for="lsSec">Topics up to</label><select id="lsSec"><option value="1">Sec 1</option><option value="2">Sec 2</option><option value="3">Sec 3</option><option value="4">Sec 4</option></select></div></div>
         <p class="muted" id="lsNote"></p>
@@ -322,6 +356,8 @@ ruby.py{display:inline-flex;vertical-align:bottom;flex-direction:column-reverse;
       <label>Remove all Level Up data from this device</label><button class="ghost" id="wipe">Reset this device</button></div>
   </section>
 </main>
+<div class="ovl hidden" id="fForm"><div class="ovbox" id="fFormBody"></div></div>
+<div class="ovl hidden" id="fView"><div class="ovbox wide" id="fViewBody"></div></div>
 
 <div class="gate" id="gate"><div class="wrap">
   <h1>Level Up</h1>
@@ -923,7 +959,7 @@ p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺�
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
 
-const APPV='2026.12.02',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const APPV='2026.12.03',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies'],PRI_ALL=['English','Math','Science','Chinese','Social Studies'];
 const allSubs=()=>S.stage==='P'?PRI_ALL:SEC_ALL;
 const subs=()=>{const all=allSubs(),e=(S.subs||[]).filter(x=>all.includes(x));return e.length?e:all.slice(0,S.stage==='P'?4:5)};
@@ -931,11 +967,11 @@ const lvFor=s=>S.lv[s]||(S.stage==='P'?'Standard':'G2'),lvOpts=()=>S.stage==='P'
 const yrLabel=n=>(S.stage==='P'?'P':'Sec ')+n,kidYr=k=>(k.stage==='P'?'Primary '+k.sec:'Sec '+k.sec);
 const TITLES=['Rookie','Starter','Grinder','Focused','Steady','Sharp','Locked-in','Pro','Elite','Legend'];
 const PROMPTS=[['说说你今天在学校最开心的一件事。','Tell someone the best thing that happened at school today.'],['你最喜欢的游戏是什么？为什么？','What is your favourite game, and why?'],['用中文点一次饭菜或饮料。','Order food or a drink in Chinese once today.'],['跟家人说说你明天的计划。','Tell your family your plan for tomorrow.'],['介绍一个你很喜欢的朋友。','Describe a friend you really like.'],['今天的天气怎么样？你喜欢这样的天气吗？','How is the weather today? Do you like it?'],['如果你有一百块钱，你会买什么？','If you had $100, what would you buy?'],['说说你周末做了什么。','Talk about what you did at the weekend.'],['你觉得哪一科最难？为什么？','Which subject do you find hardest, and why?'],['教家人玩你喜欢的游戏，全程用中文。','Teach a family member your favourite game, only in Chinese.'],['说说一部你喜欢的电影或视频。','Talk about a movie or video you like.'],['你长大以后想做什么工作？','What job would you like to do when you grow up?'],['问爸爸妈妈他们小时候的一件趣事。','Ask your parents about a funny thing from their childhood.'],['描述一下你的房间。','Describe your room.'],['今天你学到了什么新东西？','What new thing did you learn today?'],['吃晚饭时，用中文说三件今天发生的事。','At dinner, say three things that happened today, in Chinese.']];
-const ICON={today:'<path d="M5 12l4 4 10-10"/>',focus:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',homework:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',chinese:'<path d="M4 5h16v11H9l-5 4z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 6l10-4 10 4-10 4z"/><path d="M6 8v6c3 3 9 3 12 0V8"/>',rewards:'<path d="M4 10h16v10H4zM2 6h20v4H2zM12 6v14"/>',parent:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
-const TABS=[['today','Today'],['learn','Learn'],['focus','Focus'],['homework','Tasks'],['chinese','华文'],['rewards','Rewards'],['parent','Admin']];
+const ICON={files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',today:'<path d="M5 12l4 4 10-10"/>',focus:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',homework:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',chinese:'<path d="M4 5h16v11H9l-5 4z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 6l10-4 10 4-10 4z"/><path d="M6 8v6c3 3 9 3 12 0V8"/>',rewards:'<path d="M4 10h16v10H4zM2 6h20v4H2zM12 6v14"/>',parent:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const TABS=[['today','Today'],['learn','Learn'],['focus','Focus'],['homework','Tasks'],['files','Files'],['chinese','华文'],['rewards','Rewards'],['parent','Admin']];
 const SLOTS={s:'Student device 1',s2:'Student device 2',s3:'Student device 3',s4:'Student device 4',s5:'Student device 5',s6:'Student device 6',p1:'Parent device 1',p2:'Parent device 2',p3:'Parent device 3'};
 const PARENT_ONLY=new Set(['subs','kidAdd','kidDel','rc','setup','pin','name','cap','lv','sec','rwAdd','rwDel','give','decl','note','restore']);
-const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,subs:stage==='P'?['English','Math','Science','Chinese']:['Math','English','Biology','Chemistry','Chinese'],xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[],read:[]});
+const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,files:[],subs:stage==='P'?['English','Math','Science','Chinese']:['Math','English','Biology','Chemistry','Chinese'],xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[],read:[]});
 const def=()=>defKid('S'),defG=()=>({pins:{},rcH:null,kids:{},order:[]});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -947,7 +983,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 
 /* ---------- on-device database: IndexedDB, with localStorage fallback ---------- */
 let DB=null;
-const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('levelup',1);r.onupgradeneeded=()=>{r.result.createObjectStore('acts',{keyPath:'id'});r.result.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('levelup',2);r.onupgradeneeded=()=>{const d=r.result,h=n=>d.objectStoreNames.contains(n);if(!h('acts'))d.createObjectStore('acts',{keyPath:'id'});if(!h('meta'))d.createObjectStore('meta');if(!h('files'))d.createObjectStore('files')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const tx=(st,mode,fn)=>new Promise((res,rej)=>{const t=DB.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
 const lsGet=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -957,7 +993,12 @@ const Store={
   async add(list){if(!list.length)return;if(DB)await tx('acts','readwrite',s=>{list.forEach(a=>s.put(a))});else lsSet('lu-acts',A)},
   async cfg(){return DB?(await tx('meta','readonly',s=>s.get('cfg')))||{}:lsGet('lu-cfg',{})},
   async saveCfg(){if(DB)await tx('meta','readwrite',s=>s.put(cfg,'cfg'));else lsSet('lu-cfg',cfg)},
-  async wipe(){if(DB)await tx('acts','readwrite',s=>s.clear()),await tx('meta','readwrite',s=>s.clear());try{localStorage.removeItem('lu-acts');localStorage.removeItem('lu-cfg')}catch(e){}}
+  async fput(id,b){if(DB)await tx('files','readwrite',s=>s.put(b,id))},
+  async fget(id){return DB?(await tx('files','readonly',s=>s.get(id)))||null:null},
+  async fkeys(){return DB?(await tx('files','readonly',s=>s.getAllKeys()))||[]:[]},
+  async fdel(id){if(DB)await tx('files','readwrite',s=>s.delete(id))},
+  async festimate(){try{const e=await navigator.storage.estimate();return 'Using '+fmtSize(e.usage||0)+' on this device'+(e.quota?' · about '+fmtSize(Math.max(0,e.quota-(e.usage||0)))+' free for the app':'')}catch(e){return ''}},
+  async wipe(){if(DB)await tx('acts','readwrite',s=>s.clear()),await tx('meta','readwrite',s=>s.clear()),await tx('files','readwrite',s=>s.clear()).catch(()=>{});try{localStorage.removeItem('lu-acts');localStorage.removeItem('lu-cfg')}catch(e){}}
 };
 
 /* ---------- encryption with a key made from the family code ---------- */
@@ -995,6 +1036,9 @@ const R={
   name:(S,a)=>{S.name=a.v;return 'Name saved'},
   restore:(S,a)=>{const k={id:S.id,name:S.name,pin:S.pin,stage:S.stage};for(const x of Object.keys(S))delete S[x];Object.assign(S,def(),a.state,k);return 'Earlier progress carried over'},
   focus:(S,a)=>{dayOf(S,a.d).f++;return gainS(S,a.d,a.m===25?40:20,a.m+'-min '+a.s+' focus',a.m===25?15:10)},
+  fAdd:(S,a)=>{S.files=S.files||[];if(S.files.some(f=>f.fid===a.fid))return '';S.files.push({fid:a.fid,t:String(a.t||'').slice(0,80),s:a.s||'',date:a.date||a.d,tags:Array.isArray(a.tags)?a.tags.slice(0,10):[],note:String(a.note||'').slice(0,400),name:a.name,mime:a.mime,size:+a.size||0,th:a.th||'',by:a.by,ts:a.ts,hw:a.hw||null});return ''},
+  fEdit:(S,a)=>{const f=(S.files||[]).find(x=>x.fid===a.fid);if(!f)return '';Object.assign(f,{t:String(a.t||'').slice(0,80),s:a.s||'',date:a.date||f.date,tags:Array.isArray(a.tags)?a.tags.slice(0,10):f.tags,note:String(a.note||'').slice(0,400)});return 'Details saved'},
+  fDel:(S,a)=>{const n=(S.files||[]).length;S.files=(S.files||[]).filter(x=>x.fid!==a.fid);return S.files.length<n?'File deleted':''},
   hwAdd:(S,a)=>{S.hw.push({id:a.hid,s:a.s,t:a.t,due:a.due,done:null});return 'Homework added'},
   hwDone:(S,a)=>{const h=S.hw.find(x=>x.id===a.hid);if(!h||h.done)return '';h.done=a.d;dayOf(S,a.d).hw++;const e=h.done<=h.due;return gainS(S,a.d,e?40:30,'homework done'+(e?' on time':''))},
   hwDel:(S,a)=>{S.hw=S.hw.filter(x=>x.id!==a.hid);return ''},
@@ -1058,14 +1102,15 @@ async function send(c,obj){try{c.send(await seal(te.encode(JSON.stringify(obj)))
 async function sendActs(c,list){for(let i=0;i<list.length;i+=80)await send(c,{t:'acts',acts:list.slice(i,i+80)})}
 function broadcast(list){for(const c of Object.values(conns))if(c.open)sendActs(c,list)}
 let peerVer={};
-setInterval(()=>{for(const c of Object.values(conns))if(c.open)send(c,{t:'ids',ids:[...have]})},30000);
+setInterval(()=>{for(const c of Object.values(conns))if(c.open){send(c,{t:'ids',ids:[...have]});sendFhave(c)}},30000);
 function wire(c){const slot=c.peer.slice(pre.length);
   const seen=()=>{cfg.seen=cfg.seen||{};cfg.seen[slot]=Date.now()};
-  c.on('open',()=>{conns[slot]=c;seen();Store.saveCfg();updPeer();send(c,{t:'hello',v:APPV});send(c,{t:'ids',ids:[...have]})});
+  c.on('open',()=>{conns[slot]=c;seen();Store.saveCfg();updPeer();send(c,{t:'hello',v:APPV});send(c,{t:'ids',ids:[...have]});setTimeout(()=>sendFhave(c),1500)});
   c.on('data',async d=>{let m;try{m=JSON.parse(td.decode(await unseal(String(d))))}catch(e){return}seen();
     if(m.t==='hello'){peerVer[slot]=String(m.v||'');if(m.v!==APPV){toast((SLOTS[slot]||'Another device')+(m.v<APPV?' is running an older Level Up. Close and reopen the app on it.':' has a newer Level Up. Reloading to update…'));if(m.v>APPV)setTimeout(()=>location.reload(),2500)}updPeer()}
     else if(m.t==='ids'&&Array.isArray(m.ids)){const theirs=new Set(m.ids),miss=A.filter(a=>!theirs.has(a.id));if(miss.length)sendActs(c,miss)}
-    else if(m.t==='acts'&&Array.isArray(m.acts))merge(m.acts,SLOTS[slot]||'another device')});
+    else if(m.t==='acts'&&Array.isArray(m.acts)){await merge(m.acts,SLOTS[slot]||'another device');if(m.acts.some(x=>x.type==='fAdd'))sendFhave(c)}
+    else if(m.t==='fhave'||m.t==='fget'||m.t==='fdat')onFileMsg(c,m)});
   c.on('close',()=>{if(conns[slot]===c)delete conns[slot];updPeer()});
   c.on('error',()=>{})}
 function dialAll(){if(!peer||!peer.open)return;for(const s of Object.keys(SLOTS))if(s!==cfg.slot&&!(conns[s]&&conns[s].open))wire(peer.connect(pre+s,{reliable:true}))}
@@ -1158,7 +1203,7 @@ function renderLearn(){const run=!!QZ,sub=!run&&cfg.ui.lsub;$('lRun').classList.
   $('lMistTxt').textContent=S.mist.length?`${S.mist.length} question${S.mist.length>1?'s':''} to review. Get one right to clear it (+5 XP each).`:'No mistakes saved. Questions you get wrong will appear here.';
   if(!sub)return;const base=lvFor(sub);let L=cfg.ui.llv&&cfg.ui.llv[cur+sub]||base;if(!lvOpts().includes(L))L=base;let sec=+(cfg.ui.lsec&&cfg.ui.lsec[cur]||S.sec);if(sec>maxYr())sec=S.sec;
   if($('lsLv').dataset.st!==S.stage){$('lsLv').innerHTML=lvOpts().map(g=>`<option>${g}</option>`).join('');$('lsSec').innerHTML=Array.from({length:maxYr()},(_,i)=>`<option value="${i+1}">${yrLabel(i+1)}</option>`).join('');$('lsLv').dataset.st=S.stage}
-  $('lsT').textContent=sub;$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
+  $('lsT').textContent=sub;{const nf=(S.files||[]).filter(f=>f.s===sub).length;$('lFiles').innerHTML=`<button class="ghost sm" data-fsub="${esc(sub)}">📁 My ${esc(sub)} files${nf?' ('+nf+')':''}</button>`}$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
   $('lsNote').textContent=LVN[L]>LVN[base]?`Challenge mode: ${L} is above your ${base} level. Correct answers earn 50% more XP.`:LVN[base]<(S.stage==='P'?2:3)?`Your ${sub} level is ${base}. Practise a higher level for bonus XP.`:`Your ${sub} level is ${base}.`;
   const tops=topicsFor(sub,L,sec);
   $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':yrLabel(t[4])}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
@@ -2227,6 +2272,141 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   const r=e.target.closest('ruby.py:not(.pp)');if(r&&!r.closest('button')){const c=r.firstChild.nodeValue;sayZh(c)}},true);
 if(typeof document!=='undefined'&&document.body)pyWatch();
 
+/* ---------- My Files: photos and files kept by date, subject and tags ----------
+   The file itself lives on the device (IndexedDB 'files' store). Only its details and a tiny
+   thumbnail go into the synced action log; the full file is copied to the family's other
+   devices over the live, encrypted connection. */
+const FILE_MAX=20*1024*1024,IMG_MAX=1600,TAG_SUGGEST=['Notes','Homework','Worksheet','Test paper','Revision','Teacher\'s notes','Answers','Mind map','Project'];
+const LOCAL=new Set();let FPEND={},FQ=null,FV=null,FURL=null;
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const extOf=n=>{const m=/\.([a-z0-9]{1,5})$/i.exec(n||'');return m?m[1].toUpperCase():'FILE'};
+const fIcon=f=>/^image\//.test(f.mime)?'🖼️':/pdf/.test(f.mime)?'📕':/^audio\//.test(f.mime)?'🎧':/^video\//.test(f.mime)?'🎬':/word|document/.test(f.mime)?'📘':/sheet|excel/.test(f.mime)?'📗':/presentation|powerpoint/.test(f.mime)?'📙':'📄';
+const allFiles=()=>(S.files||[]);
+const fileById=id=>{for(const k of G.order){const f=(G.kids[k].files||[]).find(x=>x.fid===id);if(f)return f}return null};
+const fSubjects=()=>[...allSubs(),'Other'];
+async function filesInit(){const k=await Store.fkeys();LOCAL.clear();k.forEach(x=>LOCAL.add(x))}
+
+/* shrink big photos, make a small thumbnail */
+function loadImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
+function drawTo(img,max,q){const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*r)),h=Math.max(1,Math.round(img.naturalHeight*r));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  return{url:()=>c.toDataURL('image/jpeg',q),blob:()=>new Promise(r=>c.toBlob(r,'image/jpeg',q))}}
+async function prepFile(file){let blob=file,mime=file.type||'application/octet-stream',th='',name=file.name||('Photo '+dk()+'.jpg');
+  if(/^image\//.test(mime)){try{const img=await loadImg(file);th=drawTo(img,180,.6).url();
+      if(file.size>900*1024||Math.max(img.naturalWidth,img.naturalHeight)>IMG_MAX||!/jpe?g|png|webp|gif/.test(mime)){const b=await drawTo(img,IMG_MAX,.82).blob();if(b&&(b.size<file.size||!/jpe?g|png|webp|gif/.test(mime))){blob=b;mime='image/jpeg';name=name.replace(/\.(heic|heif|png|webp|bmp|tiff?)$/i,'.jpg')}}}catch(e){}}
+  if(blob.size>FILE_MAX)throw new Error(name+' is '+fmtSize(blob.size)+'. The limit is 20 MB per file.');
+  return{blob,mime,th,name,size:blob.size}}
+
+/* ---------- add / edit form ---------- */
+function openFileForm(o){FQ=o;renderFileForm();$('fForm').classList.remove('hidden');setTimeout(()=>{const t=$('ffT');t&&t.focus()},50)}
+function closeFileForm(){FQ=null;$('fForm').classList.add('hidden');$('fPick').value='';$('fCam').value=''}
+function renderFileForm(){const q=FQ;if(!q)return;const ed=q.edit,many=!ed&&q.files.length>1;
+  const sub=q.s||'',tags=q.tags||[];
+  $('fFormBody').innerHTML=`<h3 style="margin-top:0">${ed?'Edit details':many?`Add ${q.files.length} files`:'Add to My Files'}</h3>
+    ${ed?'':`<p class="muted" style="margin:0 0 8px">${q.files.map(f=>esc(f.name)+' · '+fmtSize(f.size)).join('<br>')}</p>`}
+    ${many?'':`<label for="ffT">Title</label><input id="ffT" maxlength="80" value="${esc(q.t||'')}" placeholder="e.g. Chemistry mole notes">`}
+    <div class="row"><div style="flex:1"><label for="ffS">Subject</label><select id="ffS"><option value="">— none —</option>${fSubjects().map(s=>`<option ${s===sub?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div style="flex:1"><label for="ffD">Date</label><input id="ffD" type="date" value="${esc(q.date||dk())}"></div></div>
+    <label for="ffTags">Tags <span class="muted">(comma between tags)</span></label><input id="ffTags" maxlength="120" value="${esc(tags.join(', '))}" placeholder="e.g. Notes, Chapter 5">
+    <div class="row" style="gap:6px;margin-top:6px">${TAG_SUGGEST.map(t=>`<button type="button" class="ghost sm" data-ftagadd="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>
+    <label for="ffN">Note <span class="muted">(optional)</span></label><textarea id="ffN" rows="2" maxlength="400" placeholder="What is this for?">${esc(q.note||'')}</textarea>
+    <div class="row" style="margin-top:12px"><button id="ffSave">${ed?'Save changes':'Save'}</button><button class="ghost" id="ffCancel" type="button">Cancel</button></div>`}
+const readTags=v=>[...new Set(String(v||'').split(/[,，]/).map(s=>s.trim().replace(/^#/,'')).filter(Boolean).map(s=>s.slice(0,30)))].slice(0,10);
+async function saveFileForm(){const q=FQ;if(!q)return;const s=$('ffS').value,date=$('ffD').value||dk(),tags=readTags($('ffTags').value),note=$('ffN').value.trim(),t=$('ffT')?$('ffT').value.trim():'';
+  if(q.edit){await act('fEdit',{fid:q.edit,t:t||'Untitled',s,date,tags,note});if(FQ===q)closeFileForm();return}
+  if(!DB)return toast('This browser cannot store files. Try Safari, Chrome or Edge, not private browsing.');
+  const btn=$('ffSave');btn.disabled=true;btn.textContent='Saving…';let n=0;
+  for(const f of q.files){try{const p=await prepFile(f.file),fid=uid();await Store.fput(fid,p.blob);LOCAL.add(fid);
+      await act('fAdd',{fid,t:(q.files.length===1&&t)||p.name.replace(/\.[^.]+$/,''),s,date,tags,note,name:p.name,mime:p.mime,size:p.size,th:p.th,hw:q.hw||null});n++}
+    catch(e){toast(e.message||('Could not save '+f.name))}}
+  if(FQ===q)closeFileForm();if(n){cfg.ui.tab='files';saveUI();toast(n===1?'Saved to My Files':n+' files saved')}}
+async function pickFiles(list,extra={}){const files=[...list].filter(Boolean).map(f=>({file:f,name:f.name||'Photo.jpg',size:f.size}));if(!files.length)return;
+  const big=files.find(f=>f.size>FILE_MAX*1.5&&!/^image\//.test(f.file.type));if(big)return toast(big.name+' is too big ('+fmtSize(big.size)+'). The limit is 20 MB.');
+  openFileForm(Object.assign({files,t:files.length===1?files[0].name.replace(/\.[^.]+$/,'').replace(/^IMG_\d+$|^image$/i,'Photo '+fmtD(dk())):'',date:dk(),tags:[],s:''},extra))}
+
+/* ---------- list ---------- */
+function fFiltered(){const ui=cfg.ui,q=(ui.fq||'').toLowerCase().trim(),s=ui.fs||'',tg=ui.ft||'',m=ui.fm||'';
+  return allFiles().filter(f=>(!s||(s==='none'?!f.s:f.s===s))&&(!tg||(f.tags||[]).includes(tg))&&(!m||String(f.date).slice(0,7)===m)&&
+    (!q||[f.t,f.note,f.name,f.s,...(f.tags||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(a.date)||b.ts-a.ts)}
+const monthName=m=>{const d=new Date(m+'-01T00:00');return isNaN(d)?m:d.toLocaleDateString('en-SG',{month:'long',year:'numeric'})};
+function renderFiles(){if(!$('fList'))return;const ui=cfg.ui,fs=allFiles();
+  const tags=[...new Set(fs.flatMap(f=>f.tags||[]))].sort(),months=[...new Set(fs.map(f=>String(f.date).slice(0,7)))].sort().reverse(),subsUsed=[...new Set(fs.map(f=>f.s).filter(Boolean))];
+  if(ui.ft&&!tags.includes(ui.ft))ui.ft='';if(ui.fm&&!months.includes(ui.fm))ui.fm='';
+  if(document.activeElement!==$('fQ'))$('fQ').value=ui.fq||'';
+  $('fSubF').innerHTML=`<option value="">All subjects</option>${[...new Set([...subs(),...subsUsed])].map(s=>`<option ${ui.fs===s?'selected':''}>${esc(s)}</option>`).join('')}<option value="none" ${ui.fs==='none'?'selected':''}>No subject</option>`;
+  $('fMonF').innerHTML=`<option value="">All dates</option>${months.map(m=>`<option value="${esc(m)}" ${ui.fm===m?'selected':''}>${esc(monthName(m))}</option>`).join('')}`;
+  $('fTagF').innerHTML=tags.length?tags.map(t=>`<button class="fchip ${ui.ft===t?'on':''}" data-ftag="${esc(t)}">#${esc(t)}</button>`).join(''):'';
+  const list=fFiltered(),filt=!!(ui.fq||ui.fs||ui.ft||ui.fm);
+  $('fCount').textContent=fs.length?(filt?`${list.length} of ${fs.length} files`:`${fs.length} file${fs.length>1?'s':''}`):'';
+  $('fClear').classList.toggle('hidden',!filt);
+  if(!fs.length){$('fList').innerHTML=`<div class="card empty"><p style="font-size:34px;margin:0">📁</p><p><b>Your own study library</b></p><p class="muted">Snap your worksheets, teacher's notes, mind maps or test papers. Tag them by subject and topic so you can find them fast before a test.</p></div>`;return}
+  if(!list.length){$('fList').innerHTML='<p class="muted">No files match. Try clearing the filters.</p>';return}
+  let html='',cm='';
+  for(const f of list){const m=String(f.date).slice(0,7);if(m!==cm){if(cm)html+='</div>';html+=`<h3 class="fmonth">${esc(monthName(m))}</h3><div class="fgrid">`;cm=m}
+    const here=LOCAL.has(f.fid);
+    html+=`<button class="fcard" data-fopen="${esc(f.fid)}"><span class="fth">${f.th?`<img src="${esc(f.th)}" alt="">`:`<span class="fic">${fIcon(f)}<small>${esc(extOf(f.name))}</small></span>`}${here?'':'<span class="fcloud" title="Not on this device yet">☁︎</span>'}</span>
+      <span class="fmeta"><b>${esc(f.t||'Untitled')}</b><span class="muted">${fmtD(f.date)}${f.s?' · '+esc(f.s):''}</span>${(f.tags||[]).length?`<span class="ftags">${f.tags.slice(0,3).map(t=>'#'+esc(t)).join(' ')}</span>`:''}</span></button>`}
+  $('fList').innerHTML=html+'</div>';
+  if(Store.festimate)Store.festimate().then(t=>{if($('fStore'))$('fStore').textContent=t})}
+
+/* ---------- viewer ---------- */
+async function openViewer(fid){const f=fileById(fid);if(!f)return;FV=fid;if(FURL){URL.revokeObjectURL(FURL);FURL=null}
+  const blob=LOCAL.has(fid)?await Store.fget(fid):null;if(blob)FURL=URL.createObjectURL(blob);
+  const canShare=blob&&navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File([blob],f.name,{type:f.mime})]})}catch(e){return false}})();
+  const by=f.by==='parent'?'Added by a parent':'';
+  $('fViewBody').innerHTML=`<div class="qbar"><b>${esc(f.t||'Untitled')}</b><button class="ghost sm" id="fvClose">Close</button></div>
+    <div class="fview">${blob?(/^image\//.test(f.mime)?`<img src="${FURL}" alt="${esc(f.t)}">`:/^video\//.test(f.mime)?`<video src="${FURL}" controls playsinline></video>`:/^audio\//.test(f.mime)?`<audio src="${FURL}" controls></audio>`:`<div class="fbig">${fIcon(f)}<b>${esc(f.name)}</b><span class="muted">${fmtSize(f.size)}</span></div>`)
+      :`<div class="fbig">${f.th?`<img src="${esc(f.th)}" alt="" style="max-width:180px;border-radius:10px">`:fIcon(f)}<b>Not on this device yet</b><span class="muted">It was added on another device. It copies over automatically when both devices have Level Up open and show Live. Keep this open for a moment.</span></div>`}</div>
+    <p style="margin:10px 0 4px"><span class="tag">${esc(f.s||'No subject')}</span> ${fmtD(f.date)} · ${fmtSize(f.size||0)} ${by?'· '+by:''}</p>
+    ${(f.tags||[]).length?`<p style="margin:4px 0">${f.tags.map(t=>`<button class="fchip" data-ftag="${esc(t)}" data-fclose="1">#${esc(t)}</button>`).join(' ')}</p>`:''}
+    ${f.note?`<p style="white-space:pre-line">${esc(f.note)}</p>`:''}
+    <div class="row" style="margin-top:12px">${blob?`<a class="btn" href="${FURL}" target="_blank" rel="noopener">Open</a><a class="btn ghost" href="${FURL}" download="${esc(f.name)}">Save a copy</a>`:''}${canShare?'<button class="ghost" id="fvShare">Share</button>':''}
+      <button class="ghost" id="fvEdit">Edit details</button><button class="ghost" id="fvDel" style="color:var(--warn)">Delete</button></div>`;
+  $('fView').classList.remove('hidden')}
+function closeViewer(){$('fView').classList.add('hidden');FV=null;if(FURL){setTimeout(()=>{URL.revokeObjectURL(FURL);FURL=null},60000)}}
+
+/* ---------- copying files between devices (live connection) ---------- */
+const CHUNK=48*1024;
+function wantedFids(){const w=new Set(),ks=role&&role!=='parent'?[role]:G.order;for(const k of ks)if(G.kids[k])for(const f of G.kids[k].files||[])if(!LOCAL.has(f.fid))w.add(f.fid);return w}
+function sendFhave(c){send(c,{t:'fhave',ids:[...LOCAL].filter(id=>fileById(id))})}
+const fOut=[];let fBusy=false;
+async function fPump(){if(fBusy)return;fBusy=true;try{while(fOut.length){const [c,fid]=fOut.shift();if(!c.open)continue;const b=await Store.fget(fid);if(!b)continue;
+    const u=new Uint8Array(await b.arrayBuffer()),n=Math.max(1,Math.ceil(u.length/CHUNK));
+    for(let i=0;i<n;i++){if(!c.open)break;await send(c,{t:'fdat',fid,i,n,mime:b.type,d:b64(u.subarray(i*CHUNK,(i+1)*CHUNK))});if(i%8===7)await new Promise(r=>setTimeout(r,30))}}}finally{fBusy=false}}
+async function onFileMsg(c,m){
+  if(m.t==='fhave'&&Array.isArray(m.ids)){const w=wantedFids(),now=Date.now();for(const id of m.ids)if(w.has(id)&&!(FPEND[id]&&now-FPEND[id].at<120000)){FPEND[id]={at:now,parts:[],got:0};send(c,{t:'fget',fid:id})}}
+  else if(m.t==='fget'&&typeof m.fid==='string'&&LOCAL.has(m.fid)&&fileById(m.fid)){fOut.push([c,m.fid]);fPump()}
+  else if(m.t==='fdat'&&typeof m.fid==='string'&&FPEND[m.fid]&&fileById(m.fid)){const p=FPEND[m.fid];p.at=Date.now();if(!p.parts[m.i]){p.parts[m.i]=ub64(m.d);p.got++}
+    if(p.got===m.n){const blob=new Blob(p.parts,{type:m.mime||'application/octet-stream'});delete FPEND[m.fid];await Store.fput(m.fid,blob);LOCAL.add(m.fid);
+      if(cfg.ui.tab==='files')renderFiles();if(FV===m.fid)openViewer(m.fid)}}}
+/* remove files from this device once they are deleted everywhere */
+async function fCleanup(){for(const id of [...LOCAL])if(!fileById(id)){LOCAL.delete(id);try{await Store.fdel(id)}catch(e){}}}
+
+/* ---------- events ---------- */
+let PICKX=null;
+if(typeof document!=='undefined'&&document.addEventListener){
+document.addEventListener('click',async e=>{const b=e.target.closest('button,#fView');if(!b||!role)return;const D=b.dataset||{};
+  if(b.id==='fView'){if(e.target===b)closeViewer();return}
+  if(D.fopen){openViewer(D.fopen);return}
+  if(b.id==='fvClose'){closeViewer();return}
+  if(b.id==='fvEdit'){const f=fileById(FV);if(!f)return;closeViewer();openFileForm({edit:f.fid,t:f.t,s:f.s,date:f.date,tags:f.tags,note:f.note});return}
+  if(b.id==='fvDel'){const f=fileById(FV);if(!f)return;if(!confirm('Delete "'+(f.t||f.name)+'"? It will be removed from all family devices.'))return;const kid=G.order.find(k=>(G.kids[k].files||[]).some(x=>x.fid===f.fid));closeViewer();await act('fDel',{fid:f.fid,kid});return}
+  if(b.id==='fvShare'){const f=fileById(FV),bl=f&&await Store.fget(f.fid);if(bl)try{await navigator.share({files:[new File([bl],f.name,{type:f.mime})],title:f.t})}catch(_){}return}
+  if(b.id==='ffSave'){saveFileForm();return}
+  if(b.id==='ffCancel'){closeFileForm();return}
+  if(D.ftagadd){const i=$('ffTags'),cur=readTags(i.value);if(!cur.includes(D.ftagadd))cur.push(D.ftagadd);i.value=cur.join(', ');return}
+  if(D.ftag){cfg.ui.ft=cfg.ui.ft===D.ftag&&!D.fclose?'':D.ftag;if(D.fclose)closeViewer();cfg.ui.tab='files';saveUI();return}
+  if(b.id==='fClear'){Object.assign(cfg.ui,{fq:'',fs:'',ft:'',fm:''});saveUI();return}
+  if(D.fsub){Object.assign(cfg.ui,{fq:'',ft:'',fm:'',fs:D.fsub,tab:'files'});saveUI();scrollTo(0,0);return}
+  if(D.hwfile){const h=S.hw.find(x=>x.id===D.hwfile);PICKX=h?{s:fSubjects().includes(h.s)?h.s:'',tags:['Homework'],t:h.t,hw:h.id}:null;$('fPick').click();return}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!role)return;
+  if(t.id==='fPick'||t.id==='fCam'){const x=PICKX;PICKX=null;pickFiles(t.files,x||{});return}
+  if(t.id==='fSubF'){cfg.ui.fs=t.value;saveUI()}else if(t.id==='fMonF'){cfg.ui.fm=t.value;saveUI()}});
+document.addEventListener('input',e=>{if(e.target.id==='fQ'){cfg.ui.fq=e.target.value;renderFiles()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(FV)closeViewer();else if(FQ)closeFileForm()}});
+}
+
 /* ---------- views ---------- */
 const day=()=>S.log[dk()]||{};
 function streak(){let n=0,d=new Date();const on=k=>{const l=S.log[k];return l&&(l.f||l.cn||l.hw||l.ls)};if(!on(dk(d)))d.setDate(d.getDate()-1);while(on(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -2255,7 +2435,7 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===cfg.ui.tab));
   renderToday();
   const todo=S.hw.filter(h=>!h.done).sort((a,b)=>String(a.due).localeCompare(b.due)),t=dk();
-  const hwLi=h=>`<li><span class="tag">${esc(h.s)}</span><span class="txt">${esc(h.t)}<br><span class="${h.due<t?'late':'muted'}">${h.due<t?'Overdue · ':'Due '}${fmtD(h.due)}</span></span><button class="sm" data-done="${esc(h.id)}">Done</button></li>`;
+  const hwLi=h=>`<li><span class="tag">${esc(h.s)}</span><span class="txt">${esc(h.t)}<br><span class="${h.due<t?'late':'muted'}">${h.due<t?'Overdue · ':'Due '}${fmtD(h.due)}</span></span><button class="ghost sm" data-hwfile="${esc(h.id)}" aria-label="Add a photo or file for this task">📎</button><button class="sm" data-done="${esc(h.id)}">Done</button></li>`;
   $('dueSoon').innerHTML=todo.slice(0,3).map(hwLi).join('')||'<li class="muted">Nothing due. Add homework in the Tasks tab.</li>';
   $('hwList').innerHTML=todo.map(hwLi).join('')||'<li class="muted">All clear!</li>';
   $('hwDone').innerHTML=S.hw.filter(h=>h.done).slice(-6).reverse().map(h=>`<li><span class="tag">${esc(h.s)}</span><span class="txt muted">${esc(h.t)}</span><button class="ghost sm" data-del="${esc(h.id)}">Remove</button></li>`).join('')||'<li class="muted">Nothing yet.</li>';
@@ -2271,7 +2451,7 @@ function render(){
   $('capNote').textContent='Earned from focus sessions. Daily limit: '+(S.cap>=9999?'none':S.cap+' min')+', used today: '+usedOnS(S,dk())+' min.';
   $('notes').innerHTML=S.notes.filter(n=>n.d>=wkK).slice(-2).reverse().map(n=>`<div class="note"><b>From your parents</b> · ${fmtD(n.d)}${n.x?` · +${+n.x} XP`:''}<br>${esc(n.t)}</div>`).join('');
   $('rqList').innerHTML=S.redeemed.slice(-5).reverse().map(r=>`<li><span class="txt">${esc(r.n)}</span><span class="tag">${r.st==='pending'?'Waiting for parent':r.st==='given'?'Approved':'Declined · refunded'}</span></li>`).join('');
-  renderLearn();
+  renderLearn();renderFiles();clearTimeout(render.fc);render.fc=setTimeout(fCleanup,4000);
   renderRc();if(role==='parent')renderParent();renderTimer()}
 const last7=()=>[...Array(7)].map((_,i)=>dk(new Date(Date.now()-(6-i)*864e5)));
 const usedOn=k=>usedOnS(S,k);
@@ -2435,7 +2615,7 @@ async function checkUpdate(){try{const t=await (await fetch(location.href.split(
 setTimeout(checkUpdate,5000);setInterval(checkUpdate,30*6e4);
 (async()=>{
   if(!window.crypto||!crypto.subtle){$('gWelcome').classList.remove('hidden');toast('Open this app from an https:// address.');return}
-  await Store.init();cfg=await Store.cfg();cfg.ui=Object.assign({tab:'today',p:0,timer:null},cfg.ui||{});
+  await Store.init();try{await filesInit()}catch(e){}cfg=await Store.cfg();cfg.ui=Object.assign({tab:'today',p:0,timer:null},cfg.ui||{});
   A=(await Store.acts()).filter(a=>a&&a.id&&typeof a.type==='string'&&typeof a.ts==='number').sort(cmp);have=new Set(A.map(a=>a.id));
   if(cfg.fam){await makeKey();replay();const s=cfg.session==='student'?'k1':cfg.session;if(s&&G.kids[s]&&G.kids[s].pin){role=s;pickS()}startPeer()}
   render();pyApply();pyWatch();
