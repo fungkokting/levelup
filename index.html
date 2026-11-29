@@ -81,6 +81,7 @@ body.student .po{display:none!important}
 .hud .out{background:rgba(255,255,255,.16);color:#fff;min-height:36px;font-size:14px;padding:0 12px}
 .code{font:700 22px Outfit,sans-serif;letter-spacing:.04em;overflow-wrap:anywhere}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd166;margin-right:6px}.dot.ok{background:#7CF2B4}
+
 .gate{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(24px + env(safe-area-inset-top)) max(5vw,16px) 40px}
 .gate .wrap{max-width:560px;margin:0 auto}
 .gate h1{font-size:44px;font-weight:800;color:var(--hi);margin:0 0 4px}
@@ -136,6 +137,12 @@ ul.warn{margin:4px 0 14px;padding-left:20px}ul.warn li{margin:6px 0}ul.warn li::
 #lNote h3{margin-top:18px}
 .chk{display:inline-flex!important;gap:6px;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:99px;min-height:40px;margin:0!important;color:var(--ink)!important;font-size:15px!important;flex:0 0 auto!important}.chk input{width:auto;min-height:auto}
 #lExplore:empty{display:none}
+
+ruby.py{display:inline-flex;vertical-align:bottom;flex-direction:column-reverse;align-items:center;margin:0 .06em;line-height:1.25;cursor:pointer;text-indent:0}ruby.py rt{display:block;font-size:.52em;line-height:1.1;color:var(--hi);font-weight:500;letter-spacing:0;white-space:nowrap;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.haspy{line-height:1.9}body.nopy ruby.py rt{display:none}body.nopy ruby.py{margin:0;vertical-align:baseline}.pyw{white-space:nowrap;display:inline-flex;align-items:flex-end;vertical-align:bottom}ruby.pp{margin:0;cursor:default}body.nopy .haspy{line-height:1.5}
+.spk{border:0;background:var(--soft);color:var(--ink);border-radius:999px;width:34px;height:34px;min-height:0;padding:0;font-size:16px;line-height:1;margin:0 8px 0 0;vertical-align:middle;cursor:pointer;flex:none}
+.zh>.spk,.note>.spk,.bigidea>.spk,td>.spk,h3>.spk{margin:0 0 0 8px}.spk.on{background:var(--hi);color:var(--card);animation:spk 1s infinite}
+@keyframes spk{50%{transform:scale(1.12)}}.opt ruby.py rt{font-size:.55em}
 </style>
 </head>
 <body>
@@ -205,7 +212,12 @@ ul.warn{margin:4px 0 14px;padding-left:20px}ul.warn li{margin:6px 0}ul.warn li::
     <h2>华文 Chinese corner</h2>
     <div class="card"><h3>Today's speaking challenge</h3>
       <div class="zh" id="zh"></div><p class="muted" id="zhEn"></p>
-      <button class="ghost sm" id="zhNext">Another one</button></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="zhSay">🔊 Listen</button><button class="ghost sm" id="zhNext">Another one</button></div></div>
+    <div class="card"><h3>拼音 and read-aloud</h3><div class="row zhtools"></div>
+      <p class="muted" style="margin:8px 0 0">Pinyin shows above every Chinese character in the app. Tap 🔊 to hear a sentence, or tap any character to hear it alone.</p>
+      <details style="margin-top:8px"><summary class="muted">No sound?</summary><ul class="list" style="margin-top:6px">
+        <li class="nopy">iPhone / iPad: turn off Silent mode and turn the volume up. Under Settings → Accessibility → Spoken Content → Voices → Chinese, download a voice such as Tingting or Lili.</li>
+        <li class="nopy">Windows 11: go to Settings → Time &amp; language → Language &amp; region → Add a language → Chinese (Simplified, China) and tick Text-to-speech. Edge and Chrome also have online Chinese voices.</li></ul></details></div>
     <div class="card"><h3>I spoke Chinese for…</h3>
       <div class="row"><select id="cnWho"><option>with family</option><option>with friends</option><option>in class</option><option>watching/listening</option></select></div>
       <div class="row" style="margin-top:8px"><button data-cn="5">5 min</button><button data-cn="10">10 min</button><button data-cn="20">20 min</button></div>
@@ -233,7 +245,7 @@ ul.warn{margin:4px 0 14px;padding-left:20px}ul.warn li{margin:6px 0}ul.warn li::
       <p class="muted">Beat your last mark in a subject for +50 bonus XP. You're only racing yourself.</p></div>
       </div>
     <div id="lSub" class="hidden">
-      <button class="ghost sm" id="lBack">← All subjects</button>
+      <button class="ghost sm" id="lBack">← All subjects</button><div class="row zhtools hidden" id="lZhT" style="margin-top:8px"></div>
       <h2 id="lsT" style="margin-top:12px"></h2>
       <div id="lNote" class="card hidden"></div>
       <div class="card"><div class="row"><div><label for="lsLv">Level</label><select id="lsLv"><option>G1</option><option>G2</option><option>G3</option></select></div>
@@ -355,7 +367,9 @@ ul.warn{margin:4px 0 14px;padding-left:20px}ul.warn li{margin:6px 0}ul.warn li::
 <div id="toast" role="status"></div>
 <script>
 
+
 {
+
 /* ---------- learning content: original questions written to MOE syllabus topics (not copied from any textbook) ---------- */
 // [key, subject, topic name, levels (1=G1,2=G2,3=G3), first sec year it appears]
 const TOPICS=[
@@ -647,6 +661,7 @@ m_quad:()=>{const nz=[-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7];let p=pick(nz),q=pick(
   return mcq(`Solve ${eq}`,[S(p,q),S(-p,-q),S(p,-q),S(-p,q),S(p+1,q)],`Factorise: (x ${sg(-p)})(x ${sg(-q)}) = 0, so x = ${fN(p)} or x = ${fN(q)}.`)}
 };
 
+
 /* ---------- primary school (P1–P6) topics: [key, subject, name, levels (1=Foundation, 2=Standard), first year, stage] ---------- */
 TOPICS.push(
 ['p_wn','Math','Whole numbers & place value','12','1','P'],['p_addsub','Math','Addition & subtraction','12','1','P'],['p_muldiv','Math','Multiplication & division','12','2','P'],
@@ -907,7 +922,8 @@ p_z_py:['拼音帮助我们读出汉字。','四个声调：ā á ǎ à。读的
 p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺。','“因为……所以”说原因和结果。'],
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
-const APPV='2026.12.01',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+
+const APPV='2026.12.02',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies'],PRI_ALL=['English','Math','Science','Chinese','Social Studies'];
 const allSubs=()=>S.stage==='P'?PRI_ALL:SEC_ALL;
 const subs=()=>{const all=allSubs(),e=(S.subs||[]).filter(x=>all.includes(x));return e.length?e:all.slice(0,S.stage==='P'?4:5)};
@@ -1123,7 +1139,7 @@ function renderRun(){const el=$('lRun'),z=QZ;if(!z){el.innerHTML='';return}
   const it=z.items[z.i],a=z.ans[z.i],fb=z.mode!=='mock'&&a!==undefined,ok=fb&&isRight(it,a),last=z.i===z.items.length-1;
   const optCls=i=>fb?(i===it.c?'right':i===a?'wrong':''):(a===i?'sel':'');
   el.innerHTML=`<div class="qbar"><b>${esc(z.title)}</b><span class="num" id="qClock">${z.end?mmss(z.end-Date.now()):''}</span><button class="ghost sm" id="qQuit">Quit</button></div>
-    <p class="muted" style="margin:0 0 6px">Question ${z.i+1} of ${z.items.length} · ${esc(topicName(it.t))}</p><div class="bar"><i style="width:${z.i/z.items.length*100}%"></i></div>
+    <p class="muted nopy" style="margin:0 0 6px">Question ${z.i+1} of ${z.items.length} · ${esc(topicName(it.t))}</p>${topicSub(it.t)==='Chinese'?'<div class="zhtools row" style="margin:0 0 8px"></div>':''}<div class="bar"><i style="width:${z.i/z.items.length*100}%"></i></div>
     <div class="card" style="margin-top:12px"><p class="qtext">${esc(it.q)}</p>
     ${it.type==='mcq'?it.opts.map((o,i)=>`<button class="opt ${optCls(i)}" data-opt="${i}" ${fb?'disabled':''}>${esc(o)}</button>`).join('')
       :`<div class="row"><input id="qNum" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${a!==undefined?esc(a):''}" ${fb?'disabled':''}>${fb||z.mode==='mock'?'':'<button id="qCheck">Check</button>'}</div>`}
@@ -1142,7 +1158,7 @@ function renderLearn(){const run=!!QZ,sub=!run&&cfg.ui.lsub;$('lRun').classList.
   $('lMistTxt').textContent=S.mist.length?`${S.mist.length} question${S.mist.length>1?'s':''} to review. Get one right to clear it (+5 XP each).`:'No mistakes saved. Questions you get wrong will appear here.';
   if(!sub)return;const base=lvFor(sub);let L=cfg.ui.llv&&cfg.ui.llv[cur+sub]||base;if(!lvOpts().includes(L))L=base;let sec=+(cfg.ui.lsec&&cfg.ui.lsec[cur]||S.sec);if(sec>maxYr())sec=S.sec;
   if($('lsLv').dataset.st!==S.stage){$('lsLv').innerHTML=lvOpts().map(g=>`<option>${g}</option>`).join('');$('lsSec').innerHTML=Array.from({length:maxYr()},(_,i)=>`<option value="${i+1}">${yrLabel(i+1)}</option>`).join('');$('lsLv').dataset.st=S.stage}
-  $('lsT').textContent=sub;if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
+  $('lsT').textContent=sub;$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
   $('lsNote').textContent=LVN[L]>LVN[base]?`Challenge mode: ${L} is above your ${base} level. Correct answers earn 50% more XP.`:LVN[base]<(S.stage==='P'?2:3)?`Your ${sub} level is ${base}. Practise a higher level for bonus XP.`:`Your ${sub} level is ${base}.`;
   const tops=topicsFor(sub,L,sec);
   $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':yrLabel(t[4])}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
@@ -2130,6 +2146,87 @@ plates:()=>dS(360,170,'Plate boundaries',dR(10,70,150,40,'f1',0)+dR(200,70,150,4
 histline:()=>dS(360,140,'Singapore timeline',dL(15,70,345,70,'ln',1)+[[28,'1300s','Temasek'],[88,'1819','Raffles'],[148,'1942','Japanese'],[208,'1959','Self-govt'],[262,'1963','Merger'],[308,'1965','Independence']].map(([x,y,t],i)=>dC(x,70,6,i%2?'f2':'fi')+dT(x,i%2?100:50,y,'tx b')+dT(x,i%2?118:32,t,'mu')).join('')),
 flag:()=>dS(360,170,'Singapore flag',dR(60,20,240,70,'',0).replace('class=""','fill="#e02b2b"')+dR(60,90,240,70,'bx',0)+`<circle cx="110" cy="55" r="24" fill="#fff"/><circle cx="120" cy="55" r="22" fill="#e02b2b"/>`+[[140,40],[155,50],[150,66],[130,66],[125,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join('')+dT(180,166,'','mu'))});
 
+/* ---------- 拼音 pinyin + 朗读 read-aloud ---------- */
+const PYC=(()=>{const m={},s=`一yī 的de 是shì 用yòng 意yì 不bù 词cí 语yǔ 要yào 思sī 声shēng 说shuō 很hěn 么me 妈mā 子zǐ 个gè 什shén 第dì 张zhāng 只zhǐ 天tiān 以yǐ 小xiǎo 了le 但dàn 句jù 果guǒ 因yīn 写xiě 文wén 读dú 你nǐ 华huá 本běn 和hé 做zuò 为wèi 条tiáo 件jiàn 学xué 然rán 人rén 后hòu 所suǒ 就jiù 比bǐ 关guān 音yīn 我wǒ 时shí 书shū 在zài 拼pīn 校xiào 吃chī 明míng 虽suī 如rú 有yǒu 上shàng 他tā 去qù 会huì 气qì 把bǎ 字zì 事shì 作zuò 生shēng 早zǎo 起qǐ 边biān 完wán 心xīn 多duō 得de 们men 常cháng 三sān 中zhōng 好hǎo 点diǎn 联lián 而ér 家jiā 喻yù 自zì 量liàng 成chéng 看kàn 前qián 东dōng 西xī 四sì 电diàn 每měi 今jīn 来lái 且qiě 大dà 雨yǔ 高gāo 想xiǎng 先xiān 里lǐ 整zhěng 结jié 两liǎng 或huò 晚wǎn 下xià 兴xìng 应yīng 饭fàn 让ràng 更gèng 话huà 猫māo 日rì 帮bāng 考kǎo 长cháng 全quán 样yàng 喜xǐ 欢huān 餐cān 能néng 笔bǐ 调diào 问wèn 同tóng 错cuò 对duì 拟nǐ 夸kuā 礼lǐ 清qīng 放fàng 到dào 二èr 跑pǎo 玩wán 出chū 题tí 爱ài 候hòu 越yuè 步bù 走zǒu 水shuǐ 记jì 选xuǎn 间jiān 通tōng 章zhāng 答dá 连lián 配pèi 修xiū 辞cí 像xiàng 正zhèng 貌mào 楚chǔ 助zhù 习xí 试shì 课kè 轻qīng 老lǎo 师shī 纸zhǐ 动dòng 衣yī 服fú 车chē 都dōu 唱chàng 还hái 表biǎo 转zhuǎn 折zhé 难nán 少shǎo 可kě 新xīn 强qiáng 公gōng 园yuán 路lù 慢màn 井jǐng 分fēn 数shù 支zhī 尾wěi 床chuáng 名míng 最zuì 设shè 找zhǎo 系xì 排pái 邮yóu 式shì 理lǐ 认rèn 别bié 复fù 狗gǒu 辆liàng 业yè 觉jué 游yóu 戏xì 面miàn 该gāi 怎zěn 给gěi 地dì 己jǐ 跟gēn 喝hē 谢xiè 苹píng 桌zhuō 裤kù 母mǔ 过guò 敬jìng 原yuán 卡kǎ 爸bà 也yě 情qíng 例lì 标biāo 假jiǎ 进jìn 案àn 相xiāng 脸liǎn 称chēng 呼hū 目mù 七qī 阅yuè 弃qì 骄jiāo 傲ào 准zhǔn 物wù 鱼yú 形xíng 示shì 包bāo 乱luàn 流liú 利lì 买mǎi 期qī 六liù 阿ā 贩fàn 哪nǎ 半bàn 言yán 九jiǔ 牛niú 极jí 部bù 热rè 巴bā 尊zūn 没méi 画huà 送sòng 之zhī 平píng 再zài 注zhù 递dì 顺shùn 随suí 便biàn 格gé 歌gē 当dāng 故gù 祝zhù 署shǔ 求qiú 解jiě 真zhēn 功gōng 易yì 感gǎn 鼓gǔ 励lì 脑nǎo 睡shuì 视shì 病bìng 带dài 伞sǎn 这zhè 道dào 太tài 快kuài 才cái 年nián 办bàn 法fǎ 开kāi 月yuè 星xīng 朋péng 友yǒu 咖kā 啡fēi 途tú 废fèi 花huā 钱qián 坚jiān 持chí 底dǐ 齐qí 容róng 毛máo 非fēi 重zhòng 反fǎn 冰bīng 摇yáo 它tā 抱bào 蛋dàn 糕gāo 谁shéi 奶nǎi 累lèi 住zhù 英yīng 升shēng 降jiàng 白bái 遍biàn 回huí 定dìng 改gǎi 知zhī 识shí 几jǐ 汉hàn 又yòu 短duǎn 忘wàng 懂dǒng 信xìn 方fāng 努nǔ 力lì 鸟niǎo 等děng 构gòu 拜bài 哈hā 福fú 投tóu 诉sù 经jīng 刷shuā 牙yá 洗xǐ 坐zuò 妹mèi 加jiā 马mǎ 虎hǔ 外wài 门mén 手shǒu 机jī 钥yào 匙chí 漂piào 亮liàng 乐lè 护hù 环huán 境jìng 丢diū 垃lā 圾jī 刚gāng 昨zuó 始shǐ 补bǔ 班bān 变biàn 化huà 碗wǎn 杯bēi 乌wū 专zhuān 粗cū 集jí 坏huài 贵guì 义yì 铅qiān 害hài 怕pà 束shù 造zào 河hé 韵yùn 从cóng 头tóu 固gù 见jiàn 图tú 片piàn 次cì 菜cài 饮yǐn 料liào 计jì 划huà 介jiè 绍shào 吗ma 百bǎi 块kuài 周zhōu 末mò 科kē 教jiāo 程chéng 影yǐng 频pín 工gōng 趣qù 描miáo 述shù 房fáng 发fā 基jī 础chǔ 近jìn 豪háo 空kōng 息xī 浪làng 费fèi 达dá 丰fēng 富fù 弄nòng 混hùn 根gēn 据jù 赛sài 取qǔ 消xiāo 聪cōng 冷lěng 穿chuān 袖xiù 她tā 红hóng 树shù 万wàn 嘿hēi 亲qīn 喂wèi 此cǐ 致zhì 骂mà 符fú 号hào 愿yuàn 忙máng 无wú 按àn 照zhào 士shì 铁tiě 骑qí 脚jiǎo 踏tà 八bā 跳tiào 舞wǔ 晴qíng 仿fǎng 佛fú 另lìng 笑xiào 哭kū 括kuò 建jiàn 议yì 段duàn 象xiàng 位wèi 置zhì 推tuī 测cè 确què 体tǐ 十shí 五wǔ 那nà 孩hái 儿ér 哥gē 姐jiě 弟dì 爷yé 告gào 舒shū 客kè 着zhe 行xíng 种zhǒng 处chù 背bèi 干gàn 室shì 育yù 绩jì 暑shǔ 寒hán 零líng 千qiān 们men`;
+  s.split(' ').forEach(p=>{m[p[0]]=p.slice(1)});return m})();
+/* words whose reading differs from the single-character default (polyphones, neutral tone) */
+const PYW=(()=>{const m={},s=`妈妈 mā,ma|爸爸 bà,ba|奶奶 nǎi,nai|妹妹 mèi,mei|哥哥 gē,ge|姐姐 jiě,jie|弟弟 dì,di|爷爷 yé,ye|什么 shén,me|怎么 zěn,me|这么 zhè,me|那么 nà,me|东西 dōng,xi|朋友 péng,you|喜欢 xǐ,huan|衣服 yī,fu|时候 shí,hou|知道 zhī,dao|漂亮 piào,liang|意思 yì,si|地方 dì,fang|认识 rèn,shi|知识 zhī,shi|清楚 qīng,chu|谢谢 xiè,xie|马虎 mǎ,hu|钥匙 yào,shi|头发 tóu,fa|名字 míng,zi|句子 jù,zi|样子 yàng,zi|桌子 zhuō,zi|裤子 kù,zi|孩子 hái,zi|杯子 bēi,zi|事情 shì,qing|客气 kè,qi|告诉 gào,su|舒服 shū,fu|部分 bù,fen|看看 kàn,kan|尾巴 wěi,ba|早上 zǎo,shang|晚上 wǎn,shang|称呼 chēng,hu|招呼 zhāo,hu|地摇 de,yáo|地说 de,shuō|地笑 de,xiào|地跑 de,pǎo|地走 de,zǒu|说说 shuō,shuo|想想 xiǎng,xiang|试试 shì,shi|读读 dú,du|写写 xiě,xie|问问 wèn,wen|谈谈 tán,tan|觉得 jué,de|记得 jì,de|睡觉 shuì,jiào|得到 dé,dào|得分 dé,fēn|长大 zhǎng,dà|校长 xiào,zhǎng|班长 bān,zhǎng|家长 jiā,zhǎng|成长 chéng,zhǎng|以为 yǐ,wéi|认为 rèn,wéi|成为 chéng,wéi|作为 zuò,wéi|爱好 ài,hào|好奇 hào,qí|好学 hào,xué|应用 yìng,yòng|呼应 hū,yìng|回应 huí,yìng|答应 dā,ying|快乐 kuài,lè|音乐 yīn,yuè|乐器 yuè,qì|空格 kòng,gé|空白 kòng,bái|有空 yǒu,kòng|放假 fàng,jià|假期 jià,qī|暑假 shǔ,jià|寒假 hán,jià|请假 qǐng,jià|当作 dàng,zuò|当成 dàng,chéng|上当 shàng,dàng|重复 chóng,fù|重新 chóng,xīn|还书 huán,shū|还给 huán,gěi|空调 kōng,tiáo|调皮 tiáo,pí|照相 zhào,xiàng|教室 jiào,shì|教育 jiào,yù|教师 jiào,shī|教学 jiào,xué|数一数 shǔ,yi,shǔ|地铁 dì,tiě|轻地 qīng,de|心地 xīn,de|慢地 màn,de|快地 kuài,de|真地 zhēn,de|兴地 xìng,de|力地 lì,de|静地 jìng,de|大地 dà,dì|觉醒 jué,xǐng|行为 xíng,wéi|银行 yín,háng|一会儿 yí,huìr|一点儿 yì,diǎnr|好了 hǎo,le|了解 liǎo,jiě|为了 wèi,le|除了 chú,le|干净 gān,jìng|干杯 gān,bēi|背包 bēi,bāo|种花 zhòng,huā|种树 zhòng,shù|处理 chǔ,lǐ|相处 xiāng,chǔ|发生 fā,shēng|少年 shào,nián|结实 jiē,shi|关系 guān,xi|数量 shù,liàng|量词 liàng,cí|测量 cè,liáng|商量 shāng,liang|没有 méi,yǒu|随便 suí,biàn|便宜 pián,yi|难过 nán,guò|转动 zhuàn,dòng|分子 fēn,zǐ|电子 diàn,zǐ|孔子 kǒng,zǐ|子女 zǐ,nǚ|只有 zhǐ,yǒu|骑车 qí,chē|正月 zhēng,yuè|看着 kàn,zhe|着急 zháo,jí|睡着 shuì,zháo|有趣 yǒu,qù`;
+  s.split('|').forEach(p=>{const [w,r]=p.split(' ');m[w]=r.split(',')});return m})();
+const PYW_MAX=Math.max(...Object.keys(PYW).map(w=>[...w].length));
+const HAN=/[㐀-鿿]/,NUMZH='零一二三四五六七八九十百千万两几第';
+const toneOf=p=>{if(!p)return 0;for(const c of p){const i='āēīōūǖ'.indexOf(c);if(i>=0)return 1;if('áéíóúǘ'.includes(c))return 2;if('ǎěǐǒǔǚ'.includes(c))return 3;if('àèìòùǜ'.includes(c))return 4}return 5};
+/* returns [[char,pinyin|''], …] for a run of text */
+function pyRun(t){const ch=[...t],out=[];let i=0;
+  while(i<ch.length){if(!HAN.test(ch[i])){out.push([ch[i],'']);i++;continue}
+    let hit=0;for(let L=Math.min(PYW_MAX,ch.length-i);L>=2;L--){const w=ch.slice(i,i+L).join('');if(PYW[w]){PYW[w].forEach((p,j)=>out.push([ch[i+j],p,1]));i+=L;hit=1;break}}
+    if(hit)continue;let p=PYC[ch[i]]||'';
+    if(ch[i]==='只'&&i>0&&NUMZH.includes(ch[i-1]))p='zhī';
+    out.push([ch[i],p]);i++}
+  /* tone change for 一 and 不 (as printed in school texts) */
+  out.forEach((o,k)=>{if(o[2])return;const nx=out[k+1],pv=out[k-1],nt=nx&&HAN.test(nx[0])?toneOf(nx[1]):0;
+    if(o[0]==='不'&&nt===4)o[1]='bú';
+    if(o[0]==='一'){const pvNum=pv&&NUMZH.includes(pv[0])||pv&&pv[0]==='期',nxNum=nx&&nx[0]==='一';if(pv&&nx&&pv[0]===nx[0]&&HAN.test(pv[0])){o[1]='yi';return}
+      if(pvNum||nxNum||!nt)o[1]='yī';else if(nt===4||nt===5)o[1]='yí';else o[1]='yì'}});
+  return out}
+const pinyinOf=t=>pyRun(t).filter(o=>o[1]).map(o=>o[1]).join(' ');
+
+/* ---------- speech ---------- */
+let zhVoice=null;
+function pickZhVoice(){if(typeof speechSynthesis==='undefined')return null;const vs=speechSynthesis.getVoices();
+  const sc=v=>{const l=(v.lang||'').replace('_','-').toLowerCase();return(l==='zh-cn'?40:l==='zh-sg'?35:l.startsWith('cmn')?34:l==='zh-tw'?20:l.startsWith('zh-hk')||l.startsWith('yue')?-50:l.startsWith('zh')?15:-99)+(/natural|neural|xiaoxiao|tingting|yunxi|huihui|google/i.test(v.name)?5:0)+(v.localService?1:0)};
+  zhVoice=vs.filter(v=>sc(v)>0).sort((a,b)=>sc(b)-sc(a))[0]||null;return zhVoice}
+if(typeof speechSynthesis!=='undefined'){pickZhVoice();speechSynthesis.onvoiceschanged=pickZhVoice}
+let sayBtn=null;
+function sayZh(t,btn){if(typeof speechSynthesis==='undefined')return toast('This browser cannot read aloud.');
+  t=String(t||'').trim();if(!t)return;speechSynthesis.cancel();
+  if(sayBtn)sayBtn.classList.remove('on');if(btn&&btn===sayBtn&&btn.dataset.playing){delete btn.dataset.playing;sayBtn=null;return}
+  const u=new SpeechSynthesisUtterance(t);u.lang=zhVoice?zhVoice.lang:'zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=(cfg.ui&&cfg.ui.zslow)?0.6:0.85;
+  if(btn){btn.classList.add('on');btn.dataset.playing=1;sayBtn=btn;u.onend=u.onerror=()=>{btn.classList.remove('on');delete btn.dataset.playing}}
+  speechSynthesis.speak(u);
+  if(!zhVoice&&!pickZhVoice()&&!sayZh.warned){sayZh.warned=1;setTimeout(()=>{if(!speechSynthesis.speaking)toast('No Chinese voice found. Add one in the device settings (see Chinese corner).')},1200)}}
+/* Chinese parts of a block, for reading aloud */
+function zhTextOf(el){const c=el.cloneNode(true);c.querySelectorAll('rt,.spk,.zhtools,svg').forEach(x=>x.remove());
+  const segs=(c.textContent.match(/[㐀-鿿　-〿！-～“”‘’…—0-9]+/g)||[]).filter(s=>HAN.test(s));return segs.join('，')}
+
+/* ---------- decorate the page: ruby pinyin + speaker buttons ---------- */
+const PY_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','RT','RP','RUBY','TITLE','svg','text','tspan','NAV','HEADER']);
+const PY_BLOCK='p,li,.zh,.bigidea,.note,td,.ex';
+const PUNC_CLOSE='，。！？：；、”’）》…—',PUNC_OPEN='“‘（《';
+function rubyFrag(t){const f=document.createDocumentFragment();let buf='',last=null,open=null;
+  const flush=()=>{if(buf){f.appendChild(document.createTextNode(buf));buf=''}};
+  const mk=(c,p)=>{const r=document.createElement('ruby');r.className=p?'py':'py pp';r.append(c);const rt=document.createElement('rt');rt.textContent=p||'\u00a0';r.append(rt);return r};
+  pyRun(t).forEach(([c,p])=>{
+    if(!p&&PUNC_CLOSE.includes(c)&&last){const r=mk(c,'');if(last.parentNode&&last.parentNode.classList&&last.parentNode.classList.contains('pyw'))last.parentNode.append(r);else{const w=document.createElement('span');w.className='pyw';last.replaceWith(w);w.append(last,r)}last=r;return}
+    if(!p&&PUNC_OPEN.includes(c)&&!buf.trim()){flush();open=mk(c,'');f.appendChild(open);last=open;return}
+    if(!p){buf+=c;last=null;open=null;return}
+    flush();const r=mk(c,p);
+    if(open){const w=document.createElement('span');w.className='pyw';open.replaceWith(w);w.append(open,r);open=null}else f.appendChild(r);
+    last=r});
+  flush();return f}
+function skipNode(n){for(let e=n.parentNode;e&&e!==document.body;e=e.parentNode){if(PY_SKIP.has(e.nodeName)||(e.classList&&(e.classList.contains('nopy')||e.classList.contains('spk')||e.classList.contains('zhtools'))))return true}return false}
+function zhTools(el){el.innerHTML=`<button class="ghost sm" data-pytog="1" aria-pressed="${!cfg.ui||!cfg.ui.nopy}">拼音 Pinyin: ${cfg.ui&&cfg.ui.nopy?'Off':'On'}</button><button class="ghost sm" data-zslow="1" aria-pressed="${!!(cfg.ui&&cfg.ui.zslow)}">${cfg.ui&&cfg.ui.zslow?'🐢 Slow reading':'Normal reading speed'}</button>`}
+function pyDecorate(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+  if(root.nodeType===1){root.querySelectorAll&&root.querySelectorAll('.zhtools').forEach(zhTools);if(root.classList&&root.classList.contains('zhtools'))zhTools(root)}
+  const nodes=[];if(root.nodeType===3)nodes.push(root);else{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>HAN.test(n.nodeValue)?1:3});let n;while(n=w.nextNode())nodes.push(n)}
+  const blocks=new Set();
+  nodes.forEach(n=>{if(!n.parentNode||!HAN.test(n.nodeValue)||skipNode(n))return;const v=n.nodeValue;
+    const b=n.parentNode.closest&&n.parentNode.closest(PY_BLOCK);if(b&&!b.closest('button'))blocks.add(b);
+    /* never show pinyin on a question that asks for the pinyin */
+    if(/拼音是|读音是|第几声/.test(v)){if(b)b.classList.add('pyq');return}
+    n.parentNode.replaceChild(rubyFrag(v),n)});
+  blocks.forEach(b=>{b.classList.add('haspy');if(b.querySelector(':scope>.spk'))return;const t=zhTextOf(b);if([...t].filter(c=>HAN.test(c)).length<2)return;
+    const s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label','Read aloud in Chinese');s.textContent='🔊';
+    if(b.matches('.zh,.bigidea,.note,td'))b.appendChild(s);else b.insertBefore(s,b.firstChild)})}
+let pyObs=null;
+function pyWatch(){if(pyObs||typeof MutationObserver==='undefined')return;
+  const run=muts=>{pyObs.disconnect();muts.forEach(m=>m.addedNodes.forEach(pyDecorate));pyObs.takeRecords();pyObs.observe(document.body,{childList:true,subtree:true})};
+  pyObs=new MutationObserver(run);pyDecorate(document.body);pyObs.observe(document.body,{childList:true,subtree:true})}
+function pyApply(){document.body.classList.toggle('nopy',!!(cfg.ui&&cfg.ui.nopy));document.querySelectorAll('.zhtools').forEach(zhTools)}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const s=e.target.closest('.spk');if(s){e.preventDefault();e.stopPropagation();sayZh(zhTextOf(s.parentNode),s);return}
+  const t=e.target.closest('[data-pytog],[data-zslow]');if(t){cfg.ui=cfg.ui||{};if(t.dataset.pytog)cfg.ui.nopy=!cfg.ui.nopy;else cfg.ui.zslow=!cfg.ui.zslow;try{saveUI()}catch(_){}pyApply();e.stopPropagation();return}
+  const r=e.target.closest('ruby.py:not(.pp)');if(r&&!r.closest('button')){const c=r.firstChild.nodeValue;sayZh(c)}},true);
+if(typeof document!=='undefined'&&document.body)pyWatch();
+
 /* ---------- views ---------- */
 const day=()=>S.log[dk()]||{};
 function streak(){let n=0,d=new Date();const on=k=>{const l=S.log[k];return l&&(l.f||l.cn||l.hw||l.ls)};if(!on(dk(d)))d.setDate(d.getDate()-1);while(on(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -2275,6 +2372,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(D.del)act('hwDel',{hid:D.del});
   else if(D.cn)act('cn',{m:+D.cn,w:$('cnWho').value});
   else if(b.id==='zhNext'){cfg.ui.p++;saveUI()}
+  else if(b.id==='zhSay')sayZh(PROMPTS[cfg.ui.p%PROMPTS.length][0],b);
   else if(D.use)act('use',{m:+D.use});
   else if(D.buy){const r=S.rewards[+D.buy];if(r)act('redeem',{rid:uid(),n:r.n})}
   else if(D.rdel&&P){const r=S.rewards[+D.rdel];if(r)act('rwDel',{n:r.n})}
@@ -2340,9 +2438,10 @@ setTimeout(checkUpdate,5000);setInterval(checkUpdate,30*6e4);
   await Store.init();cfg=await Store.cfg();cfg.ui=Object.assign({tab:'today',p:0,timer:null},cfg.ui||{});
   A=(await Store.acts()).filter(a=>a&&a.id&&typeof a.type==='string'&&typeof a.ts==='number').sort(cmp);have=new Set(A.map(a=>a.id));
   if(cfg.fam){await makeKey();replay();const s=cfg.session==='student'?'k1':cfg.session;if(s&&G.kids[s]&&G.kids[s].pin){role=s;pickS()}startPeer()}
-  render();
+  render();pyApply();pyWatch();
 })();
 }
+
 </script>
 </body>
 </html>
