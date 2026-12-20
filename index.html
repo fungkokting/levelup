@@ -191,6 +191,18 @@ label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
 .hzoc{font-size:44px;line-height:1;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif;font-weight:400}
 .hzopt.ok{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 16%,var(--card))}.hzopt.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.hzopts .hzopt{margin:0;text-align:center}
 .hzfb{margin-top:12px;padding:12px;border-radius:12px;border-left:5px solid var(--hi);background:var(--soft);font-size:16px}.hzfb.bad{border-left-color:var(--acc)}
+
+pre.code{background:#0f1f1a;color:#d7f5e6;border-radius:12px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;margin:8px 0 12px}pre.code.sm{font-size:12px;margin:0;flex:1;min-width:0}
+.lab{border:2px solid var(--hi);background:color-mix(in srgb,var(--hi) 5%,var(--card));margin:14px 0}
+.lab label{display:block;font-size:14px;margin:6px 0}.lab input[type=range]{width:100%;margin-top:4px;accent-color:var(--hi)}.lab select{margin-left:4px}
+.labrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.labrow>label{flex:1;min-width:140px}
+.labsvg{width:100%;max-width:420px;display:block;margin:6px auto}.labout{font-size:16px;margin:8px 0 4px}
+.flow{stroke-dasharray:6 10;animation:flowa 1s linear infinite}@keyframes flowa{to{stroke-dashoffset:-32}}
+.labled{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--soft);font-weight:800;border:2px solid var(--line)}.labled.on{background:#f6c23e;box-shadow:0 0 16px #f6c23e}
+.labtt{border-collapse:collapse;margin:10px 0;font-size:15px}.labtt td,.labtt th{border:1px solid var(--line);padding:4px 12px;text-align:center}.labtt tr.cur{background:color-mix(in srgb,var(--hi) 18%,transparent)}
+.labboard{display:flex;gap:12px;align-items:center;margin:8px 0}.labuno{position:relative;width:110px;height:80px;border-radius:8px;background:#0b6e8a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.labuno small{position:absolute;right:8px;top:24px;font-size:10px}.labled13{position:absolute;right:10px;top:10px;width:12px;height:12px;border-radius:3px;background:#5a3b00}.labled13.on{background:#ffb300;box-shadow:0 0 12px 3px #ffb300}
+.labbits{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.labbits button{display:flex;flex-direction:column;align-items:center;padding:6px 0;min-height:0}.labbits small{font-size:10px;opacity:.75}
 </style>
 </head>
 <body>
@@ -987,7 +999,7 @@ p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺�
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
 
-const APPV='2026.12.05',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const APPV='2026.12.06',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const ENG_SUBS=['Electronics','Arduino','Computing'],isEng=s=>ENG_SUBS.includes(s);
 const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies',...ENG_SUBS],PRI_ALL=['English','Math','Science','Chinese','Social Studies',...ENG_SUBS];
 const allSubs=()=>(S.stage==='P'?PRI_ALL:SEC_ALL).filter(s=>!isEng(s)||TOPICS.some(t=>t[1]===s));
@@ -1235,7 +1247,7 @@ function renderLearn(){const run=!!QZ,sub=!run&&cfg.ui.lsub;$('lRun').classList.
   $('lMistTxt').textContent=S.mist.length?`${S.mist.length} question${S.mist.length>1?'s':''} to review. Get one right to clear it (+5 XP each).`:'No mistakes saved. Questions you get wrong will appear here.';
   if(!sub)return;const base=lvFor(sub);let L=cfg.ui.llv&&cfg.ui.llv[cur+sub]||base;if(!lvOpts(sub).includes(L))L=base;let sec=+(cfg.ui.lsec&&cfg.ui.lsec[cur]||S.sec);if(sec>maxYr())sec=S.sec;
   if($('lsLv').dataset.st!==S.stage+isEng(sub)){$('lsLv').innerHTML=lvOpts(sub).map(g=>`<option>${g}</option>`).join('');$('lsSec').innerHTML=Array.from({length:maxYr()},(_,i)=>`<option value="${i+1}">${yrLabel(i+1)}</option>`).join('');$('lsLv').dataset.st=S.stage+isEng(sub)}
-  $('lsT').textContent=sub;$('lsSec').classList.toggle('hidden',isEng(sub));{const nf=(S.files||[]).filter(f=>f.s===sub).length;$('lFiles').innerHTML=`<button class="ghost sm" data-fsub="${esc(sub)}">📁 My ${esc(sub)} files${nf?' ('+nf+')':''}</button>`}$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
+  $('lsT').textContent=sub;$('lsSec').parentNode.classList.toggle('hidden',isEng(sub));{const nf=(S.files||[]).filter(f=>f.s===sub).length;$('lFiles').innerHTML=`<button class="ghost sm" data-fsub="${esc(sub)}">📁 My ${esc(sub)} files${nf?' ('+nf+')':''}</button>`}$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
   $('lsNote').textContent=LVN[L]>LVN[base]?`Challenge mode: ${L} is above your ${base} level. Correct answers earn 50% more XP.`:LVN[base]<(S.stage==='P'?2:3)?`Your ${sub} level is ${base}. Practise a higher level for bonus XP.`:`Your ${sub} level is ${base}.`;
   const tops=topicsFor(sub,L,sec);
   $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':tpTag(t)}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
@@ -1257,12 +1269,13 @@ function renderNote(){const k=cfg.ui.lnote,on=!!(k&&NOTES[k]);$('lNote').classLi
   $('lNote').innerHTML=`<p class="kick" style="margin:0">${esc(sub)} notes · ${tp?(tp[5]==='A'?tpTag(tp)+' level':yrLabel(tp[4])+' onwards'):''}</p><h2 style="margin:4px 0 10px">${esc(topicName(k))}</h2>
     ${x.i?`<div class="bigidea"><b>Big idea</b><br>${esc(x.i)}</div>`:''}
     ${x.d&&DIAG[x.d]?`<figure class="fig2">${DIAG[x.d]()}</figure>`:''}
+    ${x.code?`<h3>Code</h3><pre class="code">${esc(x.code)}</pre>`:''}${x.lab?`<div class="card lab" id="labBox" data-lab="${esc(x.lab)}"></div>`:''}
     <h3>Key ideas</h3><ol class="notes">${NOTES[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
     ${exHtml?`<h3>Worked examples${GEN[k]?' <button class="ghost sm" data-exnew="1">New example</button>':''}</h3>${exHtml}`:''}
     ${x.m?`<h3>Watch out for</h3><ul class="warn">${x.m.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     ${qcHtml?`<h3>Quick check ${answered===NV.qc.length?`<span class="tag">${score}/${NV.qc.length}</span>`:''}</h3>${qcHtml}`:''}
     ${x.p?`<p style="margin:14px 0"><a class="plink" href="${photoUrl(x.p)}" target="_blank" rel="noopener">See real photos: ${esc(x.p)} ↗</a></p>`:''}
-    <div class="row" style="margin-top:14px"><button data-prac="${esc(k)}">Practise 10 questions</button>${read?'<span class="tag">✓ Read</span>':'<button class="ghost" id="noteRead">Mark as read · +5 XP</button>'}<button class="ghost" id="noteClose">Close</button></div>`}
+    <div class="row" style="margin-top:14px"><button data-prac="${esc(k)}">Practise 10 questions</button>${read?'<span class="tag">✓ Read</span>':'<button class="ghost" id="noteRead">Mark as read · +5 XP</button>'}<button class="ghost" id="noteClose">Close</button></div>`;if(x.lab)labInit(x.lab)}
 
 
 /* ---------- Today page, family dashboard, badges ---------- */
@@ -3632,6 +3645,632 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(D.hznext){if(HV.i<HV.q.length-1){HV.i++;HV.ans=null;renderHz(1)}else hzFinish();return}
   if(D.hzquit){if(Object.keys(HV.res).length&&confirm('Save the answers so far?'))return hzFinish();HV=HV.L!=null?{v:'lesson',L:HV.L}:{v:'home'};renderHz(1);return}
 });
+}
+
+/* ---------- Engineering enrichment: Electronics (EEE) — Beginner → Expert ---------- */
+TOPICS.push(
+['ee_basic','Electronics','Charge, current & voltage','123','1','A'],['ee_ohm','Electronics',"Ohm's law",'123','1','A'],
+['ee_sp','Electronics','Series & parallel circuits','123','1','A'],['ee_pow','Electronics','Power, energy & electricity bills','123','1','A'],
+['ee_comp','Electronics','Components & the resistor colour code','123','1','A'],['ee_safe','Electronics','Electrical safety','123','1','A'],
+['ee_div','Electronics','Voltage dividers & sensors','23','1','A'],['ee_cap','Electronics','Capacitors & RC timing','23','1','A'],
+['ee_diode','Electronics','Diodes, LEDs & rectifiers','23','1','A'],['ee_tr','Electronics','Transistors as switches','23','1','A'],
+['ee_ac','Electronics','AC, frequency & transformers','23','1','A'],['ee_logic','Electronics','Logic gates & Boolean algebra','23','1','A'],
+['ee_kirch','Electronics',"Kirchhoff's laws & circuit analysis",'3','1','A'],['ee_opamp','Electronics','Operational amplifiers','3','1','A'],
+['ee_sig','Electronics','Signals, sampling & ADC/DAC','3','1','A'],['ee_pe','Electronics','Motors, PWM & power electronics','3','1','A'],
+['ee_grid','Electronics','Power systems, renewables & EVs','3','1','A']);
+
+Q('ee_basic','What is electric current?',['The rate of flow of electric charge','The energy stored in a battery','The push that moves charge','The opposition to charge flow'],'Current I = Q ÷ t, measured in amperes (A).');
+Q('ee_basic','In the water-pipe model of a circuit, what does voltage match?',['Water pressure (the push)','The amount of water','The width of the pipe','The water wheel'],'Voltage is the "push" per unit charge, like pressure in a pipe.');
+Q('ee_basic','What unit is voltage measured in?',['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'],'Voltage (potential difference) is measured in volts.');
+Q('ee_basic','Which particles carry current in a copper wire?',['Electrons','Protons','Neutrons','Photons'],'Free electrons drift through the metal. Conventional current is drawn from + to −, opposite to electron flow.');
+Q('ee_basic','A charge of 6 C passes a point in 3 s. What is the current?',['2 A','18 A','0.5 A','9 A'],'I = Q ÷ t = 6 ÷ 3 = 2 A.');
+Q('ee_basic','Why does a bulb light only when the switch is closed?',['Current needs a complete loop','The switch makes the voltage','The switch stores charge','Electrons are made in the switch'],'An open switch breaks the loop, so no current flows.');
+Q('ee_basic','Which is the best conductor?',['Copper','Rubber','Glass','Dry wood'],'Metals have free electrons; insulators do not.');
+
+Q('ee_ohm',"Ohm's law links which three quantities?",['Voltage, current and resistance','Power, time and energy','Charge, mass and speed','Voltage, power and time'],'V = I × R.');
+Q('ee_ohm','If the voltage across a fixed resistor doubles, the current…',['doubles','halves','stays the same','becomes zero'],'For a fixed R, I = V ÷ R, so I is proportional to V.');
+Q('ee_ohm','What is the unit of resistance?',['Ohm (Ω)','Volt (V)','Farad (F)','Henry (H)'],'Resistance is measured in ohms.');
+Q('ee_ohm','A component whose current is NOT proportional to voltage is called…',['non-ohmic (for example a filament lamp or diode)','ohmic','a fixed resistor','a short circuit'],'Ohmic conductors give a straight-line I–V graph through the origin.');
+Q('ee_ohm','What happens to a lamp filament\'s resistance as it heats up?',['It increases','It decreases','It stays the same','It becomes zero'],'Hotter metal atoms vibrate more and obstruct electrons more.');
+
+Q('ee_sp','In a series circuit, the current is…',['the same everywhere','shared between components','largest at the battery','zero after each bulb'],'There is only one path, so the same current flows through every part.');
+Q('ee_sp','Adding another resistor in parallel makes the total resistance…',['smaller','larger','the same','infinite'],'More paths let more current flow, so total R falls.');
+Q('ee_sp','Why are home lights wired in parallel?',['Each gets full voltage and can be switched on its own','It uses fewer wires','So they all go off together','To make them dimmer'],'Parallel branches each get the supply voltage and work independently.');
+Q('ee_sp','In a parallel circuit, the voltage across each branch is…',['the same as the supply','shared between the branches','zero','always 1.5 V'],'Every branch is connected directly across the supply.');
+Q('ee_sp','Two identical lamps are in series with a battery. One lamp breaks. What happens?',['Both go out','The other gets brighter','The other stays the same','The battery charges'],'The single loop is broken.');
+
+Q('ee_pow','What is the unit of power?',['Watt (W)','Joule (J)','Volt (V)','Kilowatt-hour (kWh)'],'Power is energy per second; 1 W = 1 J/s.');
+Q('ee_pow','Electricity bills charge for energy in…',['kilowatt-hours (kWh)','watts','volts','amperes'],'1 kWh is the energy a 1 kW appliance uses in 1 hour.');
+Q('ee_pow','Which formula gives electrical power?',['P = V × I','P = V ÷ I','P = I ÷ R','P = Q × t'],'Power = voltage × current.');
+Q('ee_pow','Which saves the most energy for the same light?',['An LED bulb','An old filament bulb','A halogen bulb','Leaving the light on'],'LEDs turn much more of their energy into light and less into heat.');
+Q('ee_pow','A device is rated 2 kW. How much energy does it use in 30 minutes?',['1 kWh','2 kWh','60 kWh','0.5 kWh'],'E = P × t = 2 kW × 0.5 h = 1 kWh.');
+
+Q('ee_comp','What do the coloured bands on a resistor show?',['Its resistance and tolerance','Its voltage','Its power','Which way round it goes'],'Bands 1–2 are digits, band 3 is the multiplier, band 4 is the tolerance.');
+Q('ee_comp','Which component only lets current flow one way?',['Diode','Resistor','Capacitor','Fuse'],'A diode conducts forwards and blocks backwards.');
+Q('ee_comp','What does LDR stand for?',['Light-dependent resistor','Low-drain resistor','Linear diode regulator','Long-distance relay'],'An LDR\'s resistance falls as light gets brighter.');
+Q('ee_comp','A thermistor (NTC) in a warm room compared with a cold room has…',['lower resistance','higher resistance','the same resistance','no resistance'],'NTC thermistors: resistance falls as temperature rises.');
+Q('ee_comp','Which component stores charge?',['Capacitor','Resistor','LED','Switch'],'A capacitor stores charge on two plates separated by an insulator.');
+Q('ee_comp','A resistor has bands brown, black, red. Its value is…',['1 kΩ','102 Ω','10 Ω','100 Ω'],'Brown 1, black 0, red ×100 → 10 × 100 = 1000 Ω.');
+
+Q('ee_safe','What does a fuse do?',['Melts and breaks the circuit when the current is too high','Stores spare charge','Makes the voltage safe','Earths the case'],'The fuse wire melts, cutting off the supply.');
+Q('ee_safe','Why is the earth wire connected to a metal case?',['If the live wire touches the case, current flows to earth and blows the fuse','To make the appliance work','To save energy','To reduce noise'],'It stops the case from becoming live.');
+Q('ee_safe','In Singapore\'s 3-pin plugs, which wire is brown?',['Live','Neutral','Earth','None'],'Brown live, blue neutral, green/yellow earth.');
+Q('ee_safe','What does an RCCB/ELCB in the home DB box detect?',['A difference between live and neutral current (a leak)','The colour of the wire','The voltage of batteries','Wi-Fi interference'],'A residual current device trips fast if current leaks to earth, e.g. through a person.');
+Q('ee_safe','Which is the safest habit with electricity?',['Keep water away and switch off before unplugging','Pull the cable to unplug','Overload one socket with adaptors','Touch switches with wet hands'],'Water conducts, and overloading causes heat and fire.');
+
+Q('ee_div','A voltage divider is made of…',['two resistors in series across a supply','two resistors in parallel','a capacitor and a diode','one resistor and a switch'],'The output is taken from the middle point.');
+Q('ee_div','If R1 = R2 in a divider across 10 V, the output is…',['5 V','10 V','2.5 V','20 V'],'Equal resistors share the voltage equally.');
+Q('ee_div','An LDR is the bottom resistor of a divider. When it gets dark, Vout…',['rises (LDR resistance increases)','falls','stays the same','becomes negative'],'The bigger resistor takes a bigger share of the voltage.');
+Q('ee_div','Why can\'t a divider power a motor directly?',['Drawing big current changes the output voltage a lot','Motors need AC','Dividers only work with LEDs','It would be too efficient'],'Dividers suit small signals, e.g. sensor inputs to a microcontroller.');
+
+Q('ee_cap','What is the unit of capacitance?',['Farad (F)','Ohm (Ω)','Coulomb (C)','Tesla (T)'],'Practical capacitors are in µF, nF or pF.');
+Q('ee_cap','The time constant of an RC circuit is…',['τ = R × C','τ = R ÷ C','τ = V × C','τ = 1 ÷ (RC)'],'After one τ a charging capacitor reaches about 63% of the supply voltage.');
+Q('ee_cap','After about how many time constants is a capacitor considered fully charged?',['5','1','2','100'],'After 5τ it is above 99%.');
+Q('ee_cap','A capacitor in a DC circuit, once charged…',['blocks further steady current','conducts like a wire','creates AC','becomes a resistor of 0 Ω'],'DC stops flowing once the plates are charged.');
+Q('ee_cap','Which use relies on capacitors?',['Smoothing the output of a power supply','Lighting a filament','Measuring temperature','Making magnets'],'They fill in the dips of rectified AC.');
+
+Q('ee_diode','A silicon diode starts conducting at about…',['0.7 V forward','0 V','5 V','230 V'],'Below about 0.7 V almost no current flows.');
+Q('ee_diode','Why must an LED have a series resistor?',['To limit the current so it does not burn out','To make it AC','To change its colour','To store charge'],'R = (Vsupply − V_LED) ÷ I.');
+Q('ee_diode','Turning AC into DC is called…',['rectification','amplification','modulation','induction'],'Diodes rectify; a bridge rectifier uses four diodes.');
+Q('ee_diode','Which leg of an LED is the anode (+)?',['The longer leg','The shorter leg','Either','The flat side'],'The cathode is the shorter leg and the flat edge.');
+
+Q('ee_tr','The three legs of a bipolar (NPN) transistor are…',['base, collector, emitter','gate, drain, source','anode, cathode, gate','live, neutral, earth'],'Gate/drain/source are the legs of a MOSFET.');
+Q('ee_tr','How is a transistor used as a switch?',['A small base current turns on a much larger collector current','It stores charge for later','It changes AC to DC','It measures light'],'That is why a microcontroller pin can control a motor through a transistor.');
+Q('ee_tr','What extra part is needed across a relay or motor coil switched by a transistor?',['A flyback diode','A capacitor in series','A fuse in parallel','An LDR'],'The diode absorbs the voltage spike when the coil switches off.');
+Q('ee_tr','Modern computer chips contain billions of…',['transistors','valves','relays','fuses'],'Transistors are the switches that make logic gates.');
+
+Q('ee_ac','Singapore\'s mains supply is about…',['230 V AC at 50 Hz','110 V DC','12 V AC at 60 Hz','5 V DC'],'Many countries such as the US use 120 V at 60 Hz.');
+Q('ee_ac','Frequency means…',['the number of cycles per second','the height of the wave','the total energy','the resistance'],'f = 1 ÷ T, in hertz (Hz).');
+Q('ee_ac','A step-down transformer has…',['fewer turns on the secondary coil','more turns on the secondary coil','no coils','a battery inside'],'Vs ÷ Vp = Ns ÷ Np.');
+Q('ee_ac','Why is electricity sent across the country at very high voltage?',['Lower current means less energy lost as heat in the cables','It travels faster','Homes need high voltage','It is cheaper to make'],'Power loss in cables = I²R.');
+Q('ee_ac','Transformers only work with…',['AC','DC','batteries','solar cells only'],'A changing current is needed to induce a voltage in the second coil.');
+
+Q('ee_logic','An AND gate outputs 1 when…',['both inputs are 1','either input is 1','both inputs are 0','the inputs differ'],'AND: only 1·1 = 1.');
+Q('ee_logic','An OR gate outputs 0 only when…',['both inputs are 0','both inputs are 1','one input is 1','never'],'OR: 0 + 0 = 0, everything else is 1.');
+Q('ee_logic','A NOT gate…',['flips the input (0 → 1, 1 → 0)','adds two inputs','stores a bit','always outputs 1'],'It is also called an inverter.');
+Q('ee_logic','XOR outputs 1 when…',['the inputs are different','the inputs are the same','both are 1','both are 0'],'XOR is used to add binary digits.');
+Q('ee_logic','Which gate is called "universal" because any circuit can be built from it?',['NAND','OR','XOR','NOT'],'NOR is universal too.');
+Q('ee_logic','How many rows does a truth table for 3 inputs have?',['8','3','6','9'],'2³ = 8 combinations.');
+
+Q('ee_kirch',"Kirchhoff's current law (KCL) says…",['current into a junction = current out of it','voltages around a loop add up to the supply','current is the same everywhere','resistance is constant'],'Charge is conserved at every junction.');
+Q('ee_kirch',"Kirchhoff's voltage law (KVL) says…",['the voltages around any closed loop add up to zero','current in = current out','power is constant','voltage is shared equally'],'Energy is conserved around a loop.');
+Q('ee_kirch','Thevenin\'s theorem replaces a network with…',['one voltage source in series with one resistor','one current source only','a capacitor and inductor','a short circuit'],'It makes complex circuits easy to analyse.');
+Q('ee_kirch','Nodal analysis uses KCL to find…',['the voltage at each node','the colour of resistors','the frequency','the power factor'],'Write one KCL equation per unknown node voltage.');
+
+Q('ee_opamp','An op-amp has how many signal inputs?',['Two (inverting − and non-inverting +)','One','Three','Four'],'It amplifies the difference between them.');
+Q('ee_opamp','The gain of a non-inverting amplifier is…',['1 + Rf ÷ Rin','−Rf ÷ Rin','Rf × Rin','Rin ÷ Rf'],'The output is in phase with the input.');
+Q('ee_opamp','The gain of an inverting amplifier is…',['−Rf ÷ Rin','1 + Rf ÷ Rin','Rf + Rin','1'],'The minus sign means the output is upside down.');
+Q('ee_opamp','An op-amp used with no feedback as a comparator outputs…',['high or low depending on which input is bigger','the average of the inputs','zero always','an AC wave'],'Used for thresholds, e.g. "too hot" alarms.');
+Q('ee_opamp','A voltage follower (buffer) has a gain of…',['1','0','10','−1'],'It copies the voltage but can supply more current.');
+
+Q('ee_sig','An analog signal…',['can take any value in a range','has only two values','is always digital','cannot be measured'],'Digital signals use a set of steps, usually 0s and 1s.');
+Q('ee_sig','What does an ADC do?',['Converts analog voltages to digital numbers','Converts AC to DC','Amplifies sound','Stores energy'],'A DAC does the reverse.');
+Q('ee_sig','The Nyquist rule says you must sample at least…',['twice the highest frequency','once per second','at the same frequency','half the highest frequency'],'Too slow and fast changes are lost or show as false lower frequencies (aliasing).');
+Q('ee_sig','A 10-bit ADC splits the range into how many levels?',['1024','10','100','512'],'2¹⁰ = 1024 (0 to 1023), as on an Arduino Uno.');
+Q('ee_sig','More bits in an ADC means…',['finer resolution (smaller steps)','faster electricity','less accuracy','bigger voltage'],'Each step = range ÷ 2ⁿ.');
+
+Q('ee_pe','PWM controls average power by…',['switching fully on and off quickly and changing the on-time','lowering the supply voltage with a resistor','changing the frequency of the mains','using a bigger battery'],'Duty cycle = on-time ÷ period.');
+Q('ee_pe','An H-bridge lets a DC motor…',['run forwards and backwards','run on AC','charge a battery','spin without power'],'Four switches reverse the current through the motor.');
+Q('ee_pe','Why is switching (PWM) better than a resistor for controlling a motor?',['Far less energy is wasted as heat','It is louder','It needs more parts','Resistors cannot carry current'],'A switch that is fully on or fully off dissipates little power.');
+Q('ee_pe','A servo motor is controlled by…',['the width of a pulse sent about every 20 ms','the voltage alone','the colour of the wire','AC frequency'],'About 1 ms is one end, 1.5 ms centre and 2 ms the other end.');
+
+Q('ee_grid','Most of Singapore\'s electricity is generated from…',['natural gas','coal','nuclear','hydroelectric dams'],'About 95% comes from natural gas; solar is growing fast.');
+Q('ee_grid','Solar panels produce…',['DC, which an inverter turns into AC','AC directly','only heat','magnetism'],'Inverters convert DC to mains AC.');
+Q('ee_grid','Why do grids need energy storage such as batteries?',['Solar and wind vary, so storage balances supply and demand','Batteries make electricity','To lower the voltage','To stop lightning'],'Storage shifts energy from sunny or windy times to later.');
+Q('ee_grid','EV batteries are usually…',['lithium-ion','lead-acid only','alkaline AA cells','capacitors'],'Lithium-ion stores a lot of energy for its mass.');
+Q('ee_grid','A smart grid…',['uses data and communication to balance supply and demand','only uses coal','has no meters','works without electricity'],'Smart meters and automation make the grid efficient.');
+
+const engNum=(q,a,e,t=0.02)=>num(q,r2(a),e,t);
+Object.assign(GEN,{
+ee_ohm:()=>{const v=ri(0,2),R=pick([10,22,47,100,220,330,470,1000]),I=pick([0.01,0.02,0.05,0.1,0.2,0.5]);
+  if(v===0)return engNum(`A current of ${I} A flows through a ${R} Ω resistor. Find the voltage (V).`,I*R,`V = IR = ${I} × ${R} = ${r2(I*R)} V.`);
+  if(v===1)return engNum(`${r2(I*R)} V is across a ${R} Ω resistor. Find the current in mA.`,I*1000,`I = V ÷ R = ${r2(I*R)} ÷ ${R} = ${I} A = ${r2(I*1000)} mA.`);
+  return engNum(`${r2(I*R)} V drives ${r2(I*1000)} mA through a resistor. Find its resistance (Ω).`,R,`R = V ÷ I = ${r2(I*R)} ÷ ${I} = ${R} Ω.`)},
+ee_sp:()=>{const v=ri(0,2),a=pick([10,20,30,40,60,100]),b=pick([10,20,30,60,100,150]);
+  if(v===0)return engNum(`${a} Ω and ${b} Ω are in series. Find the total resistance (Ω).`,a+b,`Series: R = ${a} + ${b} = ${a+b} Ω.`);
+  if(v===1)return engNum(`${a} Ω and ${b} Ω are in parallel. Find the total resistance (Ω, 2 d.p.).`,a*b/(a+b),`Parallel: R = (R₁R₂) ÷ (R₁ + R₂) = ${a*b} ÷ ${a+b} = ${r2(a*b/(a+b))} Ω.`);
+  const V=pick([6,9,12]);return engNum(`${a} Ω and ${b} Ω are in series with a ${V} V battery. Find the current (A, 2 d.p.).`,V/(a+b),`I = V ÷ (R₁ + R₂) = ${V} ÷ ${a+b} = ${r2(V/(a+b))} A.`)},
+ee_pow:()=>{const v=ri(0,2);
+  if(v===0){const V=pick([5,9,12,230]),I=pick([0.5,1,2,3]);return engNum(`A device takes ${I} A from ${V} V. Find its power (W).`,V*I,`P = VI = ${V} × ${I} = ${V*I} W.`)}
+  if(v===1){const I=pick([0.1,0.2,0.5,2]),R=pick([10,20,50,100]);return engNum(`${I} A flows through ${R} Ω. Find the power turned into heat (W).`,I*I*R,`P = I²R = ${I}² × ${R} = ${r2(I*I*R)} W.`)}
+  const P=pick([1000,1500,2000,2500]),h=pick([1,2,3,4]),c=pick([28,30,32]);return engNum(`A ${P} W air-con runs for ${h} h. Electricity costs ${c} cents per kWh. Find the cost in cents.`,P/1000*h*c,`Energy = ${P/1000} kW × ${h} h = ${P/1000*h} kWh. Cost = ${P/1000*h} × ${c} = ${r2(P/1000*h*c)} cents.`)},
+ee_comp:()=>{const C=['black','brown','red','orange','yellow','green','blue','violet','grey','white'];const a=ri(1,9),b=ri(0,9),m=ri(0,4),v=(a*10+b)*10**m;
+  const f=x=>x>=1e6?r2(x/1e6)+' MΩ':x>=1e3?r2(x/1e3)+' kΩ':x+' Ω';const w=new Set([f(v)]);const alts=[(a*10+b)*10**(m+1),(a*10+b)*10**Math.max(0,m-1),(b*10+a)*10**m,(a*10+b)*10**(m+2),a*10**m+b];
+  const o=[f(v)];for(const x of alts){const s=f(x);if(!w.has(s)){w.add(s);o.push(s)}if(o.length===4)break}
+  return mcq(`A resistor\'s bands are ${C[a]}, ${C[b]}, ${C[m]}. What is its value?`,o,`${C[a]} = ${a}, ${C[b]} = ${b}, ${C[m]} = ×10${['⁰','¹','²','³','⁴'][m]}. So ${a}${b} × ${10**m} = ${f(v)}.`)},
+ee_div:()=>{const Vi=pick([5,9,12]),R1=pick([1,2,3,4,5,10]),R2=pick([1,2,3,5,10]);return engNum(`A divider has R1 = ${R1} kΩ (top) and R2 = ${R2} kΩ (bottom) across ${Vi} V. Find Vout across R2 (V, 2 d.p.).`,Vi*R2/(R1+R2),`Vout = Vin × R2 ÷ (R1 + R2) = ${Vi} × ${R2} ÷ ${R1+R2} = ${r2(Vi*R2/(R1+R2))} V.`)},
+ee_cap:()=>{const v=ri(0,1),R=pick([1,2,4.7,10,22,47]),C=pick([10,47,100,220,470]);
+  if(v===0)return engNum(`R = ${R} kΩ and C = ${C} µF. Find the time constant τ in seconds (2 d.p.).`,R*1000*C/1e6,`τ = RC = ${R*1000} × ${C}×10⁻⁶ = ${r2(R*C/1000)} s.`);
+  const V=pick([5,9,12]);return engNum(`A ${C} µF capacitor is charged to ${V} V. Find the charge stored in mC.`,C*V/1000,`Q = CV = ${C}×10⁻⁶ × ${V} = ${r2(C*V/1000)} mC.`)},
+ee_diode:()=>{const Vs=pick([5,9,12]),Vf=pick([1.8,2,2.2,3]),I=pick([10,15,20]);return engNum(`An LED (forward voltage ${Vf} V) runs at ${I} mA from ${Vs} V. Find the series resistor (Ω, 1 d.p.).`,(Vs-Vf)/(I/1000),`R = (Vs − Vf) ÷ I = (${Vs} − ${Vf}) ÷ ${I/1000} = ${r2((Vs-Vf)/(I/1000))} Ω. Choose the next standard value above.`,0.06)},
+ee_tr:()=>{const b=pick([50,100,150,200]),Ib=pick([0.1,0.2,0.5,1]);return engNum(`A transistor has gain β = ${b}. The base current is ${Ib} mA. Find the collector current in mA.`,b*Ib,`Ic = β × Ib = ${b} × ${Ib} = ${r2(b*Ib)} mA.`)},
+ee_ac:()=>{const v=ri(0,1);if(v===0){const T=pick([0.02,0.01,0.005,0.001]);return engNum(`An AC wave has a period of ${T} s. Find its frequency (Hz).`,1/T,`f = 1 ÷ T = 1 ÷ ${T} = ${r2(1/T)} Hz.`)}
+  const Np=pick([1000,2000,4600]),Ns=pick([50,100,120,200]),Vp=230;return engNum(`A transformer has ${Np} primary turns and ${Ns} secondary turns on ${Vp} V AC. Find the output voltage (V, 2 d.p.).`,Vp*Ns/Np,`Vs = Vp × Ns ÷ Np = ${Vp} × ${Ns} ÷ ${Np} = ${r2(Vp*Ns/Np)} V.`)},
+ee_logic:()=>{const G={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b},g=pick(Object.keys(G)),a=ri(0,1),b=ri(0,1),o=G[g](a,b);
+  return mcq(`A ${g} gate has inputs A = ${a} and B = ${b}. What is the output?`,[String(o),String(1-o)],`${g}: ${{AND:'1 only if both are 1',OR:'1 if either is 1',NAND:'NOT of AND',NOR:'NOT of OR',XOR:'1 if the inputs differ'}[g]}. So the output is ${o}.`)},
+ee_kirch:()=>{const v=ri(0,1);if(v===0){const a=ri(1,9)/2,b=ri(1,9)/2,c=ri(1,6)/2;return engNum(`Currents of ${a} A and ${b} A flow into a junction. One wire carries ${c} A out. Find the current in the other outgoing wire (A).`,a+b-c,`KCL: in = out, so ${a} + ${b} = ${c} + I → I = ${r2(a+b-c)} A.`,0.02)}
+  const V=pick([9,12,24]),x=ri(1,4),y=ri(1,4);return engNum(`A ${V} V battery drives a loop with two resistors. One has ${x} V across it, the other ${y} V, and there is a lamp. Find the voltage across the lamp (V).`,V-x-y,`KVL: ${V} = ${x} + ${y} + V_lamp → ${V-x-y} V.`)},
+ee_opamp:()=>{const v=ri(0,1),Rf=pick([10,22,47,100]),Ri=pick([1,2,10]),Vi=pick([0.1,0.2,0.5]);
+  if(v===0)return engNum(`Non-inverting amplifier: Rf = ${Rf} kΩ, Rin = ${Ri} kΩ, input ${Vi} V. Find Vout (V, 2 d.p.).`,Vi*(1+Rf/Ri),`Gain = 1 + Rf ÷ Rin = ${r2(1+Rf/Ri)}. Vout = ${Vi} × ${r2(1+Rf/Ri)} = ${r2(Vi*(1+Rf/Ri))} V.`);
+  return engNum(`Inverting amplifier: Rf = ${Rf} kΩ, Rin = ${Ri} kΩ. Find the voltage gain (2 d.p.).`,-Rf/Ri,`Gain = −Rf ÷ Rin = −${Rf} ÷ ${Ri} = ${r2(-Rf/Ri)}.`)},
+ee_sig:()=>{const v=ri(0,1),n=pick([8,10,12]),Vr=pick([3.3,5]);
+  if(v===0)return engNum(`An ${n}-bit ADC has a ${Vr} V range. Find the size of one step in mV (2 d.p.).`,Vr/2**n*1000,`Step = ${Vr} ÷ 2^${n} = ${Vr} ÷ ${2**n} = ${r2(Vr/2**n*1000)} mV.`);
+  const f=pick([500,1000,4000,20000]);return engNum(`A signal contains frequencies up to ${f} Hz. Find the minimum sampling rate (Hz).`,2*f,`Nyquist: sample at least 2 × ${f} = ${2*f} Hz.`)},
+});
+
+Object.assign(NOTES,{
+ee_basic:['Everything is made of atoms. Electrons carry negative charge; in metals some electrons are free to move.','Current (I) is the rate of flow of charge: I = Q ÷ t. 1 ampere = 1 coulomb per second.','Voltage (V) is the energy given to each coulomb of charge, the "push". 1 volt = 1 joule per coulomb.','A circuit needs a complete loop: a source (battery), conductors (wires) and a load (lamp, motor).','Conventional current flows from + to −. Electrons actually drift the other way, from − to +.','Conductors (copper, aluminium) let charge flow; insulators (plastic, rubber, glass) do not; semiconductors (silicon) are in between, which makes chips possible.'],
+ee_ohm:['Ohm\'s law: V = I × R. Cover the one you want in the V/I×R triangle.','Resistance (Ω) is how much a component opposes current. Bigger R → smaller I for the same V.','For an ohmic resistor the I–V graph is a straight line through the origin; its gradient is 1 ÷ R.','Lamps, diodes and thermistors are non-ohmic: their resistance changes with temperature or direction.','Resistance of a wire increases with length and decreases with cross-sectional area: R = ρL ÷ A.','Engineers use prefixes: 1 kΩ = 1000 Ω, 1 mA = 0.001 A.'],
+ee_sp:['Series: one path. Current is the same everywhere. Voltages add up to the supply. R_total = R₁ + R₂ + …','Parallel: several paths. Voltage across each branch equals the supply. Branch currents add up. 1/R_total = 1/R₁ + 1/R₂ + …','Two resistors in parallel: R = (R₁ × R₂) ÷ (R₁ + R₂). The total is always smaller than the smallest resistor.','Ammeters go in series (very low resistance). Voltmeters go in parallel (very high resistance).','Homes use parallel circuits so each appliance gets the full 230 V and can be switched alone.'],
+ee_pow:['Power is the rate of using energy: P = V × I. Using Ohm\'s law, also P = I²R = V² ÷ R.','Energy E = P × t. In joules: watts × seconds. For bills: kilowatts × hours = kWh ("units").','Cost = energy (kWh) × price per kWh. In Singapore the tariff is roughly 30 cents per kWh.','Efficiency = useful output ÷ total input × 100%. Wasted energy usually becomes heat.','Big savers: LED lighting, air-con at 25 °C, switching off at the wall, energy-label ticks.'],
+ee_comp:['Resistor: limits current. Colour code: band 1 and 2 are digits, band 3 is the multiplier (×10ⁿ), band 4 is the tolerance (gold ±5%).','Colour digits: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9 ("Bad Beer Rots Our Young Guts But Vodka Goes Well").','LDR: resistance falls in bright light. NTC thermistor: resistance falls when hot. Both are used as sensors.','Capacitor: stores charge (farads). Diode: one-way valve. LED: a diode that gives out light.','Switches, push buttons, potentiometers (variable resistors), buzzers, motors and relays complete a beginner\'s kit.','A breadboard lets you build circuits without soldering: the long side rails are power, the short rows of 5 are connected.'],
+ee_safe:['Mains (230 V) can kill. Only adults and qualified electricians work on mains wiring. Hobby projects use safe low-voltage DC (5–12 V).','Live (brown) carries the voltage, neutral (blue) completes the circuit, earth (green/yellow) is a safety path.','A fuse or MCB breaks the circuit if the current is too high, which prevents overheating and fire.','An RCCB (residual current circuit breaker) trips in milliseconds if current leaks to earth, such as through a person.','Double-insulated appliances (□ inside □ symbol) do not need an earth wire.','Lithium batteries can catch fire if punctured, short-circuited or overcharged. Never short a battery\'s terminals.'],
+ee_div:['Two resistors in series share the supply voltage in the ratio of their resistances.','Vout = Vin × R2 ÷ (R1 + R2), where Vout is measured across R2.','Swap a resistor for an LDR or thermistor and Vout changes with light or temperature: a sensor circuit.','A potentiometer is a built-in adjustable divider: its middle pin gives 0 V to Vin.','Microcontrollers read sensor dividers with their ADC (analogRead on Arduino).'],
+ee_cap:['Capacitance C = Q ÷ V, in farads. Practical values: µF (10⁻⁶), nF (10⁻⁹), pF (10⁻¹²).','Charging through a resistor follows a curve: after τ = RC it reaches 63%; after 5τ it is nearly full.','Discharging falls to 37% after one τ.','Uses: smoothing power supplies, timing (blinking circuits, the 555 timer), filtering noise, camera flash, touchscreens.','Electrolytic capacitors have a + and − side. Connecting them backwards can make them burst.','Energy stored E = ½CV².'],
+ee_diode:['A diode lets current flow from anode (+) to cathode (−) and blocks the reverse direction.','A silicon diode needs about 0.7 V to conduct. LEDs need about 1.8–3.3 V depending on colour.','LED series resistor: R = (Vsupply − V_LED) ÷ I_LED. Typical I is 10–20 mA.','Half-wave rectifier: one diode keeps the positive halves of AC. A bridge (4 diodes) uses both halves (full-wave).','A capacitor after the rectifier smooths the bumps; a regulator (like the 7805) gives a steady 5 V.','Zener diodes conduct backwards at a set voltage and are used as simple voltage references.'],
+ee_tr:['A transistor is an electrically controlled switch or amplifier. It is the building block of all modern electronics.','NPN bipolar transistor: a small base current Ib lets a large collector current Ic flow: Ic = β × Ib (β ≈ 100).','As a switch: a microcontroller pin → base resistor (≈1 kΩ) → base. The load sits between + and the collector, and the emitter goes to 0 V.','MOSFETs are switched by voltage at the gate and waste very little power; they drive motors and LED strips.','Always fit a flyback diode across motors and relays to absorb the voltage spike at switch-off.','A modern processor has tens of billions of transistors, each only a few nanometres wide.'],
+ee_ac:['DC flows one way (batteries). AC reverses direction many times a second (mains).','Frequency f = 1 ÷ T. Singapore mains: 230 V, 50 Hz, so T = 0.02 s.','The 230 V is the r.m.s. (effective) value; the peak is about 325 V.','Transformer: Vs ÷ Vp = Ns ÷ Np. Step-up for transmission, step-down for homes and chargers.','Power is sent at very high voltage (up to 400 kV) so the current, and the I²R loss in cables, is small.','Phone chargers now use switch-mode supplies: small, light and efficient.'],
+ee_logic:['Digital circuits use two levels: 1 (high, e.g. 5 V) and 0 (low, 0 V).','AND = 1 only if all inputs are 1. OR = 1 if any input is 1. NOT flips the input.','NAND and NOR are NOT-AND and NOT-OR. Any circuit can be built from NAND gates alone.','XOR = 1 when the inputs differ. A half adder uses XOR for the sum and AND for the carry.','Boolean algebra: A·B (AND), A+B (OR), Ā (NOT). De Morgan: NOT(A·B) = Ā + B̄.','A truth table with n inputs has 2ⁿ rows.'],
+ee_kirch:['KCL (current law): the total current into a junction equals the total current out, because charge is conserved.','KVL (voltage law): around any closed loop the rises equal the drops, because energy is conserved.','Mesh analysis: write KVL for each loop current and solve the simultaneous equations.','Nodal analysis: write KCL at each unknown node voltage. This is what circuit simulators (SPICE) do.','Thevenin: any linear network seen from two terminals equals one voltage source in series with one resistor.','Maximum power is delivered to a load when its resistance equals the Thevenin resistance.'],
+ee_opamp:['An op-amp has very high gain, very high input resistance and very low output resistance.','The golden rules with negative feedback: no current flows into the inputs, and the two inputs sit at the same voltage.','Inverting amplifier: gain = −Rf ÷ Rin. Non-inverting: gain = 1 + Rf ÷ Rin.','Voltage follower (buffer): output = input. Used to stop a sensor from being loaded down.','Comparator (no feedback): the output swings high or low depending on which input is bigger.','Other circuits: summing amplifiers (audio mixers), integrators, active filters.'],
+ee_sig:['Analog signals vary smoothly (sound, temperature). Digital signals use discrete values.','Sampling: measure the signal at regular times. Nyquist: sample at least twice the highest frequency (CD audio uses 44.1 kHz).','Quantisation: an n-bit ADC has 2ⁿ levels; step size = range ÷ 2ⁿ. More bits = finer detail.','DAC: turns numbers back into voltages (speakers, motor control).','Noise can be reduced with filters, shielding and averaging several readings.','Digital is used everywhere because copies are perfect and computers can process it.'],
+ee_pe:['DC motors spin faster with more voltage, and their direction reverses if you reverse the current.','PWM (pulse-width modulation): switch fully on and off very fast. Average voltage = duty cycle × supply.','H-bridge: four switches let a motor go forwards, backwards, or brake (chips such as the L298N and TB6612).','Servos turn to an angle set by pulse width (1–2 ms every 20 ms). Steppers move in exact steps.','Power electronics (inverters, chargers, motor drives) use fast MOSFET switching to waste little energy.','Electric vehicles and modern air-cons use inverters to vary motor speed efficiently.'],
+ee_grid:['Power stations → step-up transformers → transmission lines → substations → step-down → homes.','Singapore generates about 95% of its electricity from natural gas and is growing solar on rooftops and reservoirs (floating solar at Tengeh).','Renewables vary with the weather, so grids use batteries (energy storage systems), imports and smart control to stay balanced.','EVs use lithium-ion batteries, inverters and motors. Regenerative braking turns motion back into stored energy.','Smart meters and smart grids use data to shift demand and integrate renewables.','Engineering careers: power, electronics, communications, robotics, chip design and renewable energy.'],
+});
+
+Object.assign(NX,{
+ee_basic:{i:'Voltage pushes, current flows, resistance slows. A circuit must be a complete loop.',m:['Thinking a battery "makes" electrons. It gives energy to charges already in the wire.','Mixing up current (flow) and voltage (push).'],d:'ee_water',p:'simple circuit battery bulb switch'},
+ee_ohm:{i:'V = IR: one simple rule lets you predict every resistor circuit.',m:['Forgetting to convert mA to A or kΩ to Ω before using V = IR.','Using Ohm\'s law on a lamp as if its resistance were fixed.'],d:'ee_ohmtri',lab:'ohm',p:'resistor ohms law multimeter'},
+ee_sp:{i:'Series shares the voltage; parallel shares the current.',m:['Adding parallel resistors like series ones.','Putting an ammeter in parallel (it can short the circuit).'],d:'ee_sp',p:'series and parallel circuit breadboard'},
+ee_pow:{i:'Power is how fast energy is used, and bills charge for energy in kWh.',m:['Using watts instead of kilowatts in the bill formula.','Forgetting to change minutes into hours.'],d:'ee_bill',p:'energy label singapore appliance ticks'},
+ee_comp:{i:'Every circuit is built from a small toolkit of components; learn their symbols and jobs.',m:['Reading resistor bands from the gold (tolerance) end.','Putting an LED or electrolytic capacitor in backwards.'],d:'ee_res',lab:'rcode',p:'electronic components resistor capacitor LED breadboard'},
+ee_safe:{i:'Safety devices cut the power before heat or shock can hurt anyone.',m:['Thinking a fuse protects people. It protects wiring; RCCBs protect people.','Overloading power strips.'],d:'ee_plug',p:'singapore 3 pin plug wiring'},
+ee_div:{i:'Two resistors in series make any voltage you need, and sensors turn that into measurements.',m:['Measuring Vout across the wrong resistor.','Using a divider to power big loads.'],d:'ee_div',lab:'div',p:'voltage divider potentiometer circuit'},
+ee_cap:{i:'Capacitors store and release charge, and RC sets how fast.',m:['Forgetting µF = 10⁻⁶ F.','Thinking a capacitor charges in exactly τ seconds (it takes about 5τ).'],d:'ee_rc',p:'capacitors electrolytic ceramic'},
+ee_diode:{i:'Diodes are one-way valves for current; LEDs are diodes that glow.',m:['Leaving out the LED resistor.','Forgetting the 0.7 V drop across each silicon diode.'],d:'ee_rect',p:'bridge rectifier diodes'},
+ee_tr:{i:'A tiny signal can switch a big load: that is the transistor\'s superpower.',m:['Driving a motor straight from a microcontroller pin.','Forgetting the base resistor or the flyback diode.'],d:'ee_npn',p:'transistor switch circuit motor'},
+ee_ac:{i:'AC can be stepped up and down by transformers, which makes national grids possible.',m:['Using the transformer rule with DC.','Mixing up period and frequency.'],d:'ee_ac',p:'transformer coils core'},
+ee_logic:{i:'Logic gates make decisions with 1s and 0s; billions of them make a computer.',m:['Confusing OR with XOR.','Forgetting that NAND is the opposite of AND.'],d:'ee_gates',lab:'gates',p:'logic gate chip 7400'},
+ee_kirch:{i:'Conservation of charge and energy let you solve any circuit.',m:['Getting the signs wrong around a loop.','Missing a branch at a junction.'],d:'ee_kcl',p:'circuit analysis kirchhoff'},
+ee_opamp:{i:'Feedback turns a wild amplifier into a precise building block.',m:['Using the inverting formula for a non-inverting circuit.','Expecting an output bigger than the supply.'],d:'ee_opamp',p:'op amp LM358 circuit'},
+ee_sig:{i:'The real world is analog; computers are digital. ADCs and DACs are the bridge.',m:['Sampling too slowly (aliasing).','Forgetting that 10 bits gives 0 to 1023, not 1 to 1024.'],d:'ee_adc',p:'oscilloscope signal sampling'},
+ee_pe:{i:'Switch fast instead of burning energy in resistors: that is modern power control.',m:['Driving motors without a driver chip.','Mixing up duty cycle and frequency.'],d:'ee_pwm',lab:'pwm',p:'h bridge motor driver L298N'},
+ee_grid:{i:'From power station to plug, and the move to renewable energy.',m:['Thinking solar panels give AC directly.','Thinking batteries create energy.'],d:'ee_grid',p:'floating solar Tengeh reservoir'},
+});
+
+/* circuit drawing helpers (IEC style, as used in Singapore) */
+const cW=d=>`<path d="${d}" class="ln" fill="none"/>`,cRh=(x,y,w=46)=>dR(x,y-9,w,18,'bx',2),cRv=(x,y,h=46)=>dR(x-9,y,18,h,'bx',2);
+const cBat=(x,y)=>dL(x-16,y-5,x+16,y-5,'ln hi')+dL(x-8,y+5,x+8,y+5,'ln')+dT(x+22,y-1,'+','tx b','start');
+const cLamp=(x,y)=>dC(x,y,13,'bx')+dL(x-9,y-9,x+9,y+9)+dL(x-9,y+9,x+9,y-9);
+const cDiode=(x,y,led)=>`<path d="M${x-10} ${y-10} L${x+8} ${y} L${x-10} ${y+10} Z" class="f1"/>`+dL(x+9,y-10,x+9,y+10,'ln hi')+(led?dL(x,y-14,x+10,y-26,'ln acc',1)+dL(x+7,y-12,x+17,y-24,'ln acc',1):'');
+Object.assign(DIAG,{
+ee_water:()=>dS(360,200,'Water model of a circuit',dR(20,30,60,90,'f1',4)+dT(50,172,'pump = battery','mu')+cW('M80 50 H280 V150 H80 V110')+dC(180,50,16,'b2')+dT(180,84,'wheel = lamp','mu')+dR(230,140,50,20,'f2',3)+dT(255,182,'narrow pipe = resistor','mu')+dT(180,112,'flow = current','tx b')+dT(180,132,'pressure = voltage','tx b')+dL(110,50,150,50,'ln hi',1)),
+ee_ohmtri:()=>dS(360,190,'Ohm\'s law triangle',`<path d="M180 20 L300 170 L60 170 Z" class="b2"/>`+dL(110,110,250,110)+dL(180,110,180,170)+dT(180,92,'V','tx big')+dT(135,152,'I','tx big')+dT(225,152,'R','tx big')+dT(20,40,'V = I × R','tx b','start')+dT(20,60,'I = V ÷ R','tx','start')+dT(20,80,'R = V ÷ I','tx','start')),
+ee_sp:()=>dS(360,200,'Series and parallel',dT(90,16,'Series','tx b')+cW('M30 60 V100 M30 110 V150 H150 V60 H103 M77 60 H30')+cBat(30,105)+cLamp(90,60)+dT(90,180,'same current everywhere','mu')+dT(270,16,'Parallel','tx b')+cW('M200 60 V100 M200 110 V150 H340 V60 H313 M287 60 H200 M240 60 V100 H287 M313 100 H340')+cBat(200,105)+cLamp(300,60)+cLamp(300,100)+dT(270,180,'same voltage on each branch','mu')),
+ee_bill:()=>dBoxes(['Power (kW) × time (h) = energy (kWh)','Energy (kWh) × price = cost','2 kW × 3 h = 6 kWh','6 kWh × $0.30 = $1.80'],14,'Electricity bill'),
+ee_res:()=>dS(360,150,'Resistor colour code',dL(20,60,80,60)+dL(280,60,340,60)+dR(80,38,200,44,'b2',18)+dR(110,38,16,44,'',0).replace('class=""','style="fill:#8d5524"')+dR(140,38,16,44,'',0).replace('class=""','style="fill:#222"')+dR(170,38,16,44,'',0).replace('class=""','style="fill:#e53935"')+dR(240,38,12,44,'',0).replace('class=""','style="fill:#d4af37"')+dT(118,104,'1','tx b')+dT(148,104,'0','tx b')+dT(178,104,'×100','tx b')+dT(246,104,'±5%','tx b')+dT(180,136,'brown black red gold = 10 × 100 = 1 kΩ','tx')),
+ee_plug:()=>dS(360,170,'Plug wiring',dR(100,20,160,130,'b2',14)+dC(180,50,10,'bx')+dT(180,80,'Earth (green/yellow)','tx b')+dC(140,110,10,'bx')+dT(140,140,'Neutral (blue)','mu')+dC(220,110,10,'bx')+dT(220,140,'Live (brown)','mu')+dR(255,95,40,14,'f2',3)+dT(300,90,'fuse','tx','start')),
+ee_div:()=>dS(360,210,'Voltage divider',cW('M60 30 H160 V40 M160 86 V114 M160 160 V180 H60 V110 M60 100 V30')+cRv(160,40)+cRv(160,114)+dT(185,67,'R1','tx b','start')+dT(185,141,'R2','tx b','start')+cW('M160 100 H260')+dC(262,100,4,'fi')+dT(270,104,'Vout','tx b','start')+cBat(60,105)+dT(30,24,'Vin','tx b')+dT(200,202,'Vout = Vin × R2 ÷ (R1 + R2)','mu','middle')),
+ee_rc:()=>dS(360,190,'Capacitor charging',dL(40,160,340,160)+dL(40,160,40,20)+`<path d="M40 160 C80 60 130 40 330 32" class="ln hi"/>`+dL(40,32,340,32,'ln dash')+dL(100,160,100,64,'ln dash')+dT(100,176,'τ = RC','tx b')+dT(110,62,'63%','tx acc','start')+dT(330,24,'supply voltage','mu','end')+dT(250,176,'time →','mu')),
+ee_rect:()=>dS(360,190,'Rectification',dT(90,20,'AC in','tx b')+`<path d="M20 70 Q45 20 70 70 T120 70 T170 70" class="ln"/>`+dL(20,70,170,70,'ln dash')+cDiode(180,130)+dT(180,160,'diode','mu')+dT(270,20,'half-wave out','tx b')+`<path d="M200 70 Q225 20 250 70 L300 70 Q325 20 350 70" class="ln hi"/>`+dL(200,70,350,70,'ln dash')),
+ee_npn:()=>dS(360,220,'Transistor switch',cW('M250 20 V40 M250 86 V110 M250 150 V200 H60')+dC(250,130,22,'bx')+dL(242,118,242,142)+dL(242,124,262,110)+dL(242,136,262,150,'ln',1)+cRv(250,40)+dT(272,60,'load','tx b','start')+dT(272,78,'(LED, motor)','mu','start')+dT(250,14,'+9 V','tx b')+cW('M60 130 H120 M166 130 H242')+cRh(120,130)+dT(143,112,'1 kΩ','mu')+dT(8,122,'Arduino pin','tx','start')+dT(264,105,'C','mu','start')+dT(264,165,'E','mu','start')+dT(226,128,'B','mu','end')+dT(60,214,'0 V','tx b')),
+ee_ac:()=>dS(360,200,'AC and transformer',`<path d="M10 60 Q35 10 60 60 T110 60 T160 60" class="ln hi"/>`+dL(10,60,160,60,'ln dash')+dL(10,105,60,105,'ln',1)+dT(35,122,'period T','mu')+dT(85,150,'f = 1 ÷ T','tx b')+dR(200,30,140,140,'b2',4)+dR(220,50,100,100,'bx',4)+[0,1,2,3,4].map(i=>`<path d="M196 ${60+i*18} q12 9 0 18" class="ln acc"/>`).join('')+[0,1,2].map(i=>`<path d="M344 ${70+i*18} q-12 9 0 18" class="ln acc"/>`).join('')+dT(270,190,'Vs ÷ Vp = Ns ÷ Np','tx b')),
+ee_gates:()=>dS(360,170,'Logic gates',`<path d="M20 30 H50 A25 25 0 0 1 50 80 H20 Z" class="b2"/>`+dT(45,100,'AND','tx b')+`<path d="M130 30 Q160 30 180 55 Q160 80 130 80 Q145 55 130 30 Z" class="b2"/>`+dT(155,100,'OR','tx b')+`<path d="M250 30 L290 55 L250 80 Z" class="b2"/>`+dC(296,55,6,'bx')+dT(272,100,'NOT','tx b')+dT(180,130,'AND: both 1 · OR: any 1 · NOT: flip','mu')+dT(180,152,'NAND, NOR and XOR are built from these','mu')),
+ee_kcl:()=>dS(360,190,'Kirchhoff\'s current law',dC(180,95,8,'fi')+dL(40,40,174,91,'ln hi',1)+dL(40,150,174,99,'ln hi',1)+dL(186,95,330,40,'ln acc',1)+dL(186,95,330,150,'ln acc',1)+dT(70,30,'I₁ in','tx b')+dT(70,170,'I₂ in','tx b')+dT(300,30,'I₃ out','tx b')+dT(300,170,'I₄ out','tx b')+dT(180,130,'I₁ + I₂ = I₃ + I₄','tx b')),
+ee_opamp:()=>dS(360,200,'Non-inverting amplifier',`<path d="M140 50 L140 150 L230 100 Z" class="b2"/>`+dT(150,80,'+','tx b','start')+dT(150,128,'−','tx b','start')+cW('M60 75 H140 M230 100 H320 M290 100 V40 H200 M154 40 H110 V125 H140 M110 125 V160')+cRh(154,40)+dT(177,26,'Rf','tx b')+cRv(110,160,30)+dT(90,180,'Rin','tx b','end')+dT(50,79,'Vin','tx b','end')+dT(325,104,'Vout','tx b','start')+dT(240,180,'gain = 1 + Rf ÷ Rin','tx b')),
+ee_adc:()=>dS(360,190,'Sampling and quantising',dL(30,160,340,160)+dL(30,160,30,20)+`<path d="M30 120 C80 20 140 20 180 90 S280 170 330 60" class="ln acc"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>{const x=40+i*30,y=[103,52,40,57,90,123,136,118,83,62][i];return dL(x,160,x,y,'ln dash')+dC(x,y,4,'fi')}).join('')+dT(185,182,'samples at regular times → numbers','mu')),
+ee_pwm:()=>dS(360,180,'PWM duty cycle',[0,1,2].map(i=>`<path d="M${30+i*100} 140 V50 H${55+i*100} V140 H${130+i*100}" class="ln hi"/>`).join('')+dT(180,30,'25% duty → 25% average power','tx b')+dL(30,150,130,150,'ln',1)+dT(80,168,'period','mu')+dL(30,115,330,115,'ln dash')+dT(340,108,'avg','mu','end')),
+ee_grid:()=>dBoxes(['Power station (gas, solar)','Step-up transformer to 400 kV','Transmission lines','Substation: step down','230 V to homes, EV chargers, MRT'],14,'Power grid'),
+});
+
+/* ---------- Engineering enrichment: Arduino ---------- */
+TOPICS.push(
+['ard_intro','Arduino','Meet the Arduino board','123','1','A'],['ard_first','Arduino','Your first sketch: Blink','123','1','A'],
+['ard_dout','Arduino','Digital output: LEDs & traffic lights','123','1','A'],['ard_din','Arduino','Digital input: buttons & pull-ups','123','1','A'],
+['ard_code','Arduino','Coding basics: variables, if, loops, functions','123','1','A'],['ard_ain','Arduino','Analog input: analogRead & sensors','23','1','A'],
+['ard_pwm','Arduino','PWM: fading LEDs & analogWrite','23','1','A'],['ard_serial','Arduino','Serial monitor & debugging','23','1','A'],
+['ard_motor','Arduino','Motors, servos & relays','23','1','A'],['ard_sense','Arduino','Sensors: distance, temperature, light','3','1','A'],
+['ard_millis','Arduino','millis() & state machines','3','1','A'],['ard_bus','Arduino','I2C, SPI & displays','3','1','A'],
+['ard_iot','Arduino','IoT with ESP32 & Wi-Fi','3','1','A'],['ard_proj','Arduino','Engineering projects: plan, build, test','3','1','A']);
+
+Q('ard_intro','What is an Arduino?',['A small programmable microcontroller board','A type of battery','A computer game','A phone app'],'It runs one program (a "sketch") that reads inputs and controls outputs.');
+Q('ard_intro','Which chip is the "brain" of an Arduino Uno?',['ATmega328P microcontroller','Intel Core i7','Raspberry Pi','A 555 timer'],'It runs at 16 MHz with 32 KB of program memory.');
+Q('ard_intro','How many digital I/O pins does an Arduino Uno have?',['14 (D0–D13)','6','100','2'],'It also has 6 analog inputs (A0–A5).');
+Q('ard_intro','The Uno\'s I/O pins work at…',['5 V','230 V','12 V','1.5 V'],'Boards like the ESP32 use 3.3 V, so check before connecting.');
+Q('ard_intro','Which pin has a built-in LED on the Uno?',['13','0','A0','5'],'LED_BUILTIN is pin 13.');
+Q('ard_intro','What is the free program you write Arduino code in?',['Arduino IDE','Photoshop','Excel','Scratch only'],'The IDE compiles your sketch and uploads it over USB.');
+
+Q('ard_first','Which function runs once when the board starts?',['setup()','loop()','main()','start()'],'setup() configures pins; loop() then repeats forever.');
+Q('ard_first','What does pinMode(13, OUTPUT) do?',['Sets pin 13 so it can drive things like an LED','Reads pin 13','Turns pin 13 off forever','Sets the speed'],'Pins must be configured as INPUT or OUTPUT.');
+Q('ard_first','delay(1000) pauses for…',['1 second','1000 seconds','1 minute','1 millisecond'],'delay() takes milliseconds.');
+Q('ard_first','Which line turns an LED on?',['digitalWrite(13, HIGH);','digitalRead(13);','pinMode(13, HIGH);','analogRead(13);'],'HIGH puts 5 V on the pin.');
+Q('ard_first','Every Arduino statement ends with…',['a semicolon ;','a full stop .','a colon :','nothing'],'Missing semicolons are the most common error.');
+
+Q('ard_dout','Why do LEDs need a resistor (about 220 Ω) on an Arduino pin?',['To limit the current and protect the LED and pin','To make them blink','To give them colour','To store charge'],'Each pin should give about 20 mA at most.');
+Q('ard_dout','How much current should one Uno pin supply at most (safe limit)?',['About 20 mA','5 A','1 A','230 mA'],'40 mA is the absolute maximum, so design for about 20 mA.');
+Q('ard_dout','In a traffic-light sketch, how do you switch from red to green?',['digitalWrite red LOW, then green HIGH','Change the resistor','Use analogRead','Unplug the board'],'Each LED has its own pin.');
+Q('ard_dout','The short leg of the LED goes to…',['GND (0 V) side','the 5 V pin directly','A0','the reset button'],'The long leg is the anode (+).');
+Q('ard_dout','To drive a motor or a long LED strip from a pin you should use…',['a transistor or MOSFET driver','a longer wire','a bigger delay','analogRead'],'Pins can\'t supply enough current for big loads.');
+
+Q('ard_din','digitalRead(2) returns…',['HIGH or LOW','a number from 0 to 1023','the time','a voltage in volts'],'Digital inputs are on/off.');
+Q('ard_din','Why does an unconnected input pin give random readings?',['It is "floating" and picks up noise','The board is broken','It is too hot','It has no code'],'Use a pull-up or pull-down resistor.');
+Q('ard_din','pinMode(2, INPUT_PULLUP) means the button reads…',['LOW when pressed, HIGH when released','HIGH when pressed','always LOW','an analog value'],'The internal resistor pulls the pin up to 5 V; pressing the button connects it to GND.');
+Q('ard_din','"Debouncing" a button means…',['ignoring the quick on/off flickers when it is pressed','making it louder','pressing harder','using two buttons'],'Mechanical contacts bounce for a few milliseconds.');
+Q('ard_din','Which condition checks if a pull-up button is pressed?',['if (digitalRead(2) == LOW)','if (digitalRead(2) = HIGH)','if (analogRead(2) > 2000)','if (pinMode(2))'],'Use == to compare, not =.');
+
+Q('ard_code','Which type stores a whole number?',['int','float','bool','String'],'float stores decimals; bool stores true/false.');
+Q('ard_code','What is the difference between = and == ?',['= stores a value, == compares two values','They are the same','== stores, = compares','= is only for text'],'if (x = 5) is a classic bug.');
+Q('ard_code','for (int i = 0; i < 5; i++) runs the loop body how many times?',['5','4','6','forever'],'i takes the values 0, 1, 2, 3, 4.');
+Q('ard_code','Why put code into a function such as blinkTimes(n)?',['To reuse it and keep the sketch tidy','To make it slower','Because loop() is full','To use more memory'],'Functions avoid copy-and-paste code.');
+Q('ard_code','An array int pins[] = {3, 5, 6}; — what is pins[1]?',['5','3','6','1'],'Arrays count from 0.');
+Q('ard_code','What does x++ do?',['Adds 1 to x','Doubles x','Prints x','Sets x to 0'],'It is short for x = x + 1.');
+
+Q('ard_ain','analogRead() on an Uno returns values from…',['0 to 1023','0 to 255','0 to 5','−512 to 512'],'It uses a 10-bit ADC.');
+Q('ard_ain','A reading of 512 from a 5 V Uno is about…',['2.5 V','5 V','512 V','0.5 V'],'512 ÷ 1023 × 5 ≈ 2.5 V.');
+Q('ard_ain','Which pins read analog voltages on an Uno?',['A0–A5','D0–D13 only','GND','VIN'],'Analog pins can also be used as digital pins.');
+Q('ard_ain','What does map(val, 0, 1023, 0, 180) do?',['Scales a reading to the range 0–180','Draws a map','Finds the maximum','Rounds val'],'Useful for turning a potentiometer into a servo angle.');
+Q('ard_ain','To read light level you can use…',['an LDR in a voltage divider on A0','a button on D2','a buzzer','a relay'],'The divider turns resistance into a voltage.');
+
+Q('ard_pwm','analogWrite(pin, value) takes values from…',['0 to 255','0 to 1023','0 to 5','0 to 100'],'255 is fully on; 127 is about half.');
+Q('ard_pwm','Which Uno pins support PWM?',['Pins marked ~ (3, 5, 6, 9, 10, 11)','All pins','Only A0–A5','Only 13'],'Other pins can only be on or off.');
+Q('ard_pwm','analogWrite(9, 64) gives a duty cycle of about…',['25%','64%','50%','6.4%'],'64 ÷ 255 ≈ 0.25.');
+Q('ard_pwm','How does PWM dim an LED?',['It flickers on and off faster than the eye can see','It lowers the real voltage with a resistor','It changes the colour','It heats the LED'],'The eye sees the average brightness.');
+
+Q('ard_serial','Serial.begin(9600) sets…',['the communication speed to 9600 baud','the delay to 9600 ms','pin 9600','the LED brightness'],'The Serial Monitor must use the same baud rate.');
+Q('ard_serial','Which prints a value and starts a new line?',['Serial.println(x);','Serial.print(x);','Serial.read(x);','print(x);'],'print() stays on the same line.');
+Q('ard_serial','Why print values while testing?',['To see what the code is doing (debugging)','To make it faster','To save power','It is required'],'Print sensor readings and variables to find bugs.');
+Q('ard_serial','The Serial Plotter shows…',['numbers as a live graph','photos','the circuit','the code'],'Great for sensor readings.');
+
+Q('ard_motor','Which library controls a hobby servo?',['Servo.h','Wire.h','WiFi.h','Math.h'],'myServo.write(90) moves it to 90°.');
+Q('ard_motor','A servo turns to an angle between…',['0° and 180° (standard servo)','0° and 360° continuously','only 90°','−1000 and 1000'],'Continuous-rotation servos are a special type.');
+Q('ard_motor','Why use a relay module?',['To let a small signal switch a separate higher-power circuit','To read temperature','To make sound','To store programs'],'The coil and contacts are isolated.');
+Q('ard_motor','To make a DC motor spin both ways you need…',['an H-bridge driver','a bigger battery','a capacitor','a longer USB cable'],'For example the L298N or TB6612 module.');
+Q('ard_motor','Motors should be powered from…',['a separate supply with grounds connected','the 5 V pin only','an analog pin','the reset pin'],'Motors draw large currents and create noise.');
+
+Q('ard_sense','An HC-SR04 ultrasonic sensor measures distance using…',['the time for a sound echo to return','light colour','magnetism','temperature'],'Distance = speed of sound × time ÷ 2.');
+Q('ard_sense','Why divide the echo time by 2?',['The sound travels there and back','The sensor is slow','The speed of sound halves','It is a rule of Arduino'],'Only half the trip is the distance to the object.');
+Q('ard_sense','The speed of sound in air is about…',['343 m/s','3 × 10⁸ m/s','30 m/s','1500 m/s'],'That is 0.0343 cm per microsecond.');
+Q('ard_sense','Which sensor measures temperature and humidity?',['DHT11/DHT22','HC-SR04','LDR','PIR'],'A PIR sensor detects movement of warm bodies.');
+Q('ard_sense','Why take the average of several sensor readings?',['To reduce noise','To use more memory','To slow the code','It is required by the sensor'],'Averaging smooths random errors.');
+
+Q('ard_millis','Why is delay() a problem in bigger projects?',['The board can do nothing else while waiting','It uses too much power','It breaks the LED','It is not allowed'],'Buttons are missed during a delay.');
+Q('ard_millis','millis() returns…',['milliseconds since the board started','the current date','seconds left','the CPU speed'],'Compare it with a saved time to run code at intervals.');
+Q('ard_millis','Which pattern blinks without delay()?',['if (millis() - last >= interval) { last = millis(); toggle LED }','while(true){}','delay(millis())','if (millis() == 1000)'],'Checking the difference handles the counter overflow safely.');
+Q('ard_millis','A state machine…',['keeps track of which mode the system is in and changes state on events','is a type of motor','is the reset button','stores music'],'For example: traffic light states RED → GREEN → AMBER.');
+
+Q('ard_bus','I2C uses which two wires (plus power)?',['SDA (data) and SCL (clock)','TX and RX','MOSI and MISO only','Live and neutral'],'On the Uno: A4 = SDA, A5 = SCL.');
+Q('ard_bus','How do many devices share one I2C bus?',['Each has its own address','They take turns randomly','Only one can be used','Each needs its own Arduino'],'For example an LCD at 0x27.');
+Q('ard_bus','SPI is usually chosen when you need…',['higher speed, e.g. SD cards and fast displays','only one wire','wireless range','AC power'],'It uses MOSI, MISO, SCK and a chip-select per device.');
+Q('ard_bus','Which library is used for I2C?',['Wire.h','Servo.h','SPI.h only','WiFi.h'],'Wire.begin() starts the bus.');
+
+Q('ard_iot','Which popular board has built-in Wi-Fi and Bluetooth?',['ESP32','Arduino Uno','555 timer','ATtiny85'],'It can be programmed with the Arduino IDE.');
+Q('ard_iot','IoT stands for…',['Internet of Things','Input or Timer','Integrated Output Terminal','Internet of Time'],'Everyday devices connected to the internet.');
+Q('ard_iot','MQTT is…',['a lightweight messaging protocol for IoT devices','a type of sensor','a battery','a programming language'],'Devices publish and subscribe to topics through a broker.');
+Q('ard_iot','A good IoT security habit is…',['not putting Wi-Fi passwords in shared code and keeping firmware updated','using "1234" as the password','leaving debug ports open','sharing the device on the internet with no login'],'Insecure IoT devices are often hacked.');
+
+Q('ard_proj','The engineering design process starts with…',['defining the problem and requirements','buying parts','soldering','painting'],'Then research, design, build, test, improve.');
+Q('ard_proj','Why test one part of a project at a time?',['It is easier to find what is wrong','It is faster to break','It is required by law','It saves batteries'],'Build in small working steps.');
+Q('ard_proj','A good project log includes…',['dates, circuit sketches, code versions and test results','only the final photo','nothing','passwords'],'Engineers keep records to learn and share.');
+Q('ard_proj','Which is an example of a useful Arduino project?',['A plant watering system using a soil sensor','A sketch with no inputs or outputs','Overloading a pin','Connecting the board to mains'],'Sense → decide → act.');
+
+const cnt=(a,b)=>{let s=0;for(let i=0;i<a;i++)s+=b;return s};
+Object.assign(GEN,{
+ard_dout:()=>{const v=ri(0,1);if(v===0){const on=pick([100,200,250,500,1000]),off=pick([100,250,500,1000]);return engNum(`An LED sketch does digitalWrite HIGH; delay(${on}); digitalWrite LOW; delay(${off}); How many blinks happen in one minute?`,60000/(on+off),`One blink takes ${on} + ${off} = ${on+off} ms. 60000 ÷ ${on+off} = ${r2(60000/(on+off))}.`)}
+  const Vf=pick([1.8,2.0,2.2]),I=pick([10,15,20]);return engNum(`A ${Vf} V LED on a 5 V Arduino pin should run at ${I} mA. Find the resistor (Ω).`,(5-Vf)/(I/1000),`R = (5 − ${Vf}) ÷ ${I/1000} = ${r2((5-Vf)/(I/1000))} Ω. Use the next standard size up, e.g. 220 Ω.`,0.06)},
+ard_code:()=>{const v=ri(0,2);
+  if(v===0){const a=ri(0,5),n=ri(2,6),b=ri(2,5);return engNum(`int x = ${a};\nfor (int i = 0; i < ${n}; i++) {\n  x = x + ${b};\n}\nWhat is x after the loop?`,a+n*b,`The loop runs ${n} times and adds ${b} each time: ${a} + ${n} × ${b} = ${a+n*b}.`,0.001)}
+  if(v===1){const t=ri(20,40),lim=ri(25,35);return mcq(`int temp = ${t};\nif (temp > ${lim}) { fan = HIGH; } else { fan = LOW; }\nWhat is fan?`,[t>lim?'HIGH':'LOW',t>lim?'LOW':'HIGH'],`${t} > ${lim} is ${t>lim}, so fan = ${t>lim?'HIGH':'LOW'}.`)}
+  const n=ri(3,6);return engNum(`int c = 0;\nint i = 1;\nwhile (i <= ${n}) {\n  c = c + i;\n  i++;\n}\nWhat is c?`,n*(n+1)/2,`c = 1 + 2 + … + ${n} = ${n*(n+1)/2}.`,0.001)},
+ard_ain:()=>{const v=ri(0,1);if(v===0){const r=ri(50,1000);return engNum(`analogRead(A0) on a 5 V Uno returns ${r}. Find the voltage (V, 2 d.p.).`,r*5/1023,`V = ${r} × 5 ÷ 1023 = ${r2(r*5/1023)} V.`,0.02)}
+  const V=pick([1,1.5,2,2.5,3,3.5,4]);return engNum(`A sensor gives ${V} V into A0 of a 5 V Uno. About what does analogRead return?`,Math.round(V/5*1023),`${V} ÷ 5 × 1023 ≈ ${Math.round(V/5*1023)}.`,0.01)},
+ard_pwm:()=>{const v=ri(0,1),x=pick([32,51,64,102,127,153,191,204,230]);
+  if(v===0)return engNum(`analogWrite(9, ${x}). What is the duty cycle in % (1 d.p.)?`,x/255*100,`${x} ÷ 255 × 100 = ${r1(x/255*100)}%.`,0.02);
+  return engNum(`analogWrite(9, ${x}) on a 5 V board. What average voltage does this give (V, 2 d.p.)?`,x/255*5,`${x} ÷ 255 × 5 = ${r2(x/255*5)} V.`,0.02)},
+ard_sense:()=>{const v=ri(0,1);if(v===0){const t=ri(3,60)*100;return engNum(`An HC-SR04 echo lasts ${t} µs. Find the distance in cm (1 d.p.). Speed of sound = 0.0343 cm/µs.`,t*0.0343/2,`d = ${t} × 0.0343 ÷ 2 = ${r1(t*0.0343/2)} cm.`,0.02)}
+  const d=ri(10,200);return engNum(`An object is ${d} cm away. How long is the HC-SR04 echo in µs (to the nearest µs)?`,Math.round(d*2/0.0343),`t = 2d ÷ 0.0343 = ${Math.round(d*2/0.0343)} µs.`,0.01)},
+ard_millis:()=>{const iv=pick([100,200,250,500,1000]),T=pick([5,10,30,60]);return engNum(`An LED toggles every ${iv} ms using millis(). How many times does it toggle in ${T} s?`,T*1000/iv,`${T} × 1000 ÷ ${iv} = ${T*1000/iv} toggles.`,0.001)},
+});
+
+Object.assign(NOTES,{
+ard_intro:['Arduino is an open-source microcontroller board: a tiny computer that runs one program and connects to the real world.','Uno: ATmega328P chip, 16 MHz, 32 KB flash, 2 KB RAM, 14 digital pins (6 with PWM ~), 6 analog inputs (A0–A5).','Power: USB (5 V) or the barrel jack/VIN (7–12 V). The 5V and 3.3V pins can power small sensors.','GND is the 0 V reference. Every part of your circuit must share the same GND.','Other boards: Nano (tiny), Mega (more pins), ESP32 (Wi-Fi, 3.3 V), Raspberry Pi Pico (RP2040).','The cycle of every project: sense (inputs) → think (code) → act (outputs).'],
+ard_first:['A sketch has two required functions: setup() runs once; loop() repeats forever.','pinMode(pin, OUTPUT) configures a pin; digitalWrite(pin, HIGH/LOW) sets it to 5 V or 0 V.','delay(ms) waits; 1000 ms = 1 second.','Upload: choose the board and port in Tools, then click → (Upload). The TX/RX lights flicker.','Common errors: missing ; or }, wrong capitals (digitalwrite), wrong port selected.','Comments start with // and explain your code to humans.'],
+ard_dout:['An output pin can source about 20 mA safely: enough for an LED, not a motor.','LED circuit: pin → 220 Ω resistor → LED long leg; LED short leg → GND.','Traffic light: three LEDs on three pins; switch them in the right order with timings.','Use const int RED = 10; names so the code is readable and easy to change.','Bigger loads (motors, LED strips, buzzers that need more) go through a transistor or MOSFET.','Buzzers: tone(pin, frequency, duration) plays notes.'],
+ard_din:['digitalRead(pin) returns HIGH (1) or LOW (0).','A floating input reads randomly. Fix it with a pull-down (10 kΩ to GND) or the built-in pull-up: pinMode(pin, INPUT_PULLUP).','With INPUT_PULLUP, the button connects the pin to GND, so pressed = LOW.','Buttons bounce for about 5–20 ms; debounce by waiting or by checking that the state is steady.','Detect a press (an edge) by comparing the current reading with the last reading.','Other digital inputs: PIR motion sensors, reed switches, tilt switches.'],
+ard_code:['Variables: int (whole number), float (decimal), bool (true/false), char, String. Declare them before use.','Operators: + − * / %, comparisons == != < > <= >=, logic && (and), || (or), ! (not).','if / else if / else makes decisions. switch chooses between many cases.','Loops: for (counting), while (repeat while true). loop() itself is the big forever loop.','Functions: void blinkTimes(int n) { … } — reuse code and give it a clear name.','Arrays store lists: int pins[] = {3, 5, 6}; pins[0] is the first item.'],
+ard_ain:['analogRead(A0) converts 0–5 V into 0–1023 (a 10-bit ADC).','Voltage = reading × 5 ÷ 1023.','Potentiometer: ends to 5 V and GND, middle pin to A0, and you get a control knob.','LDR or thermistor in a voltage divider makes a light or temperature sensor.','map(value, fromLow, fromHigh, toLow, toHigh) rescales readings; constrain() keeps them in range.','Calibrate: print readings in bright and dark conditions, then choose a threshold.'],
+ard_pwm:['analogWrite(pin, 0–255) outputs PWM on pins marked ~ (3, 5, 6, 9, 10, 11 on the Uno).','Duty cycle = value ÷ 255. 127 ≈ 50% brightness or speed.','Fade an LED with a for loop from 0 to 255 and back.','Motors need a driver (transistor, MOSFET or H-bridge) even with PWM.','RGB LEDs: three PWM pins mix red, green and blue into any colour.','PWM frequency on most Uno pins is about 490 Hz.'],
+ard_serial:['Serial.begin(9600) in setup(); open Tools → Serial Monitor at the same baud.','Serial.print(x) and Serial.println(x) show values; use labels: Serial.print("temp="); Serial.println(t);','Serial Plotter graphs numbers live.','Serial.available() and Serial.read() let you send commands from the computer to the board.','Debugging method: predict → print → compare → fix. Change one thing at a time.','Pins 0 and 1 are used by Serial, so avoid them for other parts.'],
+ard_motor:['DC motor: speed with PWM, direction with an H-bridge (L298N, TB6612). Never connect a motor directly to a pin.','Servo: #include <Servo.h>; myServo.attach(9); myServo.write(90); turns to 0–180°.','Stepper motors move in exact steps; use a driver (ULN2003, A4988) and the Stepper/AccelStepper library.','Relay module: switches a separate circuit (e.g. a 12 V pump). Mains relays are for qualified adults only.','Power motors from a separate supply and connect its GND to the Arduino GND.','Add a capacitor across motor terminals to reduce electrical noise.'],
+ard_sense:['HC-SR04 ultrasonic: send a 10 µs trigger pulse; echo time t (µs); distance = t × 0.0343 ÷ 2 cm.','DHT11/DHT22: temperature and humidity via a library. DS18B20: waterproof temperature probe.','LDR: light level. Soil moisture sensor: plant watering. PIR: motion. MPU6050: tilt and acceleration.','Filter noisy readings: average several samples, or ignore impossible values.','Sensor fusion combines sensors for a better estimate, as phones and drones do.','Always check the sensor voltage (3.3 V or 5 V) and read its datasheet.'],
+ard_millis:['delay() blocks: nothing else runs, so buttons and sensors are ignored.','millis() counts milliseconds since start. Pattern: if (millis() − last >= interval) { last = millis(); do the task; }','You can run many timed tasks at once, each with its own "last" variable.','A state machine stores the current mode in a variable (e.g. state = GREEN) and changes it when events happen.','switch (state) { case RED: … } keeps complex behaviour readable.','This is how real embedded systems (washing machines, lifts, traffic lights) are written.'],
+ard_bus:['I2C: two wires (SDA, SCL), many devices, each with an address. Uno: A4/A5. Library: Wire.h.','Common I2C parts: 16×2 LCD with backpack (0x27), OLED display (0x3C), RTC clock, MPU6050.','SPI: faster, uses MOSI, MISO, SCK and one CS pin per device (SD cards, TFT screens).','UART (Serial): TX/RX between two devices, e.g. GPS modules and Bluetooth modules.','Use an I2C scanner sketch to find a device\'s address.','Logic levels matter: connect 3.3 V devices to a 5 V board through a level shifter.'],
+ard_iot:['ESP32: dual-core, Wi-Fi + Bluetooth, 3.3 V logic, programmable in the Arduino IDE.','IoT pattern: sensor → microcontroller → Wi-Fi → cloud/dashboard → phone alert.','Protocols: HTTP (web requests) and MQTT (light publish/subscribe messages).','Examples: smart plant monitor, room temperature logger, smart door sensor.','Security: separate Wi-Fi passwords from shared code, use HTTPS/TLS where possible, update firmware.','Low power: deep sleep lets battery devices last months.'],
+ard_proj:['Design process: define the problem → research → design (sketch the circuit and flowchart) → build → test → improve.','Write requirements: what must it sense, decide and do? How will you know it works?','Build in stages and test each stage (LED first, then sensor, then the logic).','Use version control (save numbered copies, or Git) and keep an engineering log.','Ideas: smart dustbin lid, plant waterer, parking sensor, line-following robot, weather station, reaction-time game.','Present it: problem, design, results, what you\'d improve. That is what engineers do.'],
+});
+
+Object.assign(NX,{
+ard_intro:{i:'A microcontroller is a tiny computer that senses and controls the real world.',m:['Connecting 5 V signals to a 3.3 V board.','Forgetting a common GND.'],d:'ard_board',p:'arduino uno board'},
+ard_first:{i:'setup() once, loop() forever: the heartbeat of every sketch.',m:['Writing Setup() or digitalwrite() with the wrong capitals.','Choosing the wrong COM port.'],d:'ard_loop',lab:'blink',code:'void setup() {\n  pinMode(13, OUTPUT);      // LED pin is an output\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);   // LED on\n  delay(1000);              // wait 1 s\n  digitalWrite(13, LOW);    // LED off\n  delay(1000);\n}',p:'arduino blink led'},
+ard_dout:{i:'Pins switch small things directly and big things through a transistor.',m:['No resistor on the LED.','Driving a motor straight from a pin.'],d:'ard_led',code:'const int RED = 10, AMBER = 9, GREEN = 8;\n\nvoid setup() {\n  pinMode(RED, OUTPUT); pinMode(AMBER, OUTPUT); pinMode(GREEN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(RED, HIGH);  delay(3000);\n  digitalWrite(RED, LOW);   digitalWrite(GREEN, HIGH); delay(3000);\n  digitalWrite(GREEN, LOW); digitalWrite(AMBER, HIGH); delay(1000);\n  digitalWrite(AMBER, LOW);\n}',p:'arduino traffic light leds breadboard'},
+ard_din:{i:'Inputs need a defined level: use pull-up or pull-down resistors.',m:['Forgetting that INPUT_PULLUP reads LOW when pressed.','Writing = instead of == in the if.'],d:'ard_btn',code:'void setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {   // pressed\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}',p:'arduino push button circuit'},
+ard_code:{i:'Variables remember, if decides, loops repeat, functions organise.',m:['Arrays start at index 0.','Integer division: 5 / 2 = 2 for int.'],d:'ard_codeflow',code:'int pins[] = {3, 5, 6};\n\nvoid blinkAll(int times) {\n  for (int t = 0; t < times; t++) {\n    for (int i = 0; i < 3; i++) digitalWrite(pins[i], HIGH);\n    delay(200);\n    for (int i = 0; i < 3; i++) digitalWrite(pins[i], LOW);\n    delay(200);\n  }\n}',p:'arduino code ide screen'},
+ard_ain:{i:'analogRead turns a voltage into a number your code can use.',m:['Expecting 0–255 from analogRead (that is analogWrite).','Floating analog pins give random numbers.'],d:'ard_pot',lab:'div',code:'void setup() { Serial.begin(9600); }\n\nvoid loop() {\n  int raw = analogRead(A0);          // 0..1023\n  float volts = raw * 5.0 / 1023;\n  Serial.println(volts);\n  delay(200);\n}',p:'arduino potentiometer ldr sensor'},
+ard_pwm:{i:'Fast on-off switching gives smooth brightness and speed control.',m:['Using a non-PWM pin.','Using 1023 as the maximum (it is 255).'],d:'ee_pwm',lab:'pwm',code:'void loop() {\n  for (int b = 0; b <= 255; b++) { analogWrite(9, b); delay(5); }\n  for (int b = 255; b >= 0; b--) { analogWrite(9, b); delay(5); }\n}',p:'arduino rgb led pwm'},
+ard_serial:{i:'Seeing inside your program is the fastest way to fix it.',m:['Baud rate mismatch shows garbage characters.','Using pins 0/1 for other parts.'],d:'ard_debug',code:'void setup() { Serial.begin(9600); }\nvoid loop() {\n  int light = analogRead(A0);\n  Serial.print("light=");\n  Serial.println(light);\n  delay(500);\n}',p:'arduino serial monitor plotter'},
+ard_motor:{i:'Motors need drivers and their own power; servos need only a signal.',m:['Powering motors from the 5 V pin.','Forgetting the common ground.'],d:'ard_servo',code:'#include <Servo.h>\nServo arm;\n\nvoid setup() { arm.attach(9); }\nvoid loop() {\n  int a = map(analogRead(A0), 0, 1023, 0, 180);\n  arm.write(a);       // knob controls the angle\n  delay(15);\n}',p:'arduino servo motor l298n'},
+ard_sense:{i:'Sensors turn the physical world into numbers; good engineers check and filter them.',m:['Forgetting to halve the echo time.','Trusting a single noisy reading.'],d:'ard_ultra',code:'const int TRIG = 9, ECHO = 10;\nvoid setup() { pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT); Serial.begin(9600); }\nvoid loop() {\n  digitalWrite(TRIG, LOW);  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long t = pulseIn(ECHO, HIGH);\n  float cm = t * 0.0343 / 2;\n  Serial.println(cm);\n  delay(100);\n}',p:'hc-sr04 ultrasonic sensor arduino'},
+ard_millis:{i:'Never wait when you can check the clock: multitasking on a microcontroller.',m:['Using if (millis() == 1000) (it may skip that exact value).','Using int instead of unsigned long for times.'],d:'ard_state',code:'unsigned long last = 0;\nbool on = false;\nvoid loop() {\n  if (millis() - last >= 500) {\n    last = millis();\n    on = !on;\n    digitalWrite(13, on);\n  }\n  // other tasks keep running here\n}',p:'embedded state machine diagram'},
+ard_bus:{i:'Buses let one board talk to many smart parts with only a few wires.',m:['Wrong I2C address.','Mixing 3.3 V and 5 V logic.'],d:'ard_i2c',p:'i2c lcd 16x2 arduino oled'},
+ard_iot:{i:'Connect sensors to the internet and you can monitor the world from your phone.',m:['Putting passwords in code you share online.','Forgetting that ESP32 pins are 3.3 V.'],d:'ard_iotflow',p:'esp32 board iot project'},
+ard_proj:{i:'Engineering is a cycle: define, design, build, test, improve.',m:['Building everything at once and not knowing what failed.','Skipping the requirements.'],d:'ard_design',p:'student arduino robot project'},
+});
+
+Object.assign(DIAG,{
+ard_board:()=>dS(360,230,'Arduino Uno layout',dR(30,30,300,170,'f1',10)+dR(10,50,50,36,'b2',3)+dT(35,100,'USB','tx b')+dR(10,140,40,34,'bx',3)+dT(30,214,'power jack','mu')+dR(150,110,120,34,'b2',3)+dT(210,132,'ATmega328P','tx b')+dR(90,36,230,16,'bx',2)+dT(205,48,'digital pins D0–D13 (~ = PWM)','mu')+dR(160,178,160,16,'bx',2)+dT(240,190,'A0–A5 analog in','mu')+dR(70,178,84,16,'bx',2)+dT(112,190,'5V 3V3 GND','mu')+dC(300,80,6,'f2')+dT(290,94,'LED 13','mu','end')+dR(80,70,30,20,'bx',3)+dT(95,105,'reset','mu')),
+ard_loop:()=>dS(360,210,'setup and loop',dR(110,14,140,36,'b2')+dT(180,37,'setup() — once','tx b')+dL(180,50,180,70,'ln',1)+dR(110,72,140,36,'f1')+dT(180,95,'loop() — forever','tx b')+`<path d="M250 90 C320 90 320 170 180 170 C40 170 40 90 110 90" class="ln hi" marker-end="url(#ar)"/>`+dT(180,195,'read inputs → decide → set outputs → repeat','mu')),
+ard_led:()=>dS(360,170,'LED on a pin',cW('M40 80 H110 M156 80 H190 M220 80 H260 V130 H40')+dR(10,66,30,28,'b2',3)+dT(25,110,'pin 10','mu')+cRh(110,80)+dT(133,64,'220 Ω','mu')+cDiode(205,80,1)+dT(205,110,'LED','mu')+dT(150,150,'GND','tx b')+dT(270,76,'long leg +','mu','start')),
+ard_btn:()=>dS(360,190,'Button with internal pull-up',dR(150,20,60,30,'b2',3)+dT(180,40,'5 V','tx b')+cW('M180 50 V64 M180 106 V120 H260 M180 120 V140 M180 160 V176')+cRv(180,64,42)+dT(200,90,'internal pull-up','mu','start')+dC(262,120,4,'fi')+dT(270,124,'pin 2','tx b','start')+dL(170,140,196,152,'ln hi')+dT(205,150,'button','mu','start')+dT(180,188,'GND','tx b')),
+ard_codeflow:()=>dBoxes(['int count = 0;  (variable)','if (sensor > 500) { … }  (decision)','for (i = 0; i < 3; i++)  (loop)','blinkAll(3);  (function)'],14,'Code building blocks'),
+ard_pot:()=>dS(360,170,'Potentiometer to A0',dR(140,50,80,36,'b2',4)+`<path d="M160 50 L190 20" class="ln hi" marker-end="url(#ar)"/>`+cW('M150 86 V130 H60 M180 86 V140 H260 M210 86 V120 H300')+dT(55,134,'5 V','tx b','end')+dT(265,145,'A0','tx b','start')+dT(305,124,'GND','tx b','start')+dT(180,165,'middle pin gives 0–5 V → 0–1023','mu')),
+ard_debug:()=>dBoxes(['Predict what should happen','Print values with Serial.println','Compare with your prediction','Fix one thing, test again'],14,'Debugging loop'),
+ard_servo:()=>dS(360,170,'Servo pulses',[0,1,2].map(i=>`<path d="M${20+i*110} 120 V60 H${20+i*110+[10,15,20][i]} V120 H${130+i*110}" class="ln hi"/>`).join('')+dT(40,150,'1 ms → 0°','tx')+dT(150,150,'1.5 ms → 90°','tx')+dT(260,150,'2 ms → 180°','tx')+dT(180,30,'one pulse every 20 ms','mu')),
+ard_ultra:()=>dS(360,170,'Ultrasonic echo',dR(20,60,60,50,'b2',4)+dC(38,85,10,'bx')+dC(62,85,10,'bx')+dR(290,40,40,90,'f2',4)+[0,1,2].map(i=>`<path d="M${110+i*50} 65 q8 10 0 20" class="ln hi"/>`).join('')+[0,1,2].map(i=>`<path d="M${250-i*50} 105 q-8 10 0 20" class="ln acc"/>`).join('')+dT(180,40,'sound out →','tx')+dT(180,150,'← echo back','tx')+dT(180,166,'distance = time × 0.0343 ÷ 2 (cm)','tx b')),
+ard_state:()=>dS(360,190,'Traffic light state machine',dC(70,95,38,'f2')+dT(70,100,'RED','tx b')+dC(180,40,30,'f1')+dT(180,45,'GREEN','tx b')+dC(290,95,34,'b2')+dT(290,100,'AMBER','tx b')+dL(98,70,152,50,'ln',1)+dL(208,52,262,78,'ln',1)+dL(256,105,108,105,'ln',1)+dT(110,40,'3 s','mu')+dT(250,52,'3 s','mu')+dT(180,125,'1 s','mu')+dT(180,170,'each state lasts a time, then moves on','mu')),
+ard_i2c:()=>dS(360,170,'I2C bus',dR(20,50,70,60,'f1',6)+dT(55,84,'Arduino','tx b')+dL(90,65,340,65,'ln hi')+dL(90,95,340,95,'ln acc')+dT(345,62,'SDA','tx b','end')+dT(345,112,'SCL','tx b','end')+[['LCD 0x27',140],['OLED 0x3C',220],['RTC 0x68',300]].map(([t,x])=>dL(x,65,x,120)+dL(x+6,95,x+6,120)+dR(x-30,120,66,30,'b2',4)+dT(x+3,140,t,'mu')).join('')),
+ard_iotflow:()=>dBoxes(['Sensor (temperature, soil)','ESP32 reads and decides','Wi-Fi → MQTT/HTTP','Cloud dashboard stores data','Phone shows alerts'],14,'IoT flow'),
+ard_design:()=>dBoxes(['Define the problem','Research and plan (circuit + flowchart)','Build in small steps','Test and measure','Improve and present'],14,'Engineering design cycle'),
+});
+
+/* ---------- Engineering enrichment: Computing ---------- */
+TOPICS.push(
+['cs_think','Computing','Computational thinking','123','1','A'],['cs_bin','Computing','Binary, hex & data','123','1','A'],
+['cs_hw','Computing','Inside a computer','123','1','A'],['cs_algo','Computing','Algorithms & flowcharts','123','1','A'],
+['cs_py','Computing','Programming with Python','123','1','A'],['cs_ds','Computing','Data structures','23','1','A'],
+['cs_sort','Computing','Searching, sorting & Big-O','23','1','A'],['cs_net','Computing','Networks & the internet','23','1','A'],
+['cs_sec','Computing','Cybersecurity & encryption','23','1','A'],['cs_web','Computing','Web development','23','1','A'],
+['cs_db','Computing','Databases & SQL','3','1','A'],['cs_ai','Computing','Artificial intelligence & machine learning','3','1','A'],
+['cs_llm','Computing','Generative AI & large language models','3','1','A'],['cs_cloud','Computing','Cloud, edge & DevOps','3','1','A'],
+['cs_front','Computing','Frontier tech: quantum, robotics & ethics','3','1','A']);
+
+Q('cs_think','Breaking a big problem into smaller parts is called…',['decomposition','abstraction','debugging','compiling'],'Then solve each part separately.');
+Q('cs_think','Hiding unnecessary details to focus on what matters is…',['abstraction','decomposition','iteration','encryption'],'A metro map is an abstraction of the real city.');
+Q('cs_think','Spotting similarities between problems is…',['pattern recognition','abstraction','algorithm design','networking'],'Reuse solutions that worked before.');
+Q('cs_think','An algorithm is…',['a precise sequence of steps to solve a problem','a type of computer','a programming error','a website'],'Recipes and directions are everyday algorithms.');
+Q('cs_think','Which is the best first step when solving a coding problem?',['Understand the problem and the expected output','Type code immediately','Copy random code','Buy a faster computer'],'Know what "correct" looks like before you start.');
+
+Q('cs_bin','Computers store data as…',['binary (0s and 1s)','decimal digits','letters','pictures only'],'Each 0/1 is a bit; 8 bits make a byte.');
+Q('cs_bin','What is 1010 in binary as a decimal number?',['10','1010','12','5'],'8 + 2 = 10.');
+Q('cs_bin','How many different values can one byte hold?',['256','8','255','1024'],'2⁸ = 256 values (0–255).');
+Q('cs_bin','Hexadecimal is base…',['16','2','8','10'],'Digits 0–9 then A–F. FF = 255.');
+Q('cs_bin','ASCII/Unicode are used to…',['store text characters as numbers','compress video','encrypt passwords','measure speed'],'"A" is 65 in ASCII. Unicode covers 汉字 and emoji too.');
+Q('cs_bin','1 KB is about…',['1000 bytes','1000 bits','1 million bytes','8 bytes'],'Strictly 1 KiB = 1024 bytes.');
+Q('cs_bin','A pixel colour 255, 0, 0 in RGB is…',['red','green','blue','white'],'Red = 255, green = 0, blue = 0.');
+
+Q('cs_hw','The CPU…',['fetches, decodes and executes instructions','stores files permanently','shows images','connects to Wi-Fi only'],'The fetch-decode-execute cycle runs billions of times a second.');
+Q('cs_hw','RAM is…',['fast, temporary memory that is lost when power is off','permanent storage','the screen','the keyboard'],'Programs and data are loaded into RAM while running.');
+Q('cs_hw','Which stores your files when the computer is off?',['SSD or hard disk','RAM','CPU cache','the monitor'],'This is called secondary (non-volatile) storage.');
+Q('cs_hw','A GPU is especially good at…',['many calculations in parallel (graphics, AI)','storing files','typing','printing'],'That is why AI training uses GPUs.');
+Q('cs_hw','Clock speed is measured in…',['GHz (billions of cycles per second)','GB','pixels','volts'],'More cores and better design also matter.');
+Q('cs_hw','The operating system (Windows, iOS)…',['manages hardware, memory, files and apps','is a type of virus','is the CPU','is only the desktop picture'],'It sits between apps and hardware.');
+
+Q('cs_algo','In a flowchart, a diamond shape means…',['a decision (yes/no)','start/end','input/output','a process'],'An oval is start/end; a parallelogram is input/output.');
+Q('cs_algo','Repeating steps in an algorithm is called…',['iteration (a loop)','selection','sequence','abstraction'],'Sequence, selection and iteration are the three building blocks.');
+Q('cs_algo','Pseudocode is…',['an informal way to write an algorithm in plain steps','a secret code','machine code','a type of bug'],'It is easy to turn into real code later.');
+Q('cs_algo','Choosing different paths with IF is called…',['selection','iteration','sequence','compilation'],'IF temperature > 30 THEN turn on fan.');
+Q('cs_algo','A trace table is used to…',['follow how variables change as an algorithm runs','draw circuits','store passwords','design websites'],'It helps find logic errors.');
+
+Q('cs_py','What does print("Hi") do in Python?',['Shows Hi on the screen','Prints on paper','Saves a file','Creates a variable'],'print() outputs text.');
+Q('cs_py','Which is a valid Python variable assignment?',['score = 10','10 = score','int score = 10;','score == 10'],'Python does not need type names or semicolons.');
+Q('cs_py','What does range(3) produce?',['0, 1, 2','1, 2, 3','0, 1, 2, 3','3 only'],'range stops before the end value.');
+Q('cs_py','Python uses indentation to…',['show which lines belong to a block','make code colourful','comment code','speed up code'],'Lines inside if/for/def are indented.');
+Q('cs_py','What is the output of print(7 // 2)?',['3','3.5','4','1'],'// is integer (floor) division.');
+Q('cs_py','What does input() return?',['a string (text)','an int','a float','nothing'],'Use int(input()) to get a number.');
+
+Q('cs_ds','A stack is…',['Last In, First Out (LIFO)','First In, First Out','sorted always','a type of loop'],'Like a pile of plates. The undo button uses a stack.');
+Q('cs_ds','A queue is…',['First In, First Out (FIFO)','Last In, First Out','random order','a tree'],'Like a queue at a bubble tea shop. Printers use queues.');
+Q('cs_ds','A dictionary (hash map) stores…',['key → value pairs with fast lookup','only numbers','items in a fixed order only','images'],'For example {"Demus": 85}.');
+Q('cs_ds','A tree with at most two children per node is a…',['binary tree','queue','graph cycle','list'],'Binary search trees keep left < node < right.');
+Q('cs_ds','Maps and social networks are best modelled as…',['graphs (nodes and edges)','stacks','single numbers','queues'],'GPS route finding uses graph algorithms such as Dijkstra.');
+
+Q('cs_sort','Binary search only works on…',['sorted data','unsorted data','images','trees only'],'It halves the search range each step.');
+Q('cs_sort','Linear search checks…',['each item one by one','the middle item first','only the first item','nothing'],'It works on unsorted data but is slow for big lists.');
+Q('cs_sort','Bubble sort repeatedly…',['swaps neighbouring items that are in the wrong order','splits the list in half','picks a random pivot','deletes duplicates'],'Simple but slow: O(n²).');
+Q('cs_sort','Big-O notation describes…',['how running time grows as the input grows','the size of the screen','the number of bugs','the speed of the internet'],'O(log n) grows very slowly; O(n²) grows fast.');
+Q('cs_sort','Which is fastest for large n?',['O(log n)','O(n)','O(n²)','O(2ⁿ)'],'Binary search is O(log n).');
+Q('cs_sort','Merge sort works by…',['dividing the list, sorting halves, then merging','swapping neighbours','guessing','reading backwards'],'It runs in O(n log n).');
+
+Q('cs_net','An IP address…',['identifies a device on a network','is a password','is a website design','is a cable'],'IPv4 looks like 192.168.1.10; IPv6 is much longer.');
+Q('cs_net','DNS…',['turns domain names like moe.gov.sg into IP addresses','encrypts data','stores photos','is a virus'],'It is like the internet\'s phone book.');
+Q('cs_net','Data sent over the internet is split into…',['packets','folders','pixels','bits only'],'Packets can take different routes and are put back together.');
+Q('cs_net','HTTPS is HTTP plus…',['encryption (TLS)','images','faster Wi-Fi','extra ads'],'Look for the padlock in the browser.');
+Q('cs_net','A router…',['forwards packets between networks','stores websites','prints documents','is a keyboard'],'Your home router links your Wi-Fi to the internet.');
+Q('cs_net','Bandwidth means…',['how much data can be sent per second','the length of a cable','the colour of light','the number of users'],'Measured in Mbps or Gbps.');
+
+Q('cs_sec','Phishing is…',['tricking people into giving passwords or clicking bad links','a type of fishing game','a firewall','a strong password'],'Check the sender and the link before clicking.');
+Q('cs_sec','Two-factor authentication (2FA) adds…',['a second proof, such as a code from your phone','a second password only','a faster login','nothing'],'Singpass uses this idea.');
+Q('cs_sec','Which is the strongest password?',['A long passphrase like "Purple-Train-Kopi-42!"','password123','your birthday','12345678'],'Length beats complexity; never reuse passwords.');
+Q('cs_sec','Encryption…',['scrambles data so only someone with the key can read it','deletes data','speeds up the internet','makes files bigger only'],'HTTPS and WhatsApp use encryption.');
+Q('cs_sec','In public-key encryption, data encrypted with your public key is decrypted with…',['your private key','the same public key','any key','no key'],'Keep the private key secret.');
+Q('cs_sec','Ransomware…',['locks your files and demands payment','speeds up your PC','is an antivirus','is a backup'],'Regular backups are the best defence.');
+
+Q('cs_web','HTML is used for…',['the structure and content of a web page','styling only','server databases','games only'],'Tags like <h1>, <p>, <img>.');
+Q('cs_web','CSS is used for…',['the look: colours, layout, fonts','the content','the database','encryption'],'Cascading Style Sheets.');
+Q('cs_web','JavaScript makes web pages…',['interactive','printed','encrypted','slower only'],'It reacts to clicks and updates the page.');
+Q('cs_web','The front end is…',['what runs in the user\'s browser','the database','the server room','the network cable'],'The back end runs on servers.');
+Q('cs_web','Responsive design means…',['the page adapts to phones, tablets and PCs','the page loads music','the page is red','the page has no images'],'This app is responsive.');
+
+Q('cs_db','A database table is made of…',['rows (records) and columns (fields)','pixels','packets','threads'],'Each row is one item, such as one student.');
+Q('cs_db','A primary key…',['uniquely identifies each row','is a password','is the first column always','can repeat'],'For example a student ID.');
+Q('cs_db','Which SQL keyword retrieves data?',['SELECT','REMOVE','GET','SHOW ME'],'SELECT name FROM students WHERE score > 80;');
+Q('cs_db','WHERE in SQL is used to…',['filter rows','sort rows','join tables','delete the table'],'ORDER BY sorts; JOIN combines tables.');
+Q('cs_db','SQL injection is prevented by…',['parameterised queries','longer tables','more columns','using capital letters'],'Never paste user input straight into SQL.');
+
+Q('cs_ai','Machine learning means computers…',['learn patterns from data instead of following only hand-written rules','have feelings','never make mistakes','work without electricity'],'More and better data usually means better models.');
+Q('cs_ai','Training data that has the correct answers attached is used in…',['supervised learning','unsupervised learning','encryption','compiling'],'Example: photos labelled "cat" or "dog".');
+Q('cs_ai','A neural network is made of…',['layers of connected "neurons" with weights','real brain cells','only if-statements','cables'],'Training adjusts the weights to reduce errors.');
+Q('cs_ai','Bias in AI often comes from…',['unbalanced or unfair training data','the colour of the computer','fast internet','too many GPUs'],'Check who is missing from the data.');
+Q('cs_ai','Overfitting means a model…',['memorises the training data but does badly on new data','is too small','is perfectly accurate','has no data'],'Test on data the model has never seen.');
+
+Q('cs_llm','A large language model (LLM) is trained to…',['predict the next token (piece of text)','search Google only','store a copy of every website','run Arduino code'],'Huge text datasets plus fine-tuning give useful assistants.');
+Q('cs_llm','The "T" in GPT stands for…',['Transformer','Translator','Transistor','Tensor'],'The transformer architecture uses attention.');
+Q('cs_llm','An AI "hallucination" is…',['a confident answer that is wrong or made up','a picture','a virus','a very fast answer'],'Always check important facts.');
+Q('cs_llm','A good prompt…',['gives clear context, the goal and the format you want','is as short as possible always','uses random words','hides the question'],'Examples in the prompt help too.');
+Q('cs_llm','Which is a responsible way for a student to use AI?',['Use it to explain ideas and check your own work, and say when you used it','Copy answers for homework without learning','Share your passwords with it','Trust every answer'],'Follow your school\'s rules on AI use.');
+
+Q('cs_cloud','Cloud computing means…',['using computing power and storage over the internet','storing data in real clouds','computers without electricity','only email'],'For example AWS, Azure, Google Cloud.');
+Q('cs_cloud','Edge computing processes data…',['close to where it is created (on or near the device)','only in faraway data centres','on paper','never'],'This cuts delay; self-driving cars need it.');
+Q('cs_cloud','SaaS means…',['software you use through the internet (e.g. Google Docs)','a type of cable','a hardware chip','a programming error'],'IaaS and PaaS are the other cloud models.');
+Q('cs_cloud','Version control (Git) helps teams to…',['track changes and work together on code','make code run faster','encrypt Wi-Fi','design logos'],'This app\'s code lives in a Git repository on GitHub.');
+Q('cs_cloud','DevOps / CI-CD aims to…',['test and release software automatically and often','stop all updates','write code on paper','remove testing'],'Automated tests catch bugs before users do.');
+
+Q('cs_front','A qubit can be…',['in a superposition of 0 and 1','only 0','only 1','a normal transistor'],'Quantum computers could solve some problems (chemistry, optimisation) much faster.');
+Q('cs_front','Robots combine…',['sensors, a controller and actuators','only cameras','only motors','only code'],'Sense → think → act, just like your Arduino projects.');
+Q('cs_front','Which is an AI ethics concern?',['Privacy and fairness of decisions','The colour of the logo','Keyboard size','Font choice'],'Also safety, transparency and jobs.');
+Q('cs_front','Singapore\'s national programme for using AI well is called…',['the National AI Strategy (NAIS)','Smart Kopi','the Robot Act','GovTech Games'],'NAIS 2.0 was launched in 2023.');
+Q('cs_front','Semiconductor chips today are made with transistors a few…',['nanometres in size','centimetres in size','metres in size','kilometres in size'],'Singapore is a major chip-making hub.');
+
+const toB=(n,w)=>n.toString(2).padStart(w||0,'0');
+Object.assign(GEN,{
+cs_bin:()=>{const v=ri(0,3);
+  if(v===0){const n=ri(5,255);return engNum(`Convert binary ${toB(n)} to decimal.`,n,`Add the place values that have a 1: ${toB(n).split('').map((b,i,a)=>b==='1'?2**(a.length-1-i):0).filter(x=>x).join(' + ')} = ${n}.`,0.001)}
+  if(v===1){const n=ri(5,63);const b=toB(n);const w=new Set([b]);const o=[b];for(const x of [n+1,n-1,n^1,n^2,n*2,n>>1])if(x>0){const s=toB(x);if(!w.has(s)){w.add(s);o.push(s)}if(o.length===4)break}
+    return mcq(`What is ${n} in binary?`,o,`${n} = ${b.split('').map((d,i,a)=>d==='1'?2**(a.length-1-i):0).filter(x=>x).join(' + ')} → ${b}.`)}
+  if(v===2){const n=ri(16,255),h=n.toString(16).toUpperCase();const o=[h];const w=new Set([h]);for(const x of [n+16,n-16,n+1,((n&15)<<4)|(n>>4)])if(x>0&&x<256){const s=x.toString(16).toUpperCase();if(!w.has(s)){w.add(s);o.push(s)}if(o.length===4)break}
+    return mcq(`What is ${n} in hexadecimal?`,o,`${n} ÷ 16 = ${n>>4} remainder ${n&15} → ${h}.`)}
+  const bits=pick([1,2,4,8,16,24]);return engNum(`How many different values can ${bits} bit${bits>1?'s':''} represent?`,2**bits,`2^${bits} = ${2**bits}.`,0.001)},
+cs_py:()=>{const v=ri(0,2);
+  if(v===0){const a=ri(1,5),n=ri(2,5);return engNum(`total = 0\nfor i in range(${n}):\n    total = total + ${a}\nprint(total)\nWhat is printed?`,a*n,`The loop runs ${n} times (i = 0 … ${n-1}), adding ${a} each time: ${a*n}.`,0.001)}
+  if(v===1){const x=ri(1,20),y=ri(1,20);return mcq(`x = ${x}\ny = ${y}\nif x > y:\n    print("A")\nelse:\n    print("B")\nWhat is printed?`,[x>y?'A':'B',x>y?'B':'A'],`${x} > ${y} is ${x>y?'True':'False'}.`)}
+  const a=ri(7,30),b=ri(2,5);return engNum(`print(${a} % ${b})\nWhat is printed?`,a%b,`% gives the remainder: ${a} = ${b} × ${Math.floor(a/b)} + ${a%b}.`,0.001)},
+cs_sort:()=>{const v=ri(0,1);
+  if(v===0){const n=pick([7,15,31,100,1000,1000000]);const s=Math.ceil(Math.log2(n+1));return engNum(`What is the most comparisons binary search needs for a sorted list of ${n.toLocaleString()} items?`,s,`Each step halves the list: ⌈log₂(${n}+1)⌉ = ${s}.`,0.001)}
+  const a=shuffle([ri(1,9),ri(10,19),ri(20,29),ri(30,39)]);const b=a.slice();for(let i=0;i<b.length-1;i++)if(b[i]>b[i+1])[b[i],b[i+1]]=[b[i+1],b[i]];
+  const o=[b.join(', ')];const w=new Set(o);for(const c of [a.slice().sort((x,y)=>x-y),a,a.slice().reverse()]){const s=c.join(', ');if(!w.has(s)){w.add(s);o.push(s)}}
+  return mcq(`Show the list [${a.join(', ')}] after ONE pass of bubble sort (ascending).`,o,`Compare neighbours left to right and swap if out of order. The biggest value bubbles to the end: [${b.join(', ')}].`)},
+cs_sec:()=>{const W=pick(['CAT','CODE','BYTE','JAVA','MATH','LOOP','DATA','KEY']),k=ri(1,5);const enc=s=>s.split('').map(c=>String.fromCharCode((c.charCodeAt(0)-65+k)%26+65)).join('');const e=enc(W);
+  const o=[e];const w=new Set(o);for(const kk of [k+1,k-1,26-k])if(kk>0){const s=W.split('').map(c=>String.fromCharCode((c.charCodeAt(0)-65+kk)%26+65)).join('');if(!w.has(s)){w.add(s);o.push(s)}}
+  return mcq(`Encrypt "${W}" with a Caesar cipher, shift ${k}.`,o,`Move each letter ${k} places along the alphabet: ${W} → ${e}. Caesar ciphers are easy to break, so real systems use AES.`)},
+cs_hw:()=>{const g=pick([2,3,4]),c=pick([4,6,8]);return engNum(`A ${g} GHz CPU has ${c} cores. Each core does one instruction per cycle. How many billion instructions per second at most?`,g*c,`${g} billion cycles/s × ${c} cores = ${g*c} billion.`,0.001)},
+});
+
+Object.assign(NOTES,{
+cs_think:['Computational thinking is how computer scientists solve problems, and it works for any subject.','Decomposition: break the problem into smaller parts.','Pattern recognition: spot what is similar to problems you have solved before.','Abstraction: ignore details that do not matter (a metro map shows stations, not every building).','Algorithm design: write clear step-by-step instructions that always work.','Evaluate: is it correct? Is it efficient? Does it work for unusual inputs (edge cases)?'],
+cs_bin:['A bit is 0 or 1. 8 bits = 1 byte. Place values: 128 64 32 16 8 4 2 1.','n bits can store 2ⁿ different values (1 byte: 0–255).','Hexadecimal (base 16) uses 0–9 and A–F; one hex digit = 4 bits. Colours on the web: #FF0000 is red.','Text: each character has a code (ASCII "A" = 65). Unicode covers every language, including 汉字 and emoji.','Images are grids of pixels, each pixel stored as RGB numbers. Sound is stored as many samples per second.','Sizes: KB (thousand bytes), MB (million), GB (billion), TB (trillion).'],
+cs_hw:['Input → process → output, with storage.','CPU: the control unit and ALU carry out the fetch-decode-execute cycle billions of times a second.','Memory: registers and cache (fastest, tiny) → RAM (fast, temporary) → SSD/HDD (slow, permanent).','GPU: thousands of small cores doing calculations in parallel, for graphics and AI.','Motherboard connects everything; buses carry data between parts.','The operating system manages memory, files, processes, security and devices.'],
+cs_algo:['Every algorithm is built from three structures: sequence, selection (if) and iteration (loops).','Flowchart symbols: oval = start/end, rectangle = process, parallelogram = input/output, diamond = decision.','Pseudocode writes the logic in plain structured steps before coding.','Trace tables track variables step by step to check an algorithm.','Test with normal, boundary and invalid data.','Good algorithms are correct, efficient and clear.'],
+cs_py:['Python is a beginner-friendly language used in AI, data science, web and automation.','Variables: name = "Demus", score = 85, price = 1.5. Types: str, int, float, bool.','Input/output: input() reads text; print() shows output; int() converts to a number.','Selection: if / elif / else. Iteration: for i in range(n): and while condition:','Functions: def area(w, h): return w * h','Lists: marks = [70, 85, 92]; marks.append(60); len(marks); marks[0] is the first item.'],
+cs_ds:['Data structures organise data so programs can use it efficiently.','List/array: ordered items accessed by index.','Stack (LIFO): push and pop at the top, as in undo and the browser back button.','Queue (FIFO): enqueue at the back, dequeue at the front, as in print jobs and game matchmaking.','Dictionary/hash map: key → value with fast lookup.','Trees (folders, binary search trees) and graphs (maps, social networks) model hierarchies and connections.'],
+cs_sort:['Linear search: check each item, O(n). Binary search: halve a sorted list each step, O(log n).','Bubble sort: swap neighbours repeatedly, O(n²). Insertion sort: build a sorted part one item at a time.','Merge sort: split, sort halves, merge, O(n log n). Quick sort: partition around a pivot.','Big-O shows how time grows: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ).','For 1 million items, binary search needs only about 20 checks.','Choosing the right algorithm often matters more than a faster computer.'],
+cs_net:['A network connects devices to share data. LAN = local (home, school); WAN = wide (the internet).','Data travels in packets with source and destination IP addresses.','DNS turns names (google.com) into IP addresses. Routers forward packets hop by hop.','TCP/IP: TCP makes delivery reliable; IP handles addressing. HTTP/HTTPS carry web pages.','Wi-Fi uses radio waves; fibre uses light; 5G mobile networks give high speed and low delay.','Bandwidth (Mbps) is capacity; latency (ms) is delay.'],
+cs_sec:['The CIA triad: Confidentiality, Integrity, Availability.','Threats: phishing, malware, ransomware, weak passwords, social engineering, unpatched software.','Defences: long unique passphrases, a password manager, 2FA, updates, backups, firewalls, antivirus.','Symmetric encryption (AES) uses one shared key; public-key (RSA, ECC) uses a public and a private key.','Hashing turns data into a fixed fingerprint; passwords are stored as salted hashes, not plain text.','Report scams (ScamShield). Think before you click.'],
+cs_web:['HTML gives structure (headings, paragraphs, links, images). CSS gives style (colour, layout). JavaScript adds behaviour.','Browser (client) sends a request → server sends back HTML, CSS, JS and data.','Front end runs in the browser; back end runs on servers with databases (Node.js, Python, Java, C#).','Responsive design: flexible layouts and media queries for phones and PCs.','Accessibility: alt text, good contrast and keyboard use so everyone can use the site.','This app is a single HTML file using HTML, CSS and JavaScript, hosted on GitHub Pages.'],
+cs_db:['A relational database stores data in tables of rows (records) and columns (fields).','A primary key uniquely identifies each row; a foreign key links tables.','SQL: SELECT name, score FROM results WHERE score >= 80 ORDER BY score DESC;','INSERT adds rows, UPDATE changes them, DELETE removes them. JOIN combines related tables.','NoSQL databases (documents, key-value) suit flexible or huge data.','Protect databases: parameterised queries against SQL injection, backups and access control.'],
+cs_ai:['AI is computers doing tasks that need "intelligence": seeing, understanding language, deciding.','Machine learning learns patterns from data. Supervised: labelled examples. Unsupervised: find groups. Reinforcement: learn from rewards (game-playing AI).','A neural network: inputs × weights + bias → activation → output, in layers. Training adjusts weights to reduce error (gradient descent).','Split data into training and test sets to check for overfitting.','Deep learning powers image recognition, speech, translation and recommendations.','Responsible AI: fairness, privacy, transparency, safety and human oversight.'],
+cs_llm:['Large language models (like ChatGPT and Claude) are huge neural networks trained on lots of text to predict the next token.','Text is split into tokens; the transformer\'s attention lets every token "look at" the others to understand context.','After pre-training, models are fine-tuned with human feedback to be helpful, honest and harmless.','Generative AI also makes images, music, video and code.','Limitations: hallucinations, outdated knowledge, bias. Verify important facts.','Prompting tips: give context, the goal, constraints and the format; ask it to explain step by step; then think for yourself.'],
+cs_cloud:['Cloud: rent computing power and storage over the internet (AWS, Azure, Google Cloud) and pay for what you use.','Models: IaaS (virtual machines), PaaS (platforms), SaaS (ready apps like Google Docs).','Edge computing processes data near the device for low delay (cars, factories, smart cameras).','Containers (Docker) and orchestration (Kubernetes) run apps reliably at scale.','Git and GitHub track code versions; CI/CD automatically tests and deploys changes.','Reliability: backups, multiple regions, monitoring.'],
+cs_front:['Quantum computing uses qubits (superposition and entanglement). It is promising for chemistry, materials and optimisation, but still early.','Robotics combines sensors, controllers (microcontrollers, AI) and actuators (motors). Examples: warehouse robots, surgery robots, food-delivery robots.','Semiconductors: chips with billions of nanometre transistors; Singapore makes about 1 in 10 of the world\'s chips.','AR/VR, 6G, autonomous vehicles and biotech are fast-moving fields.','Ethics: privacy, fairness, safety, environmental impact and jobs. Engineers must ask "should we?" not only "can we?".','Singapore\'s Smart Nation and National AI Strategy create many engineering and computing careers.'],
+});
+
+Object.assign(NX,{
+cs_think:{i:'Break it down, spot patterns, keep what matters, then write clear steps.',m:['Jumping into code before understanding the problem.','Ignoring edge cases such as empty input.'],d:'cs_think',p:'computational thinking decomposition'},
+cs_bin:{i:'Everything in a computer, from text and photos to music and code, is stored as 0s and 1s.',m:['Reading binary place values from the wrong end.','Thinking a byte holds 0–256 (it is 0–255).'],d:'cs_bin',lab:'bits',p:'binary code'},
+cs_hw:{i:'The CPU follows instructions from memory, one cycle at a time, billions of times a second.',m:['Mixing up RAM (temporary) and storage (permanent).','Thinking GHz alone decides speed.'],d:'cs_cpu',p:'computer motherboard cpu ram'},
+cs_algo:{i:'Sequence, selection and iteration can describe any algorithm.',m:['Using a rectangle for a decision.','Loops with no way to stop.'],d:'cs_flow',p:'flowchart symbols'},
+cs_py:{i:'Python lets you turn an algorithm into working code quickly.',m:['Forgetting the colon : after if/for/def.','Mixing tabs and spaces when indenting.'],d:'cs_pyflow',code:'marks = [72, 85, 64, 91]\ntotal = 0\nfor m in marks:\n    total = total + m\naverage = total / len(marks)\nif average >= 75:\n    print("Great job!", average)\nelse:\n    print("Keep going!", average)',p:'python code editor'},
+cs_ds:{i:'Pick the right container for your data and the code becomes simple and fast.',m:['Mixing up stacks (LIFO) and queues (FIFO).','Using a list where a dictionary would be faster.'],d:'cs_ds',p:'data structures stack queue tree'},
+cs_sort:{i:'Smart algorithms beat brute force: halve the work instead of checking everything.',m:['Using binary search on unsorted data.','Thinking O(n²) is fine for millions of items.'],d:'cs_bs',lab:'sort',p:'sorting algorithm visualization'},
+cs_net:{i:'The internet is a network of networks passing small packets of data.',m:['Mixing up the internet and the web.','Thinking HTTP is secure (use HTTPS).'],d:'cs_net',p:'network router data centre'},
+cs_sec:{i:'Security is about people as much as technology: think before you click.',m:['Reusing one password everywhere.','Thinking only big companies get hacked.'],d:'cs_crypt',p:'cyber security padlock'},
+cs_web:{i:'HTML is the bones, CSS is the clothes, JavaScript is the muscles.',m:['Putting styling inside HTML everywhere.','Forgetting phone users.'],d:'cs_web',code:'<!DOCTYPE html>\n<html>\n  <body>\n    <h1 id="t">Hello, engineer!</h1>\n    <button onclick="document.getElementById(\'t\').style.color=\'teal\'">Colour me</button>\n  <\/body>\n<\/html>',p:'html css javascript code'},
+cs_db:{i:'Databases store data in linked tables, and SQL asks them questions.',m:['Building SQL from raw user input.','No primary key.'],d:'cs_db',code:'SELECT name, score\nFROM results\nWHERE subject = \'Math\' AND score >= 75\nORDER BY score DESC;',p:'database table sql'},
+cs_ai:{i:'Machine learning finds patterns in data, and the data decides what it learns.',m:['Testing on the training data.','Ignoring bias in data.'],d:'cs_nn',lab:'neuron',p:'neural network diagram'},
+cs_llm:{i:'An LLM predicts the next token so well that it can explain, write and code, but it can still be wrong.',m:['Treating AI answers as always true.','Sharing private information in prompts.'],d:'cs_llm',p:'transformer attention diagram'},
+cs_cloud:{i:'Rent computing power when you need it, run it close to the device when speed matters.',m:['Thinking the cloud is "nowhere": it is real data centres.','No backups.'],d:'cs_cloud',p:'data centre servers'},
+cs_front:{i:'Tomorrow\'s engineers build quantum, robotic and AI systems, responsibly.',m:['Thinking quantum computers will replace laptops.','Forgetting ethics and safety.'],d:'cs_qubit',p:'quantum computer chip'},
+});
+
+Object.assign(DIAG,{
+cs_think:()=>dS(360,170,'Computational thinking',[['Decompose','split it up'],['Patterns','find links'],['Abstract','key info'],['Algorithm','clear steps']].map(([a,b],i)=>dR(10+i*87,40,82,80,i%2?'b2':'f1',10)+dT(51+i*87,74,a,'tx b')+dT(51+i*87,96,b,'mu')).join('')+dT(180,150,'problem → solution','tx b')),
+cs_bin:()=>dS(360,150,'Binary place values',[128,64,32,16,8,4,2,1].map((v,i)=>dR(12+i*43,30,38,40,[0,1,0,1,0,1,0,0][i]?'f1':'bx',4)+dT(31+i*43,56,String([0,1,0,1,0,1,0,0][i]),'tx b')+dT(31+i*43,90,String(v),'mu')).join('')+dT(180,125,'01010100 = 64 + 16 + 4 = 84','tx b')),
+cs_cpu:()=>dS(360,200,'Inside a computer',dR(20,70,70,50,'b2',6)+dT(55,100,'Input','tx b')+dR(120,40,120,110,'f1',8)+dT(180,70,'CPU','tx b')+dT(180,92,'fetch → decode','mu')+dT(180,110,'→ execute','mu')+dR(270,70,70,50,'b2',6)+dT(305,100,'Output','tx b')+dR(110,165,140,28,'bx',6)+dT(180,184,'RAM + storage','tx b')+dL(90,95,118,95,'ln',1)+dL(240,95,268,95,'ln',1)+dL(180,150,180,163,'ln',1)),
+cs_flow:()=>dS(360,250,'Flowchart',dR(130,8,100,30,'b2',15)+dT(180,28,'Start','tx b')+dL(180,38,180,52,'ln',1)+`<path d="M140 54 H240 L225 84 H125 Z" class="bx"/>`+dT(182,74,'input temp','tx')+dL(180,84,180,98,'ln',1)+`<path d="M180 100 L240 130 L180 160 L120 130 Z" class="f2"/>`+dT(180,134,'temp > 30?','tx b')+dL(240,130,290,130,'ln',1)+dT(262,124,'yes','mu')+dR(290,115,62,30,'bx',4)+dT(321,134,'fan on','tx')+dL(180,160,180,178,'ln',1)+dT(192,172,'no','mu','start')+dR(130,180,100,28,'bx',4)+dT(180,198,'fan off','tx')+dL(180,208,180,220,'ln',1)+dR(130,222,100,24,'b2',12)+dT(180,239,'End','tx b')),
+cs_pyflow:()=>dBoxes(['marks = [72, 85, 64, 91]','for m in marks: total += m','average = total / len(marks)','if average >= 75: print("Great job!")'],14,'Python program'),
+cs_ds:()=>dS(360,200,'Stack, queue, tree',dT(55,18,'Stack','tx b')+[0,1,2].map(i=>dR(25,30+i*30,60,26,i?'bx':'f1',3)).join('')+dT(55,140,'last in, first out','mu')+dT(170,18,'Queue','tx b')+[0,1,2].map(i=>dR(115+i*38,60,34,30,i===0?'f1':'bx',3)).join('')+dL(240,75,232,75,'ln',1)+dT(170,120,'first in, first out','mu')+dT(300,18,'Tree','tx b')+dC(300,45,13,'f1')+dC(270,95,12,'bx')+dC(330,95,12,'bx')+dL(292,56,276,84)+dL(308,56,324,84)+dC(255,145,10,'bx')+dC(285,145,10,'bx')+dL(265,106,258,135)+dL(275,106,282,135)),
+cs_bs:()=>dS(360,170,'Binary search',[3,8,12,17,23,31,40,52,64].map((v,i)=>dR(10+i*38,40,34,34,i===4?'f2':i<4?'b2':'bx',4)+dT(27+i*38,62,String(v),'tx')).join('')+dT(180,28,'looking for 40: check the middle (23)','mu')+dT(180,100,'40 > 23 → throw away the left half','tx b')+dT(180,125,'each step halves the list','mu')+dT(180,150,'1,000,000 items → about 20 steps','tx b')),
+cs_net:()=>dS(360,180,'How a web request travels',dR(10,70,70,40,'b2',6)+dT(45,95,'Phone','tx b')+dR(110,10,80,34,'bx',6)+dT(150,32,'DNS','tx b')+dR(110,120,80,34,'bx',6)+dT(150,142,'Router','tx b')+dR(250,70,100,40,'f1',6)+dT(300,95,'Web server','tx b')+dL(80,80,110,40,'ln',1)+dL(80,100,110,130,'ln',1)+dL(190,137,250,100,'ln hi',1)+dT(220,60,'name → IP','mu')+dT(240,160,'packets','mu')),
+cs_crypt:()=>dS(360,170,'Public-key encryption',dR(10,60,80,40,'b2',6)+dT(50,85,'Hello','tx b')+dL(90,80,140,80,'ln',1)+dR(140,60,80,40,'f2',6)+dT(180,85,'x8#qL!','tx b')+dL(220,80,270,80,'ln',1)+dR(270,60,80,40,'b2',6)+dT(310,85,'Hello','tx b')+dT(115,50,'public key','mu')+dT(245,50,'private key','mu')+dT(180,140,'only the private key can unlock it','tx b')),
+cs_web:()=>dS(360,170,'HTML, CSS, JavaScript',dR(20,30,100,100,'b2',8)+dT(70,70,'HTML','tx b')+dT(70,92,'structure','mu')+dR(130,30,100,100,'f1',8)+dT(180,70,'CSS','tx b')+dT(180,92,'style','mu')+dR(240,30,100,100,'f2',8)+dT(290,70,'JavaScript','tx b')+dT(290,92,'behaviour','mu')+dT(180,158,'bones + clothes + muscles','tx')),
+cs_db:()=>dS(360,170,'A database table',dR(20,20,320,30,'f1',4)+['id','name','subject','score'].map((t,i)=>dT(60+i*80,40,t,'tx b')).join('')+[['1','Demus','Math','82'],['2','Derrius','Science','91'],['3','Ana','Math','68']].map((r,j)=>dR(20,52+j*30,320,28,j%2?'bx':'b2',2)+r.map((t,i)=>dT(60+i*80,71+j*30,t,'tx')).join('')).join('')+dT(180,160,'SELECT name FROM results WHERE score >= 80','mu')),
+cs_nn:()=>{const L=[[3,60],[4,180],[2,300]],P=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,30+(140/(n))*i+(140/n)/2]));let s='';for(let a=0;a<2;a++)for(const p of P[a])for(const q of P[a+1])s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="ln" style="opacity:.3"/>`;
+  return dS(360,200,'Neural network',s+P.flat().map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="13" style="fill:${i<3?'#e3efe9':i<7?'#7fb5a3':'#f4a58a'};stroke:#0e5a47;stroke-width:1.5"/>`).join('')+dT(60,192,'inputs','mu')+dT(180,192,'hidden layer','mu')+dT(300,192,'outputs','mu'))},
+cs_llm:()=>dS(360,190,'How an LLM writes',['The','cat','sat','on','the'].map((t,i)=>dR(10+i*56,30,50,28,'b2',4)+dT(35+i*56,49,t,'tx')).join('')+dL(160,60,160,80,'ln',1)+dR(80,82,160,36,'f1',8)+dT(160,105,'Transformer (attention)','tx b')+dL(160,118,160,136,'ln',1)+[['mat',0.62],['sofa',0.21],['roof',0.09]].map(([t,p],i)=>dR(25+i*112,138,Math.round(p*110)+30,24,i?'bx':'f2',4)+dT(33+i*112,155,t+' '+Math.round(p*100)+'%','tx','start')).join('')+dT(180,186,'predict the next token, add it, repeat','mu')),
+cs_cloud:()=>dS(360,180,'Cloud and edge',`<path d="M120 70 C100 70 95 40 125 38 C130 15 175 12 185 32 C200 18 240 25 236 50 C260 52 258 78 235 78 Z" class="f1"/>`+dT(175,60,'Cloud data centre','tx b')+dR(30,120,80,36,'b2',6)+dT(70,143,'Edge box','tx b')+dR(250,120,90,36,'b2',6)+dT(295,143,'Phone / car','tx b')+dL(70,118,140,82,'ln',1)+dL(290,118,220,82,'ln',1)+dL(112,138,248,138,'ln dash')+dT(180,172,'fast decisions at the edge, big work in the cloud','mu')),
+cs_qubit:()=>dS(360,180,'Bit vs qubit',dR(30,50,70,70,'b2',8)+dT(65,92,'0 or 1','tx b')+dT(65,140,'classical bit','mu')+dC(250,85,45,'bx')+`<ellipse cx="250" cy="85" rx="45" ry="12" class="ln dash"/>`+dL(250,85,280,50,'ln hi',1)+dT(250,30,'|0⟩','tx b')+dT(250,148,'|1⟩','tx b')+dT(250,172,'qubit: a blend of 0 and 1','mu')),
+});
+
+/* ---------- Interactive labs shown inside engineering lessons ---------- */
+const LABST={};
+const labSvg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" class="dg labsvg">${b}</svg>`;
+const BANDC=['#111','#8d5524','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#9e9e9e','#fafafa'],BANDN=['black','brown','red','orange','yellow','green','blue','violet','grey','white'];
+const fmtR=x=>x>=1e6?r2(x/1e6)+' MΩ':x>=1e3?r2(x/1e3)+' kΩ':r2(x)+' Ω';
+const LABS={
+ohm:{t:'Lab: Ohm\'s law circuit',init:()=>({V:6,R:220}),view:s=>{const I=s.V/s.R,P=s.V*I,glow=Math.min(1,P/0.5);
+  return `<div class="labrow"><label>Battery voltage <b>${s.V} V</b><input type="range" min="0" max="12" step="0.5" value="${s.V}" data-labk="V"></label>
+  <label>Resistance <b>${s.R} Ω</b><input type="range" min="10" max="1000" step="10" value="${s.R}" data-labk="R"></label></div>
+  ${labSvg(360,170,cW('M60 40 H140 M186 40 H300 V140 H60 V96 M60 86 V40')+cBat(60,91)+cRh(140,40)+dT(163,24,s.R+' Ω','tx b')+`<circle cx="300" cy="90" r="18" fill="#f6c23e" opacity="${(0.15+glow*0.85).toFixed(2)}"/>`+cLamp(300,90)+(I>0?`<path d="M90 140 H270" class="ln hi flow" style="animation-duration:${Math.max(0.15,1.5/(I*20+0.01)).toFixed(2)}s"/>`:'')+dT(30,95,s.V+' V','tx b','end'))}
+  <p class="labout">I = V ÷ R = ${s.V} ÷ ${s.R} = <b>${r2(I*1000)} mA</b> · P = V × I = <b>${r2(P*1000)} mW</b></p>
+  <p class="muted">Try it: double the voltage. What happens to the current? Now double the resistance.</p>`}},
+rcode:{t:'Lab: resistor colour code',init:()=>({a:4,b:7,m:2}),view:s=>{const v=(s.a*10+s.b)*10**s.m,sel=(k,from,to)=>`<select data-labk="${k}">${Array.from({length:to-from+1},(_,i)=>i+from).map(i=>`<option value="${i}" ${s[k]===i?'selected':''}>${BANDN[i]} (${k==='m'?'×'+(10**i).toLocaleString():i})</option>`).join('')}</select>`;
+  return `<div class="labrow"><label>Band 1 ${sel('a',1,9)}</label><label>Band 2 ${sel('b',0,9)}</label><label>Multiplier ${sel('m',0,6)}</label></div>
+  ${labSvg(360,110,dL(10,55,70,55)+dL(290,55,350,55)+dR(70,30,220,50,'b2',22)+[[s.a,110],[s.b,145],[s.m,180]].map(([c,x])=>`<rect x="${x}" y="30" width="18" height="50" style="fill:${BANDC[c]};stroke:#0003"/>`).join('')+`<rect x="245" y="30" width="14" height="50" style="fill:#d4af37"/>`)}
+  <p class="labout">${BANDN[s.a]} ${BANDN[s.b]} ${BANDN[s.m]} gold = ${s.a}${s.b} × ${(10**s.m).toLocaleString()} = <b>${fmtR(v)}</b> ± 5%</p>`}},
+gates:{t:'Lab: logic gate playground',init:()=>({g:'AND',A:0,B:1}),view:s=>{const F={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NOT:a=>1-a,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),XOR:(a,b)=>a^b},one=s.g==='NOT',out=F[s.g](s.A,s.B);
+  const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  return `<div class="labrow"><label>Gate <select data-labk="g">${Object.keys(F).map(g=>`<option ${g===s.g?'selected':''}>${g}</option>`).join('')}</select></label>
+   <button class="${s.A?'':'ghost'} sm" data-labt="A">A = ${s.A}</button>${one?'':`<button class="${s.B?'':'ghost'} sm" data-labt="B">B = ${s.B}</button>`}<span class="labled ${out?'on':''}">${out}</span></div>
+  <table class="labtt"><tr><th>A</th>${one?'':'<th>B</th>'}<th>${s.g}</th></tr>${rows.map(r=>`<tr class="${r[0]===s.A&&(one||r[1]===s.B)?'cur':''}"><td>${r[0]}</td>${one?'':`<td>${r[1]}</td>`}<td><b>${F[s.g](r[0],r[1])}</b></td></tr>`).join('')}</table>
+  <p class="muted">Challenge: which gate is 1 only when A and B are different?</p>`}},
+blink:{t:'Lab: Arduino blink simulator',init:()=>({on:500,off:500,run:1}),view:s=>`<div class="labrow"><label>delay after HIGH <b>${s.on} ms</b><input type="range" min="50" max="2000" step="50" value="${s.on}" data-labk="on"></label><label>delay after LOW <b>${s.off} ms</b><input type="range" min="50" max="2000" step="50" value="${s.off}" data-labk="off"></label></div>
+  <div class="labboard"><div class="labuno"><span>UNO</span><i id="labLed" class="labled13"></i><small>13</small></div><pre class="code sm">void loop() {\n  digitalWrite(13, HIGH);\n  delay(${s.on});\n  digitalWrite(13, LOW);\n  delay(${s.off});\n}</pre></div>
+  <p class="labout">${r2(60000/(s.on+s.off))} blinks per minute · <button class="ghost sm" data-labt="run">${s.run?'⏸ Pause':'▶ Run'}</button></p>`,
+  after:(el,s)=>{clearTimeout(LABST._bt);if(!s.run)return;let on=false;const tick=()=>{const L=document.getElementById('labLed');if(!L||!L.isConnected)return;on=!on;L.classList.toggle('on',on);LABST._bt=setTimeout(tick,on?s.on:s.off)};tick()}},
+pwm:{t:'Lab: PWM with analogWrite',init:()=>({v:64}),view:s=>{const d=s.v/255,w=Math.round(d*90);
+  return `<label>analogWrite(9, <b>${s.v}</b>)<input type="range" min="0" max="255" value="${s.v}" data-labk="v"></label>
+  ${labSvg(360,130,[0,1,2].map(i=>`<path d="M${20+i*110} 100 V${d>0?30:100} H${20+i*110+w} V100 H${130+i*110}" class="ln hi"/>`).join('')+dL(20,100-70*d,350,100-70*d,'ln dash')+dT(355,96-70*d,'avg','mu','end')+`<circle cx="330" cy="20" r="12" fill="#e53935" opacity="${(0.08+d*0.92).toFixed(2)}"/>`)}
+  <p class="labout">Duty cycle = ${s.v} ÷ 255 = <b>${r1(d*100)}%</b> · average ≈ <b>${r2(d*5)} V</b></p>`}},
+div:{t:'Lab: voltage divider into analogRead',init:()=>({r1:10,r2:10}),view:s=>{const V=5*s.r2/(s.r1+s.r2),raw=Math.round(V/5*1023);
+  return `<div class="labrow"><label>R1 (top) <b>${s.r1} kΩ</b><input type="range" min="1" max="50" value="${s.r1}" data-labk="r1"></label><label>R2 (bottom, e.g. an LDR) <b>${s.r2} kΩ</b><input type="range" min="1" max="50" value="${s.r2}" data-labk="r2"></label></div>
+  ${labSvg(360,170,cW('M80 20 V36 M80 76 V94 M80 134 V150')+cRv(80,36,40)+cRv(80,94,40)+dT(100,60,'R1 '+s.r1+' kΩ','tx','start')+dT(100,118,'R2 '+s.r2+' kΩ','tx','start')+dT(80,14,'5 V','tx b')+dT(80,166,'GND','tx b')+cW('M80 85 H220')+dR(220,62,120,46,'f1',6)+dT(280,82,'A0','tx b')+dT(280,100,'reads '+raw,'tx'))}
+  <p class="labout">Vout = 5 × ${s.r2} ÷ (${s.r1} + ${s.r2}) = <b>${r2(V)} V</b> → analogRead ≈ <b>${raw}</b></p><p class="muted">An LDR\'s resistance drops in bright light. Slide R2 down: what happens to the reading?</p>`}},
+bits:{t:'Lab: flip the bits',init:()=>({b:[0,1,0,0,0,0,0,1]}),view:s=>{const n=s.b.reduce((a,x,i)=>a+x*2**(7-i),0);
+  return `<div class="labbits">${s.b.map((x,i)=>`<button class="${x?'':'ghost'}" data-labbit="${i}"><b>${x}</b><small>${2**(7-i)}</small></button>`).join('')}</div>
+  <p class="labout">Decimal <b>${n}</b> · Hex <b>${n.toString(16).toUpperCase().padStart(2,'0')}</b> · ${n>=32&&n<127?'ASCII <b>"'+esc(String.fromCharCode(n))+'"</b>':'not a printable character'}</p><p class="muted">Make 65 (the letter A), then 255 (all ones).</p>`}},
+sort:{t:'Lab: bubble sort, step by step',init:()=>({a:shuffle([12,45,7,30,22,38,3,26]),i:0,end:7,cmp:0,sw:0}),view:s=>{const mx=Math.max(...s.a),done=s.end<=0;
+  return `${labSvg(360,150,s.a.map((v,k)=>dR(14+k*42,130-v/mx*110,34,v/mx*110,done||k>s.end?'f1':(k===s.i||k===s.i+1)?'f2':'b2',3)+dT(31+k*42,145,String(v),'mu')).join(''))}
+  <p class="labout">${done?'Sorted! ':''}Comparisons <b>${s.cmp}</b> · swaps <b>${s.sw}</b></p><div class="row"><button class="sm" data-labt="step" ${done?'disabled':''}>Step</button><button class="ghost sm" data-labt="pass" ${done?'disabled':''}>Whole pass</button><button class="ghost sm" data-labt="shuf">Shuffle</button></div>`}},
+neuron:{t:'Lab: train a tiny neuron',init:()=>({w1:0.3,w2:-0.4,b:0.2}),view:s=>{const out=(x1,x2)=>s.w1*x1+s.w2*x2+s.b>0?1:0,rows=[[0,0],[0,1],[1,0],[1,1]],o=rows.map(r=>out(...r)).join('');
+  const goal=o==='0001'?'AND ✅':o==='0111'?'OR ✅':o==='1110'?'NAND ✅':'';
+  return `<div class="labrow">${[['w1','weight 1'],['w2','weight 2'],['b','bias']].map(([k,l])=>`<label>${l} <b>${s[k]}</b><input type="range" min="-2" max="2" step="0.1" value="${s[k]}" data-labk="${k}"></label>`).join('')}</div>
+  <table class="labtt"><tr><th>x1</th><th>x2</th><th>sum</th><th>out</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r2(s.w1*r[0]+s.w2*r[1]+s.b)}</td><td><b>${out(...r)}</b></td></tr>`).join('')}</table>
+  <p class="labout">${goal?'Your neuron behaves like <b>'+goal+'</b>':'Goal: set the weights and bias so the neuron acts like AND, then OR.'}</p><p class="muted">Output = 1 if w1·x1 + w2·x2 + bias > 0. Training a real network adjusts thousands of these numbers automatically.</p>`}},
+};
+function labInit(key){const el=$('labBox');if(!el)return;const L=LABS[key];if(!L){el.remove();return}const s=LABST[key]||(LABST[key]=L.init());
+  el.innerHTML=`<h3 style="margin-top:0">🧪 ${esc(L.t)}</h3><div class="labbody">${L.view(s)}</div>`;if(L.after)L.after(el,s)}
+function labRefresh(key){const el=$('labBox');if(!el)return;const L=LABS[key],s=LABST[key];const body=el.querySelector('.labbody');
+  const tmp=document.createElement('div');tmp.innerHTML=L.view(s);const oldK=[...body.children],newK=[...tmp.children];
+  if(oldK.length!==newK.length)body.innerHTML=tmp.innerHTML;
+  else newK.forEach((n,i)=>{const o=oldK[i];if(o.querySelector('input[type=range]')||(o.matches('label')&&o.querySelector('input'))){const ob=o.querySelectorAll('b'),nb=n.querySelectorAll('b');ob.forEach((b,j)=>{if(nb[j]&&b.textContent!==nb[j].textContent)b.textContent=nb[j].textContent})}else if(o.outerHTML!==n.outerHTML)o.replaceWith(n)});
+  if(L.after)L.after(el,s)}
+if(typeof document!=='undefined'&&document.addEventListener){
+document.addEventListener('input',e=>{const t=e.target,el=t.closest&&t.closest('#labBox');if(!el||!t.dataset.labk)return;const key=el.dataset.lab,s=LABST[key];s[t.dataset.labk]=t.tagName==='SELECT'&&isNaN(+t.value)?t.value:+t.value;labRefresh(key)});
+document.addEventListener('change',e=>{const t=e.target,el=t.closest&&t.closest('#labBox');if(!el||t.tagName!=='SELECT'||!t.dataset.labk)return;const key=el.dataset.lab,s=LABST[key];s[t.dataset.labk]=isNaN(+t.value)?t.value:+t.value;labRefresh(key)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#labBox button');if(!b)return;const el=b.closest('#labBox'),key=el.dataset.lab,s=LABST[key];
+  if(b.dataset.labbit!==undefined){s.b[+b.dataset.labbit]^=1}
+  else if(b.dataset.labt){const t=b.dataset.labt;
+    if(key==='gates')s[t]^=1;else if(key==='blink')s.run=s.run?0:1;
+    else if(key==='sort'){const step=()=>{if(s.end<=0)return;s.cmp++;if(s.a[s.i]>s.a[s.i+1]){[s.a[s.i],s.a[s.i+1]]=[s.a[s.i+1],s.a[s.i]];s.sw++}s.i++;if(s.i>=s.end){s.i=0;s.end--}};
+      if(t==='step')step();else if(t==='pass'){const e0=s.end;while(s.end===e0&&s.end>0)step()}else Object.assign(s,LABS.sort.init())}}
+  else return;labRefresh(key)});
 }
 
 /* ---------- views ---------- */
