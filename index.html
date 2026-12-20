@@ -380,7 +380,7 @@ label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
       <label>Subject levels and school year</label><div class="row" id="lvSet"></div>
       <label for="nmIn">Student's name (student shown)</label><form id="nmF" class="row"><input id="nmIn" maxlength="30"><button class="ghost">Save</button></form>
       <label>Change a PIN</label><form id="pinF" class="row"><select id="pinRole"><option value="student">Student PIN (student shown)</option><option value="parent">Parent PIN</option></select><input id="pinNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New 4–6 digits"><button class="ghost">Change</button></form>
-      <label>Recovery code for a forgotten parent PIN</label><button class="ghost" id="rcNew">Make a new recovery code</button>
+      <p class="late hidden" id="frNote" style="font-weight:700"></p><label>Recovery code for a forgotten parent PIN</label><button class="ghost" id="rcNew">Make a new recovery code</button>
       <label>Remove all Level Up data from this device</label><button class="ghost" id="wipe">Reset this device</button></div>
   </section>
 </main>
@@ -413,8 +413,8 @@ label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
       <form id="loginF" class="row"><input id="lPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN"><button>Log in</button></form>
       <button class="ghost sm" id="fgBtn" style="margin-top:12px">Forgot parent PIN?</button>
       <div id="fgBox" class="card hidden" style="margin-top:12px"><h3>Reset the parent PIN</h3>
-        <p class="muted">Enter the recovery code you saved when you created the family, then choose a new PIN.</p>
-        <form id="rcF"><input id="rcIn" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Recovery code, e.g. ABCD-EFGH-JKMN">
+        <p class="muted">Enter the 12-character <b>recovery code</b> you saved when you created the family. Lost it? Enter the 16-character <b>family code</b> instead. Then choose a new PIN.</p>
+        <form id="rcF"><input id="rcIn" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Recovery code or family code">
           <input id="rcPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New parent PIN (4–6 digits)" style="margin-top:8px">
           <button style="margin-top:8px">Reset PIN</button></form>
         <p class="muted" style="margin-top:16px">No recovery code? Start over on this device. This deletes everything saved on this device and you set up the family again. Other devices keep their own data.</p>
@@ -987,12 +987,13 @@ p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺�
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
 
-const APPV='2026.12.04',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies'],PRI_ALL=['English','Math','Science','Chinese','Social Studies'];
-const allSubs=()=>S.stage==='P'?PRI_ALL:SEC_ALL;
+const APPV='2026.12.05',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const ENG_SUBS=['Electronics','Arduino','Computing'],isEng=s=>ENG_SUBS.includes(s);
+const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies',...ENG_SUBS],PRI_ALL=['English','Math','Science','Chinese','Social Studies',...ENG_SUBS];
+const allSubs=()=>(S.stage==='P'?PRI_ALL:SEC_ALL).filter(s=>!isEng(s)||TOPICS.some(t=>t[1]===s));
 const subs=()=>{const all=allSubs(),e=(S.subs||[]).filter(x=>all.includes(x));return e.length?e:all.slice(0,S.stage==='P'?4:5)};
-const lvFor=s=>S.lv[s]||(S.stage==='P'?'Standard':'G2'),lvOpts=()=>S.stage==='P'?['Standard','Foundation']:['G1','G2','G3'],maxYr=()=>S.stage==='P'?6:4;
-const yrLabel=n=>(S.stage==='P'?'P':'Sec ')+n,kidYr=k=>(k.stage==='P'?'Primary '+k.sec:'Sec '+k.sec);
+const lvFor=s=>S.lv[s]||(isEng(s)?'Beginner':S.stage==='P'?'Standard':'G2'),lvOpts=s=>isEng(s)?['Beginner','Intermediate','Expert']:S.stage==='P'?['Standard','Foundation']:['G1','G2','G3'],maxYr=()=>S.stage==='P'?6:4;
+const yrLabel=n=>(S.stage==='P'?'P':'Sec ')+n,tpTag=t=>t&&t[5]==='A'?['Beginner','Intermediate','Expert'][+t[3][0]-1]:yrLabel(t[4]),kidYr=k=>(k.stage==='P'?'Primary '+k.sec:'Sec '+k.sec);
 const TITLES=['Rookie','Starter','Grinder','Focused','Steady','Sharp','Locked-in','Pro','Elite','Legend'];
 const PROMPTS=[['说说你今天在学校最开心的一件事。','Tell someone the best thing that happened at school today.'],['你最喜欢的游戏是什么？为什么？','What is your favourite game, and why?'],['用中文点一次饭菜或饮料。','Order food or a drink in Chinese once today.'],['跟家人说说你明天的计划。','Tell your family your plan for tomorrow.'],['介绍一个你很喜欢的朋友。','Describe a friend you really like.'],['今天的天气怎么样？你喜欢这样的天气吗？','How is the weather today? Do you like it?'],['如果你有一百块钱，你会买什么？','If you had $100, what would you buy?'],['说说你周末做了什么。','Talk about what you did at the weekend.'],['你觉得哪一科最难？为什么？','Which subject do you find hardest, and why?'],['教家人玩你喜欢的游戏，全程用中文。','Teach a family member your favourite game, only in Chinese.'],['说说一部你喜欢的电影或视频。','Talk about a movie or video you like.'],['你长大以后想做什么工作？','What job would you like to do when you grow up?'],['问爸爸妈妈他们小时候的一件趣事。','Ask your parents about a funny thing from their childhood.'],['描述一下你的房间。','Describe your room.'],['今天你学到了什么新东西？','What new thing did you learn today?'],['吃晚饭时，用中文说三件今天发生的事。','At dinner, say three things that happened today, in Chinese.']];
 const ICON={files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',today:'<path d="M5 12l4 4 10-10"/>',focus:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',homework:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',chinese:'<path d="M4 5h16v11H9l-5 4z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 6l10-4 10 4-10 4z"/><path d="M6 8v6c3 3 9 3 12 0V8"/>',rewards:'<path d="M4 10h16v10H4zM2 6h20v4H2zM12 6v14"/>',parent:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
@@ -1055,6 +1056,7 @@ function addKid(G,id,name,pin,stage,year,lv){const k=defKid(stage==='P'?'P':'S')
 const RG={
   setup:(G,a)=>{if(G.pins.parent)return '';G.pins.parent=a.pp;G.rcH=a.rc||null;addKid(G,'k1',a.name,a.sp,a.stage,a.year);return 'Family created'},
   rc:(G,a)=>{G.rcH=a.h;return 'New recovery code saved'},
+  pinFam:(G,a)=>{G.pins.parent=a.h;(G.fr=G.fr||[]).push(a.d);return 'Parent PIN reset with the family code. Make a new recovery code in Admin.'},
   recover:(G,a)=>{if(!G.rcH)return{err:'This family has no recovery code yet. Use "Start over on this device".'};if(a.rc!==G.rcH)return{err:'That recovery code is not right.'};G.pins.parent=a.h;return 'Parent PIN reset. Log in with your new PIN.'},
   kidAdd:(G,a)=>{if(G.kids[a.kid])return '';addKid(G,a.kid,a.name,a.h,a.stage,a.year);return a.name+' added. They can log in with their own PIN.'},
   kidDel:(G,a)=>{if(!G.kids[a.kid]||G.order.length<2)return '';const n=G.kids[a.kid].name;delete G.kids[a.kid];G.order=G.order.filter(k=>k!==a.kid);return n+' removed'}
@@ -1172,12 +1174,12 @@ async function mergeCode(el){try{const n=await merge(await readCode(el.value));e
 
 
 /* ---------- learning engine: practice, mock tests, daily challenge, mistake book ---------- */
-const LVN={G1:1,G2:2,G3:3,Foundation:1,Standard:2};
+const LVN={G1:1,G2:2,G3:3,Foundation:1,Standard:2,Beginner:1,Intermediate:2,Expert:3};
 const TMAP={};TOPICS.forEach(t=>TMAP[t[0]]=t);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const topicName=k=>k.startsWith('my_')?'My own questions':(TMAP[k]?TMAP[k][2]:k);
 const topicSub=k=>k.startsWith('my_')?k.slice(3):(TMAP[k]?TMAP[k][1]:'');
-function topicsFor(sub,lv,sec){const n=LVN[lv]||1,out=TOPICS.filter(t=>(t[5]||'S')===S.stage&&t[1]===sub&&t[3].includes(String(n))&&+t[4]<=sec);
+function topicsFor(sub,lv,sec){const n=LVN[lv]||1,out=TOPICS.filter(t=>((t[5]||'S')===S.stage||t[5]==='A')&&t[1]===sub&&t[3].includes(String(n))&&+t[4]<=sec);
   if(S.myq.some(q=>q.s===sub))out.push(['my_'+sub,sub,'My own questions','123','1']);return out}
 function norm(g,k,id){const it={id,t:k,s:topicSub(k),type:g.type||'mcq',q:g.q,e:g.e||''};
   if(it.type==='num'){it.ans=g.ans;it.tol=g.tol||0.001}else{const o=[...new Set(g.o.map(String))].slice(0,4),idx=shuffle(o.map((_,i)=>i));it.opts=idx.map(i=>o[i]);it.c=idx.indexOf(0)}return it}
@@ -1231,12 +1233,12 @@ function renderLearn(){const run=!!QZ,sub=!run&&cfg.ui.lsub;$('lRun').classList.
   $('lCont').innerHTML=lastP?(()=>{const k=Object.keys(lastP.byT)[0];return TMAP[k]||k.startsWith('my_')?`<div class="card hero"><p class="kick" style="margin:0">Pick up where you left off</p><h3 style="margin:4px 0 10px">${esc(topicName(k))} <span class="tag">${esc(topicSub(k))}</span></h3><p class="muted" style="margin:0 0 10px">Last time: ${lastP.c}/${lastP.n}</p><button data-cont="${esc(k)}|${esc(lastP.lv||lvFor(topicSub(k)))}">Continue practising</button></div>`:''})():'';
   const ex=allSubs().filter(s=>!subs().includes(s));$('lExplore').innerHTML=ex.length?`<p class="kick" style="margin:0 0 6px">Explore other subjects</p><div class="row">${ex.map(s=>`<button class="ghost sm" data-lsub="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'';
   $('lMistTxt').textContent=S.mist.length?`${S.mist.length} question${S.mist.length>1?'s':''} to review. Get one right to clear it (+5 XP each).`:'No mistakes saved. Questions you get wrong will appear here.';
-  if(!sub)return;const base=lvFor(sub);let L=cfg.ui.llv&&cfg.ui.llv[cur+sub]||base;if(!lvOpts().includes(L))L=base;let sec=+(cfg.ui.lsec&&cfg.ui.lsec[cur]||S.sec);if(sec>maxYr())sec=S.sec;
-  if($('lsLv').dataset.st!==S.stage){$('lsLv').innerHTML=lvOpts().map(g=>`<option>${g}</option>`).join('');$('lsSec').innerHTML=Array.from({length:maxYr()},(_,i)=>`<option value="${i+1}">${yrLabel(i+1)}</option>`).join('');$('lsLv').dataset.st=S.stage}
-  $('lsT').textContent=sub;{const nf=(S.files||[]).filter(f=>f.s===sub).length;$('lFiles').innerHTML=`<button class="ghost sm" data-fsub="${esc(sub)}">📁 My ${esc(sub)} files${nf?' ('+nf+')':''}</button>`}$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
+  if(!sub)return;const base=lvFor(sub);let L=cfg.ui.llv&&cfg.ui.llv[cur+sub]||base;if(!lvOpts(sub).includes(L))L=base;let sec=+(cfg.ui.lsec&&cfg.ui.lsec[cur]||S.sec);if(sec>maxYr())sec=S.sec;
+  if($('lsLv').dataset.st!==S.stage+isEng(sub)){$('lsLv').innerHTML=lvOpts(sub).map(g=>`<option>${g}</option>`).join('');$('lsSec').innerHTML=Array.from({length:maxYr()},(_,i)=>`<option value="${i+1}">${yrLabel(i+1)}</option>`).join('');$('lsLv').dataset.st=S.stage+isEng(sub)}
+  $('lsT').textContent=sub;$('lsSec').classList.toggle('hidden',isEng(sub));{const nf=(S.files||[]).filter(f=>f.s===sub).length;$('lFiles').innerHTML=`<button class="ghost sm" data-fsub="${esc(sub)}">📁 My ${esc(sub)} files${nf?' ('+nf+')':''}</button>`}$('lZhT').classList.toggle('hidden',sub!=='Chinese');if(document.activeElement!==$('lsLv'))$('lsLv').value=L;if(document.activeElement!==$('lsSec'))$('lsSec').value=String(sec);
   $('lsNote').textContent=LVN[L]>LVN[base]?`Challenge mode: ${L} is above your ${base} level. Correct answers earn 50% more XP.`:LVN[base]<(S.stage==='P'?2:3)?`Your ${sub} level is ${base}. Practise a higher level for bonus XP.`:`Your ${sub} level is ${base}.`;
   const tops=topicsFor(sub,L,sec);
-  $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':yrLabel(t[4])}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
+  $('lsTop').innerHTML=tops.map(t=>{const x=m[t[0]];return `<div class="tp"><div><b>${esc(t[2])}</b> <span class="tag">${t[0].startsWith('my_')?'Own':tpTag(t)}</span>${(S.read||[]).includes(t[0])?' <span class="tag">✓ Notes</span>':''}<br><span class="mlab ${x?(x.p>=80?'m3':x.p>=50?'m2':'m1'):'m0'}">${x?(x.p>=80?'Mastered':x.p>=50?'Getting there':'Learning'):'New'}</span> <span class="muted">${x?x.p+'% · ':''}${GEN[t[0]]?'unlimited questions':poolFor(t[0]).length+' questions'}</span></div>
     <span class="row" style="flex-wrap:nowrap;gap:6px">${NOTES[t[0]]?`<button class="ghost sm" data-note="${esc(t[0])}">Notes</button>`:''}<button class="sm" data-prac="${esc(t[0])}">Practise</button></span><div class="bar"><i style="width:${x?x.p:0}%"></i></div></div>`}).join('')||`<p class="muted">${sub==='Science'&&S.stage==='P'?'Primary Science starts in P3.':'No topics for this level and year.'}</p>`;
   renderNote();
   $('lsHist').innerHTML=S.quiz.filter(r=>r.sub===sub).slice(-6).reverse().map(r=>`<li><span class="txt">${esc(r.title)}<br><span class="muted">${fmtD(r.d)}</span></span><b class="num">${r.c}/${r.n}</b></li>`).join('')||'<li class="muted">No results yet.</li>'}
@@ -1252,7 +1254,7 @@ function renderNote(){const k=cfg.ui.lnote,on=!!(k&&NOTES[k]);$('lNote').classLi
       :(done?'':`<div class="row"><input id="nqn${i}" inputmode="decimal" placeholder="Answer"><button class="sm" data-nqnum="${i}">Check</button></div>`)}
       ${done?`<p class="${ok?'':'late'}" style="margin:6px 0 0"><b>${ok?'Correct!':'Answer: '+esc(ansText(it))}</b> <span class="muted">${esc(it.e)}</span></p>`:''}</div>`}).join('');
   const score=NV.qa.filter((a,i)=>a!==undefined&&isRight(NV.qc[i],a)).length,answered=NV.qa.filter(a=>a!==undefined).length;
-  $('lNote').innerHTML=`<p class="kick" style="margin:0">${esc(sub)} notes · ${tp?yrLabel(tp[4])+' onwards':''}</p><h2 style="margin:4px 0 10px">${esc(topicName(k))}</h2>
+  $('lNote').innerHTML=`<p class="kick" style="margin:0">${esc(sub)} notes · ${tp?(tp[5]==='A'?tpTag(tp)+' level':yrLabel(tp[4])+' onwards'):''}</p><h2 style="margin:4px 0 10px">${esc(topicName(k))}</h2>
     ${x.i?`<div class="bigidea"><b>Big idea</b><br>${esc(x.i)}</div>`:''}
     ${x.d&&DIAG[x.d]?`<figure class="fig2">${DIAG[x.d]()}</figure>`:''}
     <h3>Key ideas</h3><ol class="notes">${NOTES[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
@@ -3682,7 +3684,7 @@ const last7=()=>[...Array(7)].map((_,i)=>dk(new Date(Date.now()-(6-i)*864e5)));
 const usedOn=k=>usedOnS(S,k);
 function weekStats(){const ks=last7(),L=k=>S.log[k]||{},sum=f=>ks.reduce((a,k)=>a+(L(k)[f]||0),0),ls=S.lessons.filter(l=>l.d>=ks[0]);
   return{ks,f:sum('f'),hw:sum('hw'),cn:sum('cn'),ls:ls.length,lf:ls.length?(ls.reduce((a,l)=>a+l.f,0)/ls.length).toFixed(1):'–',g:sum('g'),u:ks.reduce((a,k)=>a+usedOn(k),0),act:ks.filter(k=>{const l=L(k);return l.f||l.cn||l.hw||l.ls}).length,od:S.hw.filter(h=>!h.done&&h.due<dk()).length}}
-function renderParent(){const w=weekStats();
+function renderParent(){const w=weekStats();if($('frNote')){const fr=G.fr||[];$('frNote').classList.toggle('hidden',!fr.length);$('frNote').textContent=fr.length?'⚠ The parent PIN was reset with the family code on '+fr.map(fmtD).join(', ')+'. If that was not you, change the PIN and make a new recovery code.':''}
   const K=[[w.act+'/7','active days',w.act<4],[w.f,'focus sessions',w.f<3],[w.hw,'homework done'],[w.od,'overdue now',w.od>0],[w.cn+'m','Chinese spoken',w.cn<70],[w.lf+'/3','class focus (self-rated)',w.lf!=='–'&&w.lf<2],[w.u+'m','game time used'],[w.g+'m','game time earned']];
   $('pKpi').innerHTML=K.map(([v,l,bad])=>`<div class="kpi ${bad?'bad':''}"><div class="num">${v}</div><span>${l}</span></div>`).join('');
   $('pWeek').innerHTML='<tr><th>Day</th><th>Focus</th><th>HW</th><th>Chinese</th><th>Reflect</th><th>Game</th></tr>'+w.ks.map(k=>{const l=S.log[k]||{};return `<tr><td>${fmtD(k)}</td><td>${+l.f||0}</td><td>${+l.hw||0}</td><td>${+l.cn||0}m</td><td>${+l.ls||0}</td><td>${usedOn(k)}m</td></tr>`}).join('');
@@ -3695,7 +3697,7 @@ function renderParent(){const w=weekStats();
   $('pMock').innerHTML=S.quiz.filter(r=>r.mode==='mock').slice(-5).reverse().map(r=>`<li><span class="txt">${esc(r.title)}<br><span class="muted">${fmtD(r.d)} · ${Math.round((r.secs||0)/60)} min</span></span><b class="num">${Math.round(r.c/r.n*100)}%</b></li>`).join('')||'<li class="muted">No mock tests yet.</li>';
   const mm=mastery();$('pWeak').innerHTML=Object.entries(mm).filter(([,x])=>x.n>=4&&x.p<60).sort((x,y)=>x[1].p-y[1].p).slice(0,5).map(([k,x])=>`<li><span class="tag">${esc(topicSub(k))}</span><span class="txt">${esc(topicName(k))}</span><b class="num">${x.p}%</b></li>`).join('')||'<li class="muted">No weak topics yet (needs a few quizzes first).</li>';
   if(!$('subSet').contains(document.activeElement))$('subSet').innerHTML=allSubs().map(s=>`<label class="chk"><input type="checkbox" data-subchk="${esc(s)}" ${subs().includes(s)?'checked':''}> ${esc(s)}</label>`).join('');
-  if(!$('lvSet').contains(document.activeElement))$('lvSet').innerHTML=subs().map(s=>`<div><label>${s}</label><select data-lvsub="${s}">${lvOpts().map(g=>`<option ${S.lv[s]===g?'selected':''}>${g}</option>`).join('')}</select></div>`).join('')+`<div><label>School year</label><select id="secSel">${Array.from({length:maxYr()},(_,i)=>i+1).map(n=>`<option value="${n}" ${S.sec===n?'selected':''}>${yrLabel(n)}</option>`).join('')}</select></div>`;
+  if(!$('lvSet').contains(document.activeElement))$('lvSet').innerHTML=subs().map(s=>`<div><label>${s}</label><select data-lvsub="${s}">${lvOpts(s).map(g=>`<option ${S.lv[s]===g?'selected':''}>${g}</option>`).join('')}</select></div>`).join('')+`<div><label>School year</label><select id="secSel">${Array.from({length:maxYr()},(_,i)=>i+1).map(n=>`<option value="${n}" ${S.sec===n?'selected':''}>${yrLabel(n)}</option>`).join('')}</select></div>`;
   $('kidList').innerHTML=G.order.map(k=>{const x=G.kids[k];return `<li><span class="txt"><b>${esc(x.name)}</b><br><span class="muted">${kidYr(x)} · Level ${Math.floor(x.xp/LV)+1}</span></span>${k===cur?'<span class="tag">Viewing</span>':`<button class="ghost sm" data-kview="${esc(k)}">View</button>`}${G.order.length>1?`<button class="ghost sm" data-kdel="${esc(k)}" aria-label="Remove">✕</button>`:''}</li>`}).join('');
   $('pStuName').textContent=S.name;
   if(document.activeElement!==$('capSel'))$('capSel').value=String(S.cap);if(document.activeElement!==$('nmIn'))$('nmIn').value=S.name}
@@ -3793,7 +3795,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.id==='wipe'&&P){if(!D.sure){D.sure=1;b.textContent='Tap again: delete everything on this device';return}await Store.wipe();location.reload()}
 });
 const OPEN_FORMS=new Set(['newF','joinF','loginF','rcF']);
-const onSub=(id,fn)=>$(id).addEventListener('submit',e=>{e.preventDefault();if(!role&&!OPEN_FORMS.has(id))return;fn()});
+let BOOTED=false;
+const onSub=(id,fn)=>$(id).addEventListener('submit',e=>{e.preventDefault();if(!role&&!OPEN_FORMS.has(id))return;if(!BOOTED)return toast('Starting up… try again in a moment.');fn()});
 const pinOk=v=>/^\d{4,6}$/.test(v);
 onSub('newF',async()=>{const name=$('nName').value.trim(),pp=$('nPP').value,sp=$('nSP').value;
   if(!name)return toast("Enter the student's name.");if(!pinOk(pp)||!pinOk(sp))return toast('PINs must be 4 to 6 digits.');if(pp===sp)return toast('Use different PINs for parent and student.');
@@ -3807,7 +3810,9 @@ onSub('joinF',async()=>{const c=$('jCode').value.toUpperCase().replace(/[^A-Z0-9
 onSub('loginF',async()=>{const v=$('lPin').value;$('lPin').value='';const want=who==='parent'?G.pins.parent:(G.kids[who]||{}).pin;if(!want)return;
   if(await pinHash(who==='parent'?'parent':kidRole(who),v)!==want)return toast('Wrong PIN');
   role=who;cfg.ui.tab=role==='parent'?'parent':'today';cfg.ui.lsub=null;QZ=null;if(role!=='parent')cfg.session=role;await Store.saveCfg();render()});
-onSub('rcF',async()=>{const c=$('rcIn').value,v=$('rcPin').value;if(!pinOk(v))return toast('The new PIN must be 4 to 6 digits.');if(c.replace(/[^A-Za-z0-9]/g,'').length!==12)return toast('The recovery code has 12 letters and numbers.');
+onSub('rcF',async()=>{const c=$('rcIn').value,v=$('rcPin').value;if(!pinOk(v))return toast('The new PIN must be 4 to 6 digits.');const cc=c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(cc.length===16){if(cc!==cfg.fam)return toast('That is not this family\'s code. Check it in the Admin page of a device that is logged in as parent.');$('rcPin').value='';await act('pinFam',{h:await pinHash('parent',v)},null);if(G.pins.parent===await pinHash('parent',v)){$('rcIn').value='';$('fgBox').classList.add('hidden');who='parent';renderGate()}return}
+  if(cc.length!==12)return toast('Enter the 12-character recovery code or the 16-character family code.');
   $('rcPin').value='';await act('recover',{rc:await rcHash(c),h:await pinHash('parent',v)},null);if(G.pins.parent===await pinHash('parent',v)){$('rcIn').value='';$('fgBox').classList.add('hidden');who='parent';renderGate()}});
 onSub('kaF',async()=>{if(role!=='parent')return;const name=$('kaName').value.trim(),p=$('kaPin').value;if(!name)return toast("Enter the student's name.");if(!pinOk(p))return toast('PIN must be 4 to 6 digits.');
   const kid='k'+uid().replace(/[^a-z0-9]/g,'');$('kaName').value='';$('kaPin').value='';await act('kidAdd',{kid,name,h:await pinHash(kidRole(kid),p),stage:$('kaStage').value,year:+$('kaYear').value});cfg.ui.kid=kid;saveUI()});
@@ -3840,7 +3845,7 @@ async function checkUpdate(){try{const t=await (await fetch(location.href.split(
 setTimeout(checkUpdate,5000);setInterval(checkUpdate,30*6e4);
 (async()=>{
   if(!window.crypto||!crypto.subtle){$('gWelcome').classList.remove('hidden');toast('Open this app from an https:// address.');return}
-  await Store.init();try{await filesInit()}catch(e){}cfg=await Store.cfg();cfg.ui=Object.assign({tab:'today',p:0,timer:null},cfg.ui||{});
+  await Store.init();try{await filesInit()}catch(e){}cfg=await Store.cfg();cfg.ui=Object.assign({tab:'today',p:0,timer:null},cfg.ui||{});BOOTED=true;
   A=(await Store.acts()).filter(a=>a&&a.id&&typeof a.type==='string'&&typeof a.ts==='number').sort(cmp);have=new Set(A.map(a=>a.id));
   if(cfg.fam){await makeKey();replay();const s=cfg.session==='student'?'k1':cfg.session;if(s&&G.kids[s]&&G.kids[s].pin){role=s;pickS()}startPeer()}
   render();pyApply();pyWatch();
