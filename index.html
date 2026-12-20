@@ -164,6 +164,33 @@ label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
 .fview{background:var(--soft);border-radius:12px;display:flex;justify-content:center;align-items:center;min-height:160px;overflow:hidden}
 .fview img,.fview video{max-width:100%;max-height:62dvh;display:block}.fview audio{width:100%;margin:20px}
 .fbig{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px;text-align:center;font-size:44px}.fbig b{font-size:16px}.fbig .muted{font-size:14px}
+
+.hzbar{display:flex;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}.hzbar.big{height:12px;margin-top:10px}.hzbar i{display:block;background:var(--hi)}.hzbar i.s{background:#f6c23e}
+.hztiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 16px}
+.hztile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;font-weight:400;position:relative;min-height:0}
+.hztile b{font-size:17px}.hztile .muted{font-size:13px}.hztile .hzbar{width:100%}.hzt-e{position:absolute;right:10px;top:8px;font-size:24px}.sm2{font-size:12px!important}
+.hzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-bottom:16px}
+.hzc{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px 4px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:0;font-weight:400}
+.hzc.mid{border-color:#f6c23e}.hzc.ok{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 8%,var(--card))}
+.hzc-e{position:absolute;left:4px;top:2px;font-size:13px}.hzc-p{font-size:12px;color:var(--hi);margin-top:6px}.hzc-c{font-size:32px;line-height:1.15;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif}.hzc-k{position:absolute;right:5px;top:2px;color:var(--hi);font-size:13px;font-weight:800}
+.hzcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.hzorigin{display:flex;align-items:center;justify-content:center;gap:10px;min-height:110px}.hzsvg{width:110px;height:110px}.hzarrow{font-size:28px;color:var(--mute)}
+.hzbigc{font-size:84px;line-height:1;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif;color:var(--ink)}
+.hzemo{font-size:72px;line-height:1.1}.hzemo.ph{font-size:56px;color:var(--mute);opacity:.5;font-family:serif}
+.hzmain{display:flex;flex-direction:column;align-items:center;margin-top:10px}.hzpy{font-size:26px;font-weight:700;color:var(--hi);font-family:system-ui,sans-serif}
+.hzgridbox{position:relative;width:240px;max-width:78vw;aspect-ratio:1;border:2px solid #d9534f;background:
+ linear-gradient(to right,transparent calc(50% - .5px),rgba(217,83,79,.45) calc(50% - .5px),rgba(217,83,79,.45) calc(50% + .5px),transparent calc(50% + .5px)),
+ linear-gradient(to bottom,transparent calc(50% - .5px),rgba(217,83,79,.45) calc(50% - .5px),rgba(217,83,79,.45) calc(50% + .5px),transparent calc(50% + .5px)),#fffdf6;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.hzglyph{font-size:min(180px,58vw);line-height:1;color:#1d2b24;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif}
+.hzgridbox svg,.hzgridbox canvas{display:block}
+.hzmean{text-align:center;font-size:19px;margin:12px 0 6px;font-weight:600}
+.hzword{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.hzwc{font-size:30px;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC",serif}.hzwp{font-size:17px;color:var(--hi)}
+.hzqpic{display:flex;justify-content:center;align-items:center;min-height:120px}.hzqtxt{text-align:center;font-size:18px;margin:6px 0 12px}
+.hzbigspk{width:96px;height:96px;border-radius:50%;font-size:42px;padding:0}
+.hzopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hzopts .hzopt{min-height:56px;font-size:17px}.hzopts.chars .hzopt{min-height:84px}
+.hzoc{font-size:44px;line-height:1;font-family:"Kaiti SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif;font-weight:400}
+.hzopt.ok{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 16%,var(--card))}.hzopt.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.hzopts .hzopt{margin:0;text-align:center}
+.hzfb{margin-top:12px;padding:12px;border-radius:12px;border-left:5px solid var(--hi);background:var(--soft);font-size:16px}.hzfb.bad{border-left-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -244,6 +271,7 @@ label.btn.ghost,a.btn.ghost{background:var(--soft);color:var(--ink)}
 
   <section id="chinese">
     <h2>华文 Chinese corner</h2>
+    <div id="hzBox" class="nopy"></div>
     <div class="card"><h3>Today's speaking challenge</h3>
       <div class="zh" id="zh"></div><p class="muted" id="zhEn"></p>
       <div class="row" style="margin-top:8px"><button class="sm" id="zhSay">🔊 Listen</button><button class="ghost sm" id="zhNext">Another one</button></div></div>
@@ -959,7 +987,7 @@ p_z_ju:['先把句子读完，想一想意思。','选的词要让句子通顺�
 p_z_yd:['慢慢读，读两遍。','先看问题，再在文章里找答案。','回答时写完整的句子。']};
 
 
-const APPV='2026.12.03',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+const APPV='2026.12.04',LV=250,PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const SEC_ALL=['Math','English','Biology','Chemistry','Chinese','Physics','Add Maths','Geography','History','Social Studies'],PRI_ALL=['English','Math','Science','Chinese','Social Studies'];
 const allSubs=()=>S.stage==='P'?PRI_ALL:SEC_ALL;
 const subs=()=>{const all=allSubs(),e=(S.subs||[]).filter(x=>all.includes(x));return e.length?e:all.slice(0,S.stage==='P'?4:5)};
@@ -971,7 +999,7 @@ const ICON={files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1
 const TABS=[['today','Today'],['learn','Learn'],['focus','Focus'],['homework','Tasks'],['files','Files'],['chinese','华文'],['rewards','Rewards'],['parent','Admin']];
 const SLOTS={s:'Student device 1',s2:'Student device 2',s3:'Student device 3',s4:'Student device 4',s5:'Student device 5',s6:'Student device 6',p1:'Parent device 1',p2:'Parent device 2',p3:'Parent device 3'};
 const PARENT_ONLY=new Set(['subs','kidAdd','kidDel','rc','setup','pin','name','cap','lv','sec','rwAdd','rwDel','give','decl','note','restore']);
-const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,files:[],subs:stage==='P'?['English','Math','Science','Chinese']:['Math','English','Biology','Chemistry','Chinese'],xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[],read:[]});
+const defKid=(stage='S')=>({id:'',name:'',pin:null,stage,files:[],hz:{},subs:stage==='P'?['English','Math','Science','Chinese']:['Math','English','Biology','Chemistry','Chinese'],xp:0,coins:0,bank:0,log:{},hw:[],marks:[],wins:[],lessons:[],cnlog:[],rewards:[{n:'Bubble tea',c:150},{n:'Choose weekend dinner',c:300},{n:'Extra 1 hr gaming on Saturday',c:500},{n:'New game or in-game item (agreed with parents)',c:1500}],used:[],redeemed:[],notes:[],cap:60,lv:stage==='P'?{English:'Standard',Math:'Standard',Science:'Standard',Chinese:'Standard'}:{Math:'G1',English:'G2',Biology:'G2',Chemistry:'G2',Chinese:'G1'},sec:stage==='P'?1:3,quiz:[],mist:[],myq:[],exams:[],read:[]});
 const def=()=>defKid('S'),defG=()=>({pins:{},rcH:null,kids:{},order:[]});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1036,6 +1064,8 @@ const R={
   name:(S,a)=>{S.name=a.v;return 'Name saved'},
   restore:(S,a)=>{const k={id:S.id,name:S.name,pin:S.pin,stage:S.stage};for(const x of Object.keys(S))delete S[x];Object.assign(S,def(),a.state,k);return 'Earlier progress carried over'},
   focus:(S,a)=>{dayOf(S,a.d).f++;return gainS(S,a.d,a.m===25?40:20,a.m+'-min '+a.s+' focus',a.m===25?15:10)},
+  hzS:(S,a)=>{S.hz=S.hz||{};let nm=0;for(const x of a.r||[]){const c=x&&x[0];if(typeof c!=='string'||c.length>2)continue;const e=S.hz[c]||[0,''];const b=a.self?Math.max(e[0],1):x[1]?Math.min(5,e[0]+1):1;if(b>=3&&e[0]<3)nm++;S.hz[c]=[b,a.d]}
+    if(a.self)return 'Added to your review list';const xp=Math.min(40,(a.ok||0)*2+nm*3);return xp?gainS(S,a.d,xp,'汉字 '+a.ok+'/'+a.n+(nm?' · '+nm+' mastered':'')):''},
   fAdd:(S,a)=>{S.files=S.files||[];if(S.files.some(f=>f.fid===a.fid))return '';S.files.push({fid:a.fid,t:String(a.t||'').slice(0,80),s:a.s||'',date:a.date||a.d,tags:Array.isArray(a.tags)?a.tags.slice(0,10):[],note:String(a.note||'').slice(0,400),name:a.name,mime:a.mime,size:+a.size||0,th:a.th||'',by:a.by,ts:a.ts,hw:a.hw||null});return ''},
   fEdit:(S,a)=>{const f=(S.files||[]).find(x=>x.fid===a.fid);if(!f)return '';Object.assign(f,{t:String(a.t||'').slice(0,80),s:a.s||'',date:a.date||f.date,tags:Array.isArray(a.tags)?a.tags.slice(0,10):f.tags,note:String(a.note||'').slice(0,400)});return 'Details saved'},
   fDel:(S,a)=>{const n=(S.files||[]).length;S.files=(S.files||[]).filter(x=>x.fid!==a.fid);return S.files.length<n?'File deleted':''},
@@ -1236,6 +1266,10 @@ function renderNote(){const k=cfg.ui.lnote,on=!!(k&&NOTES[k]);$('lNote').classLi
 /* ---------- Today page, family dashboard, badges ---------- */
 const BADGES=[
  ['q1','First quiz','Finish your first practice quiz',S=>[S.quiz.length,1]],
+ ['hz50','汉字 50','Master 50 Chinese characters',S=>[hzMastered(S),50]],
+ ['hz200','汉字 200','Master 200 Chinese characters',S=>[hzMastered(S),200]],
+ ['hz500','汉字 500','Master 500 Chinese characters',S=>[hzMastered(S),500]],
+ ['hz1000','汉字 master','Master all 1000 Chinese characters',S=>[hzMastered(S),1000]],
  ['nr5','Note reader','Read the notes for 5 topics',S=>[(S.read||[]).length,5]],
  ['nr20','Bookworm','Read the notes for 20 topics',S=>[(S.read||[]).length,20]],
  ['m4','Mission complete','Finish all four daily missions in one day',S=>[Object.values(S.log).filter(l=>l.bonus).length,1]],
@@ -1266,6 +1300,7 @@ function nextStep(){const t=dk(),todo=S.hw.filter(h=>!h.done).sort((a,b)=>String
   const od=todo.filter(h=>h.due<t);if(od.length)return ['Finish overdue homework',`${od[0].s}: ${od[0].t}`,'Open homework','data-tab="homework"'];
   const soon=todo.find(h=>h.due<=dk(new Date(Date.now()+864e5)));if(soon)return ['Homework due '+(soon.due===t?'today':'tomorrow'),`${soon.s}: ${soon.t}`,'Open homework','data-tab="homework"'];
   if(!S.quiz.some(r=>r.mode==='daily'&&r.d===t))return ["Today's daily challenge",'5 quick questions picked from your weakest topics. +30 XP bonus.','Start challenge','data-ns="daily"'];
+  {const due=hzDue().length;if(due>=5&&!Object.values(S.hz||{}).some(e=>e[1]===t))return ['汉字 review',due+' Chinese characters are due today. A quick 10-question game keeps them in your memory.','Review now','data-hzgo="review"']}
   const ex=S.exams.filter(x=>x.dt>=t&&x.s).sort((a,b)=>a.dt.localeCompare(b.dt))[0];
   if(ex){const n=Math.round((new Date(ex.dt+'T00:00')-new Date(t+'T00:00'))/864e5);if(n<=10&&!S.quiz.some(r=>r.mode==='mock'&&r.sub===ex.s&&r.d===t))return ['Revise for '+ex.n,`${n===0?'Today':n===1?'Tomorrow':'In '+n+' days'}. A ${ex.s} mock test is the best practice.`,'Start mock test',`data-mocksub="${esc(ex.s)}"`]}
   const m=mastery(),weak=[];for(const s of subs())for(const tp of topicsFor(s,lvFor(s),S.sec))if(m[tp[0]]&&m[tp[0]].p<60)weak.push([m[tp[0]].p,tp]);
@@ -1273,6 +1308,7 @@ function nextStep(){const t=dk(),todo=S.hw.filter(h=>!h.done).sort((a,b)=>String
   if(!d.f)return ['Do a focus session','25 minutes, phone face-down. Earns 15 minutes of game time.','Start focus','data-tab="focus"'];
   if(!d.cn)return ['Speak some 华语','10 minutes of Chinese with family completes a mission.','Open 华文','data-tab="chinese"'];
   if(!d.ls)return ['One thing you learned','Write one thing from a lesson today.','Write it','data-tab="focus"'];
+  if(!Object.values(S.hz||{}).some(e=>e[1]===t)&&hzNew(1).length)return ['Learn 5 new 汉字','Picture cards with sound and stroke order, then a quick game.','Start','data-hzgo="learn"'];
   return ['All done for today!','Great work. Log a win, or practise a topic for extra XP.','Go to Learn','data-tab="learn"']}
 function renderToday(){const d=day(),t=dk(),h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const M=[[d.hw,'Finish one homework task','+30','homework'],[d.f,'Do one focus session','+40','focus'],[d.cn,'Speak Chinese for 10 minutes','+25','chinese'],[d.ls,'Write one thing you learned in class','+10','focus']],done=M.filter(x=>x[0]).length;
@@ -2407,6 +2443,1195 @@ document.addEventListener('input',e=>{if(e.target.id==='fQ'){cfg.ui.fq=e.target.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(FV)closeViewer();else if(FQ)closeFileForm()}});
 }
 
+const HZRAW=`#数字|Numbers|🔢
+一|yī|one|一起|yì qǐ|1️⃣
+二|èr|two|二月|èr yuè|2️⃣
+三|sān|three|三天|sān tiān|3️⃣
+四|sì|four|四季|sì jì|4️⃣
+五|wǔ|five|五月|wǔ yuè|5️⃣
+六|liù|six|六年|liù nián|6️⃣
+七|qī|seven|七天|qī tiān|7️⃣
+八|bā|eight|八点|bā diǎn|8️⃣
+九|jiǔ|nine|九月|jiǔ yuè|9️⃣
+十|shí|ten|十分|shí fēn|🔟
+百|bǎi|hundred|百年|bǎi nián|💯
+千|qiān|thousand|千万|qiān wàn|
+万|wàn|ten thousand|万一|wàn yī|
+零|líng|zero|零下|líng xià|0️⃣
+两|liǎng|two (of)|两个|liǎng gè|✌️
+半|bàn|half|一半|yí bàn|🌗
+个|gè|(measure word)|一个|yí gè|☝️
+多|duō|many|多少|duō shao|
+少|shǎo|few|很少|hěn shǎo|
+几|jǐ|how many|几个|jǐ gè|❓
+第|dì|(order) -th|第一|dì yī|🥇
+数|shù|number|数学|shù xué|🔢
+次|cì|time(s)|一次|yí cì|
+只|zhī|(measure for animals)|一只|yì zhī|🐤
+双|shuāng|pair|一双|yì shuāng|🧦
+对|duì|correct; pair|对了|duì le|✅
+些|xiē|some|一些|yì xiē|
+每|měi|every|每天|měi tiān|
+号|hào|number; date|号码|hào mǎ|#️⃣
+块|kuài|piece; dollar|一块|yí kuài|🧊
+元|yuán|dollar|元旦|yuán dàn|💵
+角|jiǎo|corner; horn|角落|jiǎo luò|📐
+分|fēn|minute; point|分钟|fēn zhōng|⏱️
+点|diǎn|dot; o'clock|一点|yì diǎn|🕐
+全|quán|whole|全部|quán bù|
+共|gòng|together; total|一共|yí gòng|
+各|gè|each|各位|gè wèi|
+倍|bèi|times (×)|一倍|yí bèi|✖️
+加|jiā|add|加法|jiā fǎ|➕
+减|jiǎn|subtract|减法|jiǎn fǎ|➖
+#家人|Family and people|👨‍👩‍👧‍👦
+人|rén|person|大人|dà rén|🧑
+家|jiā|home; family|家人|jiā rén|🏠
+爸|bà|dad|爸爸|bà ba|👨
+妈|mā|mum|妈妈|mā ma|👩
+爷|yé|grandpa|爷爷|yé ye|👴
+奶|nǎi|grandma; milk|奶奶|nǎi nai|👵
+哥|gē|elder brother|哥哥|gē ge|👦
+姐|jiě|elder sister|姐姐|jiě jie|👧
+弟|dì|younger brother|弟弟|dì di|🧒
+妹|mèi|younger sister|妹妹|mèi mei|👧
+儿|ér|son; child|儿子|ér zi|👶
+女|nǚ|female; daughter|女儿|nǚ ér|👧
+子|zǐ|child; son|孩子|hái zi|🧒
+孩|hái|child|小孩|xiǎo hái|🧒
+男|nán|male|男生|nán shēng|👦
+父|fù|father|父亲|fù qīn|👨
+母|mǔ|mother|母亲|mǔ qīn|👩
+亲|qīn|relative; dear|亲人|qīn rén|🤗
+友|yǒu|friend|友好|yǒu hǎo|🤝
+朋|péng|friend|朋友|péng you|👫
+我|wǒ|I; me|我们|wǒ men|🙋
+你|nǐ|you|你好|nǐ hǎo|👉
+他|tā|he; him|他们|tā men|👦
+她|tā|she; her|她们|tā men|👧
+它|tā|it|它们|tā men|🐾
+们|men|(plural)|我们|wǒ men|👥
+自|zì|self|自己|zì jǐ|🪞
+己|jǐ|oneself|自己|zì jǐ|🪞
+大|dà|big|大家|dà jiā|🐘
+小|xiǎo|small|小鸟|xiǎo niǎo|🐭
+老|lǎo|old|老人|lǎo rén|👴
+生|shēng|be born; life|生日|shēng rì|🎂
+叔|shū|uncle|叔叔|shū shu|🧔
+姨|yí|aunt|阿姨|ā yí|👩
+阿|ā|(name prefix)|阿姨|ā yí|
+宝|bǎo|treasure; baby|宝宝|bǎo bao|👶
+先|xiān|first|先生|xiān sheng|🎩
+夫|fū|husband; man|丈夫|zhàng fu|🤵
+王|wáng|king|国王|guó wáng|👑
+名|míng|name|名字|míng zi|📛
+#身体|My body|🧍
+身|shēn|body|身体|shēn tǐ|🧍
+体|tǐ|body|体育|tǐ yù|🤸
+头|tóu|head|头发|tóu fa|🗣️
+发|fā|send; (fà) hair|发现|fā xiàn|💇
+脸|liǎn|face|笑脸|xiào liǎn|😊
+面|miàn|face; surface; noodles|面条|miàn tiáo|🍜
+目|mù|eye|目光|mù guāng|👁️
+眼|yǎn|eye|眼睛|yǎn jing|👀
+睛|jīng|eyeball|眼睛|yǎn jing|👀
+耳|ěr|ear|耳朵|ěr duo|👂
+朵|duǒ|(measure for flowers)|花朵|huā duǒ|🌸
+鼻|bí|nose|鼻子|bí zi|👃
+口|kǒu|mouth|门口|mén kǒu|👄
+嘴|zuǐ|mouth|嘴巴|zuǐ ba|👄
+巴|bā|(word ending)|尾巴|wěi ba|
+牙|yá|tooth|牙齿|yá chǐ|🦷
+舌|shé|tongue|舌头|shé tou|👅
+手|shǒu|hand|手指|shǒu zhǐ|✋
+指|zhǐ|finger; point|手指|shǒu zhǐ|👆
+足|zú|foot|足球|zú qiú|⚽
+脚|jiǎo|foot|脚步|jiǎo bù|🦶
+腿|tuǐ|leg|大腿|dà tuǐ|🦵
+心|xīn|heart|开心|kāi xīn|❤️
+肚|dù|belly|肚子|dù zi|
+背|bèi|back|后背|hòu bèi|
+肩|jiān|shoulder|肩膀|jiān bǎng|
+皮|pí|skin|皮肤|pí fū|
+血|xuè|blood|血液|xuè yè|🩸
+毛|máo|hair; fur|毛巾|máo jīn|🧶
+力|lì|strength|力气|lì qi|💪
+病|bìng|illness|生病|shēng bìng|🤒
+痛|tòng|pain|头痛|tóu tòng|🤕
+医|yī|doctor; heal|医生|yī shēng|🩺
+药|yào|medicine|吃药|chī yào|💊
+健|jiàn|healthy|健康|jiàn kāng|🏃
+康|kāng|healthy|健康|jiàn kāng|
+声|shēng|sound; voice|声音|shēng yīn|🔊
+音|yīn|sound|音乐|yīn yuè|🎵
+看|kàn|look; see|看书|kàn shū|👀
+听|tīng|listen|听话|tīng huà|👂
+#自然|Nature|🌏
+天|tiān|sky; day|天空|tiān kōng|🌤️
+地|dì|ground; earth|地球|dì qiú|🌍
+日|rì|sun; day|日出|rì chū|🌅
+月|yuè|moon; month|月亮|yuè liang|🌙
+星|xīng|star|星星|xīng xing|⭐
+云|yún|cloud|白云|bái yún|☁️
+风|fēng|wind|大风|dà fēng|💨
+雨|yǔ|rain|下雨|xià yǔ|🌧️
+雪|xuě|snow|雪人|xuě rén|⛄
+雷|léi|thunder|打雷|dǎ léi|⚡
+电|diàn|electricity|电话|diàn huà|🔌
+山|shān|mountain|高山|gāo shān|⛰️
+水|shuǐ|water|喝水|hē shuǐ|💧
+火|huǒ|fire|火车|huǒ chē|🔥
+土|tǔ|soil; earth|土地|tǔ dì|🟫
+石|shí|stone|石头|shí tou|🪨
+木|mù|wood; tree|木头|mù tou|🪵
+林|lín|woods|树林|shù lín|🌳
+森|sēn|forest|森林|sēn lín|🌲
+树|shù|tree|大树|dà shù|🌳
+花|huā|flower|花园|huā yuán|🌺
+草|cǎo|grass|小草|xiǎo cǎo|🌱
+叶|yè|leaf|叶子|yè zi|🍃
+江|jiāng|river|长江|cháng jiāng|🏞️
+河|hé|river|河水|hé shuǐ|🏞️
+湖|hú|lake|湖边|hú biān|🏞️
+海|hǎi|sea|大海|dà hǎi|🌊
+洋|yáng|ocean|海洋|hǎi yáng|🌊
+岛|dǎo|island|小岛|xiǎo dǎo|🏝️
+沙|shā|sand|沙子|shā zi|🏖️
+光|guāng|light|阳光|yáng guāng|✨
+阳|yáng|sun|太阳|tài yáng|☀️
+空|kōng|sky; empty|天空|tiān kōng|🌌
+气|qì|air; gas|天气|tiān qì|🌬️
+冰|bīng|ice|冰水|bīng shuǐ|🧊
+冷|lěng|cold|很冷|hěn lěng|🥶
+热|rè|hot|热水|rè shuǐ|🥵
+晴|qíng|sunny|晴天|qíng tiān|🌞
+虹|hóng|rainbow|彩虹|cǎi hóng|🌈
+田|tián|field|田地|tián dì|🌾
+#动物|Animals|🐼
+动|dòng|move|动物|dòng wù|🏃
+物|wù|thing|礼物|lǐ wù|🎁
+牛|niú|cow|牛奶|niú nǎi|🐄
+羊|yáng|sheep; goat|小羊|xiǎo yáng|🐑
+马|mǎ|horse|马路|mǎ lù|🐎
+鸡|jī|chicken|小鸡|xiǎo jī|🐔
+鸭|yā|duck|鸭子|yā zi|🦆
+鹅|é|goose|白鹅|bái é|🪿
+猪|zhū|pig|小猪|xiǎo zhū|🐷
+狗|gǒu|dog|小狗|xiǎo gǒu|🐕
+猫|māo|cat|小猫|xiǎo māo|🐈
+鱼|yú|fish|金鱼|jīn yú|🐟
+鸟|niǎo|bird|小鸟|xiǎo niǎo|🐦
+虫|chóng|insect; worm|虫子|chóng zi|🐛
+兔|tù|rabbit|兔子|tù zi|🐇
+虎|hǔ|tiger|老虎|lǎo hǔ|🐯
+狮|shī|lion|狮子|shī zi|🦁
+象|xiàng|elephant|大象|dà xiàng|🐘
+熊|xióng|bear|熊猫|xióng māo|🐼
+猴|hóu|monkey|猴子|hóu zi|🐒
+蛇|shé|snake|小蛇|xiǎo shé|🐍
+龙|lóng|dragon|龙舟|lóng zhōu|🐉
+鼠|shǔ|mouse; rat|老鼠|lǎo shǔ|🐭
+蛙|wā|frog|青蛙|qīng wā|🐸
+蝶|dié|butterfly|蝴蝶|hú dié|🦋
+蜂|fēng|bee|蜜蜂|mì fēng|🐝
+蚁|yǐ|ant|蚂蚁|mǎ yǐ|🐜
+鹿|lù|deer|小鹿|xiǎo lù|🦌
+狼|láng|wolf|灰狼|huī láng|🐺
+龟|guī|tortoise|乌龟|wū guī|🐢
+羽|yǔ|feather|羽毛|yǔ máo|🪶
+尾|wěi|tail|尾巴|wěi ba|🐒
+飞|fēi|fly|飞机|fēi jī|🕊️
+跑|pǎo|run|跑步|pǎo bù|🏃
+跳|tiào|jump|跳绳|tiào shéng|🦘
+游|yóu|swim; travel|游泳|yóu yǒng|🏊
+叫|jiào|call; cry out|叫声|jiào shēng|📢
+蛋|dàn|egg|鸡蛋|jī dàn|🥚
+窝|wō|nest|鸟窝|niǎo wō|🪺
+养|yǎng|raise; keep (pets)|养鱼|yǎng yú|🐠
+#食物|Food|🍚
+食|shí|food; eat|食物|shí wù|🍱
+饭|fàn|cooked rice; meal|米饭|mǐ fàn|🍚
+米|mǐ|rice|大米|dà mǐ|🌾
+菜|cài|vegetable; dish|青菜|qīng cài|🥬
+肉|ròu|meat|牛肉|niú ròu|🥩
+汤|tāng|soup|鸡汤|jī tāng|🍲
+茶|chá|tea|喝茶|hē chá|🍵
+果|guǒ|fruit|水果|shuǐ guǒ|🍇
+苹|píng|apple|苹果|píng guǒ|🍎
+瓜|guā|melon|西瓜|xī guā|🍉
+香|xiāng|fragrant|香蕉|xiāng jiāo|🌸
+蕉|jiāo|banana|香蕉|xiāng jiāo|🍌
+桃|táo|peach|桃子|táo zi|🍑
+梨|lí|pear|雪梨|xuě lí|🍐
+橙|chéng|orange|橙子|chéng zi|🍊
+糖|táng|sugar; sweet|糖果|táng guǒ|🍬
+盐|yán|salt|食盐|shí yán|🧂
+油|yóu|oil|油条|yóu tiáo|🫗
+包|bāo|bun; bag; wrap|面包|miàn bāo|🍞
+饼|bǐng|biscuit; pancake|饼干|bǐng gān|🍪
+糕|gāo|cake|蛋糕|dàn gāo|🍰
+酸|suān|sour|酸奶|suān nǎi|🍋
+甜|tián|sweet|甜点|tián diǎn|🍭
+苦|kǔ|bitter|辛苦|xīn kǔ|😖
+辣|là|spicy|辣椒|là jiāo|🌶️
+咸|xián|salty|咸鱼|xián yú|🧂
+味|wèi|taste|美味|měi wèi|😋
+饿|è|hungry|饥饿|jī è|😫
+饱|bǎo|full (after eating)|吃饱|chī bǎo|😌
+渴|kě|thirsty|口渴|kǒu kě|🥤
+碗|wǎn|bowl|饭碗|fàn wǎn|🥣
+杯|bēi|cup|杯子|bēi zi|🥛
+盘|pán|plate|盘子|pán zi|🍽️
+筷|kuài|chopsticks|筷子|kuài zi|🥢
+刀|dāo|knife|小刀|xiǎo dāo|🔪
+叉|chā|fork|叉子|chā zi|🍴
+煮|zhǔ|boil; cook|煮饭|zhǔ fàn|🍲
+炒|chǎo|stir-fry|炒饭|chǎo fàn|🍳
+豆|dòu|bean|豆腐|dòu fu|🫘
+粥|zhōu|porridge|白粥|bái zhōu|🥣
+#颜色形状|Colours, shapes and opposites|🎨
+颜|yán|colour; face|颜色|yán sè|🎨
+色|sè|colour|红色|hóng sè|🌈
+红|hóng|red|红色|hóng sè|🟥
+黄|huáng|yellow|黄色|huáng sè|🟨
+蓝|lán|blue|蓝色|lán sè|🟦
+绿|lǜ|green|绿色|lǜ sè|🟩
+白|bái|white|白色|bái sè|⬜
+黑|hēi|black|黑色|hēi sè|⬛
+紫|zǐ|purple|紫色|zǐ sè|🟪
+灰|huī|grey; ash|灰色|huī sè|🩶
+粉|fěn|pink; powder|粉色|fěn sè|🩷
+金|jīn|gold|金色|jīn sè|🥇
+青|qīng|green-blue|青色|qīng sè|🍏
+彩|cǎi|colourful|彩色|cǎi sè|🌈
+方|fāng|square; direction|方形|fāng xíng|⬛
+圆|yuán|round|圆形|yuán xíng|⚪
+形|xíng|shape|形状|xíng zhuàng|🔷
+状|zhuàng|form; shape|形状|xíng zhuàng|🔶
+线|xiàn|line; thread|直线|zhí xiàn|📏
+直|zhí|straight|一直|yì zhí|⬆️
+长|cháng|long|长短|cháng duǎn|📏
+短|duǎn|short|长短|cháng duǎn|📍
+高|gāo|tall; high|高大|gāo dà|🦒
+低|dī|low|高低|gāo dī|⬇️
+矮|ǎi|short (height)|矮小|ǎi xiǎo|🐿️
+胖|pàng|fat|胖子|pàng zi|🐼
+瘦|shòu|thin|瘦小|shòu xiǎo|🦩
+美|měi|beautiful|美丽|měi lì|🌹
+丽|lì|beautiful|美丽|měi lì|🦚
+新|xīn|new|新年|xīn nián|🆕
+旧|jiù|old (things)|新旧|xīn jiù|📻
+好|hǎo|good|好人|hǎo rén|👍
+坏|huài|bad; broken|坏人|huài rén|👎
+快|kuài|fast|快乐|kuài lè|🐇
+慢|màn|slow|慢走|màn zǒu|🐢
+轻|qīng|light (weight)|轻松|qīng sōng|🪶
+重|zhòng|heavy; important|重要|zhòng yào|🏋️
+软|ruǎn|soft|柔软|róu ruǎn|🧸
+硬|yìng|hard|硬币|yìng bì|🪙
+干|gān|dry|干净|gān jìng|🏜️
+#家里|At home|🏠
+房|fáng|house; room|房子|fáng zi|🏠
+屋|wū|house; room|屋子|wū zi|🛖
+门|mén|door|大门|dà mén|🚪
+窗|chuāng|window|窗户|chuāng hu|🪟
+户|hù|household; door|窗户|chuāng hu|🏘️
+床|chuáng|bed|起床|qǐ chuáng|🛏️
+桌|zhuō|table|桌子|zhuō zi|🪵
+椅|yǐ|chair|椅子|yǐ zi|🪑
+灯|dēng|lamp; light|电灯|diàn dēng|💡
+墙|qiáng|wall|墙壁|qiáng bì|🧱
+楼|lóu|building; floor|楼上|lóu shàng|🏢
+梯|tī|ladder; stairs|楼梯|lóu tī|🪜
+厅|tīng|hall|客厅|kè tīng|🛋️
+客|kè|guest|客人|kè rén|🙋
+厨|chú|kitchen|厨房|chú fáng|🍳
+室|shì|room|教室|jiào shì|🏫
+浴|yù|bath|浴室|yù shì|🛁
+洗|xǐ|wash|洗手|xǐ shǒu|🧼
+澡|zǎo|bath|洗澡|xǐ zǎo|🚿
+衣|yī|clothes|衣服|yī fu|👕
+服|fú|clothes; serve|衣服|yī fu|👔
+裤|kù|trousers|裤子|kù zi|👖
+裙|qún|skirt|裙子|qún zi|👗
+鞋|xié|shoes|鞋子|xié zi|👟
+帽|mào|hat|帽子|mào zi|🧢
+袜|wà|socks|袜子|wà zi|🧦
+被|bèi|quilt; (passive)|被子|bèi zi|🛌
+布|bù|cloth|布料|bù liào|🧵
+镜|jìng|mirror|镜子|jìng zi|🪞
+钟|zhōng|clock|时钟|shí zhōng|⏰
+表|biǎo|watch; show|手表|shǒu biǎo|⌚
+箱|xiāng|box; case|箱子|xiāng zi|🧳
+盒|hé|box|盒子|hé zi|📦
+伞|sǎn|umbrella|雨伞|yǔ sǎn|☂️
+扇|shàn|fan|扇子|shàn zi|🪭
+钥|yào|key|钥匙|yào shi|🔑
+锁|suǒ|lock|门锁|mén suǒ|🔒
+扫|sǎo|sweep|扫地|sǎo dì|🧹
+擦|cā|wipe|擦干|cā gān|🧽
+住|zhù|live (in)|住在|zhù zài|🏡
+#学校|School|🏫
+学|xué|learn|学生|xué sheng|🧑‍🎓
+校|xiào|school|学校|xué xiào|🏫
+师|shī|teacher|老师|lǎo shī|👩‍🏫
+同|tóng|same; together|同学|tóng xué|👫
+班|bān|class|班级|bān jí|👨‍👩‍👧‍👦
+级|jí|level; grade|年级|nián jí|📶
+课|kè|lesson|上课|shàng kè|📚
+书|shū|book|读书|dú shū|📖
+本|běn|notebook; root|本子|běn zi|📓
+笔|bǐ|pen|毛笔|máo bǐ|🖊️
+纸|zhǐ|paper|白纸|bái zhǐ|📄
+字|zì|character; word|写字|xiě zì|✍️
+文|wén|writing; language|中文|zhōng wén|🀄
+写|xiě|write|写字|xiě zì|✍️
+读|dú|read|读书|dú shū|📖
+画|huà|draw; picture|画画|huà huà|🎨
+教|jiāo|teach|教书|jiāo shū|👩‍🏫
+问|wèn|ask|问题|wèn tí|❓
+题|tí|question; topic|题目|tí mù|📝
+答|dá|answer|回答|huí dá|💬
+考|kǎo|test; exam|考试|kǎo shì|📝
+试|shì|try; test|考试|kǎo shì|🧪
+习|xí|practise|学习|xué xí|📘
+练|liàn|practise; train|练习|liàn xí|🏋️
+作|zuò|do; make|作业|zuò yè|📒
+业|yè|work; trade|作业|zuò yè|📒
+知|zhī|know|知道|zhī dao|💡
+识|shí|know; recognise|认识|rèn shi|🤝
+认|rèn|recognise|认真|rèn zhēn|🧐
+真|zhēn|real; true|真的|zhēn de|✔️
+尺|chǐ|ruler|尺子|chǐ zi|📏
+板|bǎn|board|黑板|hēi bǎn|🧑‍🏫
+语|yǔ|language|语文|yǔ wén|🗣️
+言|yán|speech|语言|yǔ yán|💬
+词|cí|word|词语|cí yǔ|🔤
+句|jù|sentence|句子|jù zi|✏️
+话|huà|speech; words|说话|shuō huà|💬
+故|gù|old; reason|故事|gù shi|📚
+事|shì|thing; matter|事情|shì qing|📌
+拼|pīn|piece together; spell|拼音|pīn yīn|🔤
+#动作一|Actions 1|🏃
+说|shuō|speak; say|说话|shuō huà|🗣️
+吃|chī|eat|吃饭|chī fàn|🍚
+喝|hē|drink|喝水|hē shuǐ|🥤
+睡|shuì|sleep|睡觉|shuì jiào|😴
+觉|jué|feel; (jiào) sleep|觉得|jué de|💭
+走|zǒu|walk|走路|zǒu lù|🚶
+来|lái|come|回来|huí lai|👋
+去|qù|go|出去|chū qu|🚶
+回|huí|return|回家|huí jiā|🏠
+出|chū|go out|出门|chū mén|🚪
+进|jìn|enter|进来|jìn lai|🚪
+上|shàng|up; on|上面|shàng mian|⬆️
+下|xià|down; under|下面|xià mian|⬇️
+坐|zuò|sit|坐下|zuò xià|🪑
+站|zhàn|stand; station|车站|chē zhàn|🧍
+立|lì|stand|站立|zhàn lì|🧍
+开|kāi|open; drive|开门|kāi mén|🔓
+关|guān|close; shut|关门|guān mén|🔒
+拿|ná|take; hold|拿走|ná zǒu|🫴
+放|fàng|put; let go|放下|fàng xià|📥
+给|gěi|give|送给|sòng gěi|🎁
+送|sòng|give; send|送礼|sòng lǐ|🎁
+买|mǎi|buy|买卖|mǎi mài|🛒
+卖|mài|sell|卖菜|mài cài|🏷️
+找|zhǎo|look for|寻找|xún zhǎo|🔍
+拍|pāi|clap; pat|拍手|pāi shǒu|👏
+打|dǎ|hit; play (ball)|打球|dǎ qiú|🏸
+推|tuī|push|推门|tuī mén|🫸
+拉|lā|pull|拉手|lā shǒu|🫷
+抱|bào|hug; hold|拥抱|yōng bào|🤗
+穿|chuān|wear; put on|穿衣|chuān yī|👕
+戴|dài|wear (hat, glasses)|穿戴|chuān dài|🧢
+唱|chàng|sing|唱歌|chàng gē|🎤
+歌|gē|song|儿歌|ér gē|🎶
+舞|wǔ|dance|跳舞|tiào wǔ|💃
+玩|wán|play|玩具|wán jù|🧸
+笑|xiào|laugh; smile|笑话|xiào hua|😂
+哭|kū|cry|哭声|kū shēng|😭
+等|děng|wait|等待|děng dài|⏳
+帮|bāng|help|帮助|bāng zhù|🤝
+#时间|Time|⏰
+时|shí|time; hour|时间|shí jiān|⏰
+间|jiān|between; room|中间|zhōng jiān|↔️
+年|nián|year|今年|jīn nián|📅
+今|jīn|now; today|今天|jīn tiān|📆
+明|míng|bright; next|明天|míng tiān|🌅
+昨|zuó|yesterday|昨天|zuó tiān|⏪
+早|zǎo|early; morning|早上|zǎo shang|🌄
+晚|wǎn|evening; late|晚上|wǎn shang|🌃
+午|wǔ|noon|中午|zhōng wǔ|🕛
+夜|yè|night|夜晚|yè wǎn|🌙
+春|chūn|spring|春天|chūn tiān|🌸
+夏|xià|summer|夏天|xià tiān|☀️
+秋|qiū|autumn|秋天|qiū tiān|🍂
+冬|dōng|winter|冬天|dōng tiān|❄️
+季|jì|season|四季|sì jì|🗓️
+节|jié|festival; section|节日|jié rì|🎉
+周|zhōu|week|周末|zhōu mò|📅
+末|mò|end|周末|zhōu mò|🔚
+期|qī|period|星期|xīng qī|🗓️
+刻|kè|quarter hour; carve|一刻|yí kè|🕒
+秒|miǎo|second|秒钟|miǎo zhōng|⏱️
+前|qián|before; front|以前|yǐ qián|⏮️
+后|hòu|after; behind|以后|yǐ hòu|⏭️
+以|yǐ|with; by|以前|yǐ qián|
+现|xiàn|now; appear|现在|xiàn zài|⏺️
+在|zài|at; in|现在|xiàn zài|📍
+正|zhèng|just now; straight|正在|zhèng zài|▶️
+刚|gāng|just now|刚才|gāng cái|⏱️
+才|cái|only then; talent|刚才|gāng cái|
+已|yǐ|already|已经|yǐ jīng|✅
+经|jīng|pass through|已经|yǐ jīng|
+过|guò|pass; cross|过年|guò nián|🧧
+久|jiǔ|long (time)|很久|hěn jiǔ|⌛
+常|cháng|often|常常|cháng cháng|🔁
+始|shǐ|begin|开始|kāi shǐ|▶️
+完|wán|finish|完成|wán chéng|✅
+成|chéng|become; succeed|成功|chéng gōng|🏆
+未|wèi|not yet|未来|wèi lái|🔮
+永|yǒng|forever|永远|yǒng yuǎn|♾️
+远|yuǎn|far|远方|yuǎn fāng|🔭
+#地方|Places and directions|🧭
+国|guó|country|中国|zhōng guó|🗺️
+中|zhōng|middle; China|中间|zhōng jiān|🎯
+城|chéng|city; wall|城市|chéng shì|🏙️
+市|shì|city; market|超市|chāo shì|🛒
+村|cūn|village|村子|cūn zi|🏘️
+街|jiē|street|大街|dà jiē|🛣️
+路|lù|road|马路|mǎ lù|🛣️
+店|diàn|shop|商店|shāng diàn|🏪
+商|shāng|trade; business|商场|shāng chǎng|🛍️
+场|chǎng|ground; field|操场|cāo chǎng|🏟️
+园|yuán|garden; park|公园|gōng yuán|🏞️
+公|gōng|public|公园|gōng yuán|🏛️
+院|yuàn|courtyard; institution|医院|yī yuàn|🏥
+馆|guǎn|hall; restaurant|饭馆|fàn guǎn|🏛️
+图|tú|picture; map|地图|dì tú|🗺️
+桥|qiáo|bridge|大桥|dà qiáo|🌉
+港|gǎng|harbour|港口|gǎng kǒu|⚓
+京|jīng|capital|北京|běi jīng|🏯
+北|běi|north|北方|běi fāng|⬆️
+南|nán|south|南方|nán fāng|⬇️
+东|dōng|east|东方|dōng fāng|➡️
+西|xī|west|西方|xī fāng|⬅️
+左|zuǒ|left|左手|zuǒ shǒu|⬅️
+右|yòu|right|右手|yòu shǒu|➡️
+里|lǐ|inside|里面|lǐ mian|📥
+外|wài|outside|外面|wài mian|📤
+内|nèi|inside; inner|内心|nèi xīn|💗
+边|biān|side; edge|旁边|páng biān|↔️
+旁|páng|beside|旁边|páng biān|👫
+近|jìn|near|附近|fù jìn|📍
+处|chù|place|到处|dào chù|📍
+到|dào|arrive; to|到达|dào dá|🏁
+世|shì|world; life|世界|shì jiè|🌏
+界|jiè|boundary|世界|shì jiè|🌐
+洲|zhōu|continent|亚洲|yà zhōu|🌏
+亚|yà|Asia|亚洲|yà zhōu|🌏
+坡|pō|slope|山坡|shān pō|⛰️
+民|mín|people|人民|rén mín|👥
+乡|xiāng|countryside; hometown|家乡|jiā xiāng|🏡
+位|wèi|place; seat|座位|zuò wèi|💺
+#交通物品|Transport and things|🚗
+车|chē|vehicle; car|汽车|qì chē|🚗
+汽|qì|steam; gas|汽水|qì shuǐ|🥤
+船|chuán|boat; ship|小船|xiǎo chuán|⛵
+机|jī|machine|飞机|fēi jī|✈️
+交|jiāo|hand over; cross|交通|jiāo tōng|🚦
+通|tōng|go through|通过|tōng guò|🚇
+轮|lún|wheel|车轮|chē lún|🛞
+骑|qí|ride|骑车|qí chē|🚲
+停|tíng|stop|停车|tíng chē|🅿️
+票|piào|ticket|车票|chē piào|🎫
+铁|tiě|iron|地铁|dì tiě|🚇
+士|shì|scholar; person|巴士|bā shì|🚌
+司|sī|manage|司机|sī jī|🧑‍✈️
+速|sù|speed|快速|kuài sù|🏎️
+度|dù|degree|速度|sù dù|🌡️
+行|xíng|go; walk; OK|行走|xíng zǒu|🚶
+旅|lǚ|travel|旅行|lǚ xíng|🧳
+带|dài|bring; belt|带来|dài lái|🎒
+球|qiú|ball|足球|zú qiú|⚽
+具|jù|tool|玩具|wán jù|🧸
+器|qì|device|机器|jī qì|🤖
+脑|nǎo|brain|电脑|diàn nǎo|💻
+视|shì|look; view|电视|diàn shì|📺
+网|wǎng|net; web|上网|shàng wǎng|🌐
+信|xìn|letter; trust|写信|xiě xìn|✉️
+邮|yóu|post; mail|邮票|yóu piào|📮
+礼|lǐ|gift; courtesy|礼物|lǐ wù|🎁
+钱|qián|money|金钱|jīn qián|💰
+价|jià|price|价钱|jià qian|🏷️
+贵|guì|expensive|很贵|hěn guì|💎
+便|biàn|convenient|方便|fāng biàn|👍
+宜|yí|suitable|便宜|pián yi|🏷️
+卡|kǎ|card|卡片|kǎ piàn|💳
+片|piàn|slice; piece|照片|zhào piàn|🖼️
+照|zhào|shine; photo|拍照|pāi zhào|📷
+相|xiàng|photo; look (xiāng: each other)|照相|zhào xiàng|📸
+绳|shéng|rope|跳绳|tiào shéng|🪢
+棒|bàng|stick; great|棒球|bàng qiú|⚾
+瓶|píng|bottle|水瓶|shuǐ píng|🍼
+袋|dài|bag; pocket|口袋|kǒu dai|👝
+#感情|Feelings|💗
+感|gǎn|feel|感谢|gǎn xiè|🙏
+情|qíng|feeling|心情|xīn qíng|😊
+爱|ài|love|爱心|ài xīn|❤️
+喜|xǐ|like; happy|喜欢|xǐ huan|😍
+欢|huān|joyful|欢乐|huān lè|🥳
+乐|lè|happy; (yuè) music|快乐|kuài lè|🎉
+兴|xìng|mood; interest|高兴|gāo xìng|😄
+怕|pà|fear|害怕|hài pà|😨
+害|hài|harm|害怕|hài pà|😱
+怒|nù|anger|发怒|fā nù|😠
+伤|shāng|hurt|伤心|shāng xīn|💔
+难|nán|difficult; sad|难过|nán guò|😢
+累|lèi|tired|很累|hěn lèi|😩
+急|jí|anxious; urgent|着急|zháo jí|😰
+忙|máng|busy|帮忙|bāng máng|🏃
+闲|xián|idle; free|空闲|kòng xián|🛋️
+安|ān|safe; calm|平安|píng ān|🕊️
+平|píng|flat; peaceful|平安|píng ān|☮️
+静|jìng|quiet|安静|ān jìng|🤫
+吵|chǎo|noisy|吵闹|chǎo nào|📢
+闹|nào|noisy; lively|热闹|rè nao|🥳
+怪|guài|strange|奇怪|qí guài|🤔
+奇|qí|strange; wonder|好奇|hào qí|🧐
+想|xiǎng|think; miss|想念|xiǎng niàn|💭
+念|niàn|miss; read aloud|想念|xiǎng niàn|💭
+望|wàng|look; hope|希望|xī wàng|🌟
+希|xī|hope|希望|xī wàng|🌟
+梦|mèng|dream|做梦|zuò mèng|💤
+满|mǎn|full|满意|mǎn yì|😌
+意|yì|meaning; wish|意思|yì si|💡
+思|sī|think|思考|sī kǎo|🤔
+愿|yuàn|wish; willing|愿望|yuàn wàng|🌠
+勇|yǒng|brave|勇敢|yǒng gǎn|🦸
+敢|gǎn|dare|勇敢|yǒng gǎn|🦁
+怎|zěn|how|怎么|zěn me|❓
+么|me|(word ending)|什么|shén me|❓
+谢|xiè|thank|谢谢|xiè xie|🙏
+请|qǐng|please; invite|请问|qǐng wèn|🙏
+起|qǐ|rise; get up|起来|qǐ lai|🌅
+羞|xiū|shy|害羞|hài xiū|😳
+#常用字一|Little words 1|🧩
+的|de|(of; 's)|我的|wǒ de|
+了|le|(done; changed)|好了|hǎo le|✅
+是|shì|is; yes|是的|shì de|✔️
+不|bù|not; no|不是|bú shì|🚫
+有|yǒu|have; there is|没有|méi yǒu|🙌
+没|méi|not have; not|没有|méi yǒu|🙅
+和|hé|and; with|和平|hé píng|🤝
+也|yě|also|也是|yě shì|➕
+都|dōu|all; both|都是|dōu shì|👥
+还|hái|still; also|还有|hái yǒu|🔁
+就|jiù|then; right away|就是|jiù shì|👉
+很|hěn|very|很好|hěn hǎo|👍
+太|tài|too; very|太好|tài hǎo|🤩
+最|zuì|most|最好|zuì hǎo|🏅
+更|gèng|even more|更好|gèng hǎo|📈
+又|yòu|again|又来|yòu lái|🔁
+再|zài|again; then|再见|zài jiàn|👋
+见|jiàn|see; meet|看见|kàn jiàn|👀
+这|zhè|this|这里|zhè lǐ|👇
+那|nà|that|那里|nà lǐ|👉
+哪|nǎ|which; where|哪里|nǎ lǐ|❓
+谁|shéi|who|是谁|shì shéi|🕵️
+什|shén|what|什么|shén me|❓
+为|wèi|for; because of|因为|yīn wèi|➡️
+因|yīn|because|因为|yīn wèi|💡
+所|suǒ|so; place|所以|suǒ yǐ|➡️
+但|dàn|but|但是|dàn shì|↩️
+如|rú|if; like|如果|rú guǒ|🤔
+虽|suī|although|虽然|suī rán|↩️
+然|rán|so; like that|当然|dāng rán|👌
+当|dāng|when; act as|当然|dāng rán|👌
+把|bǎ|hold; (object marker)|把手|bǎ shǒu|✊
+让|ràng|let; allow|让开|ràng kāi|↔️
+从|cóng|from|从前|cóng qián|⏪
+向|xiàng|towards|方向|fāng xiàng|🧭
+往|wǎng|towards|往前|wǎng qián|➡️
+吗|ma|(question word)|好吗|hǎo ma|❓
+呢|ne|(and you?)|你呢|nǐ ne|❔
+吧|ba|(suggestion)|好吧|hǎo ba|👌
+啊|a|(ah!)|好啊|hǎo a|😮
+#常用字二|Little words 2|🧩
+会|huì|can; meeting|学会|xué huì|🎓
+能|néng|able to|能力|néng lì|💪
+可|kě|can; may|可以|kě yǐ|👌
+应|yīng|should|应该|yīng gāi|☝️
+该|gāi|should|应该|yīng gāi|☝️
+必|bì|must|必须|bì xū|❗
+须|xū|must|必须|bì xū|❗
+得|dé|get; obtain|得到|dé dào|🏅
+着|zhe|(-ing)|看着|kàn zhe|👀
+比|bǐ|compare|比赛|bǐ sài|⚖️
+赛|sài|race; match|比赛|bǐ sài|🏁
+跟|gēn|with; follow|跟着|gēn zhe|👣
+样|yàng|kind; appearance|一样|yí yàng|🟰
+其|qí|its; that|其他|qí tā|
+别|bié|other; don't|别人|bié rén|🙅
+另|lìng|another|另外|lìng wài|➕
+并|bìng|and also|并且|bìng qiě|➕
+且|qiě|and; moreover|而且|ér qiě|➕
+而|ér|and; but|而且|ér qiě|↔️
+或|huò|or|或者|huò zhě|🔀
+者|zhě|(person who)|作者|zuò zhě|✍️
+于|yú|at; in|于是|yú shì|
+之|zhī|of|之前|zhī qián|⏮️
+及|jí|reach; and|及时|jí shí|⏰
+由|yóu|from; by|自由|zì yóu|🕊️
+定|dìng|decide; sure|一定|yí dìng|✅
+非|fēi|not; very|非常|fēi cháng|‼️
+实|shí|real; solid|其实|qí shí|💯
+际|jì|border; between|实际|shí jì|
+特|tè|special|特别|tè bié|⭐
+总|zǒng|always; total|总是|zǒng shì|🔁
+原|yuán|original|原来|yuán lái|🌱
+结|jié|tie; result|结果|jié guǒ|🎀
+主|zhǔ|main; host|主人|zhǔ rén|👑
+要|yào|want; need|重要|zhòng yào|❗
+需|xū|need|需要|xū yào|🙋
+系|xì|system; relate|关系|guān xi|🔗
+种|zhǒng|kind; type|种类|zhǒng lèi|🗂️
+类|lèi|kind; class|人类|rén lèi|🗂️
+部|bù|part; section|全部|quán bù|🧩
+#动作二|Actions 2|🛠️
+用|yòng|use|有用|yǒu yòng|🛠️
+做|zuò|do; make|做饭|zuò fàn|🍳
+工|gōng|work|工作|gōng zuò|👷
+记|jì|remember; record|记住|jì zhu|🧠
+忘|wàng|forget|忘记|wàng jì|🤦
+懂|dǒng|understand|懂事|dǒng shì|💡
+变|biàn|change|变化|biàn huà|🔄
+化|huà|change; melt|变化|biàn huà|🦋
+造|zào|make; build|制造|zhì zào|🏭
+制|zhì|make; system|制作|zhì zuò|🔨
+建|jiàn|build|建造|jiàn zào|🏗️
+修|xiū|repair|修理|xiū lǐ|🔧
+理|lǐ|reason; manage|整理|zhěng lǐ|🗂️
+整|zhěng|whole; tidy|整齐|zhěng qí|📐
+齐|qí|neat; even|整齐|zhěng qí|📏
+收|shōu|receive; collect|收到|shōu dào|📥
+拾|shí|pick up|收拾|shōu shi|🧺
+植|zhí|plant|植物|zhí wù|🪴
+浇|jiāo|water (plants)|浇水|jiāo shuǐ|🚿
+挂|guà|hang|挂上|guà shàng|🖼️
+搬|bān|move (house)|搬家|bān jiā|📦
+换|huàn|change; swap|交换|jiāo huàn|🔄
+借|jiè|borrow; lend|借书|jiè shū|📚
+选|xuǎn|choose|选择|xuǎn zé|☑️
+择|zé|choose|选择|xuǎn zé|☑️
+讲|jiǎng|speak; tell|讲话|jiǎng huà|🗣️
+告|gào|tell|告诉|gào su|📢
+诉|sù|tell|告诉|gào su|💬
+喊|hǎn|shout|喊叫|hǎn jiào|📣
+爬|pá|climb; crawl|爬山|pá shān|🧗
+追|zhuī|chase|追赶|zhuī gǎn|🏃
+赶|gǎn|hurry; catch up|赶快|gǎn kuài|⏩
+掉|diào|drop; fall|掉下|diào xià|⬇️
+倒|dǎo|fall over|倒下|dǎo xià|🤸
+摔|shuāi|fall; throw down|摔倒|shuāi dǎo|🤕
+扔|rēng|throw|扔掉|rēng diào|🗑️
+接|jiē|catch; meet|接球|jiē qiú|🧤
+抓|zhuā|grab|抓住|zhuā zhu|✊
+留|liú|stay; keep|留下|liú xià|📌
+离|lí|leave; away from|离开|lí kāi|🚶
+#大自然二|Nature 2|🌿
+温|wēn|warm|温度|wēn dù|🌡️
+暖|nuǎn|warm|温暖|wēn nuǎn|🔥
+凉|liáng|cool|凉快|liáng kuai|🍃
+寒|hán|cold|寒冷|hán lěng|🥶
+霜|shuāng|frost|霜冻|shuāng dòng|❄️
+雾|wù|fog|大雾|dà wù|🌫️
+露|lù|dew|露水|lù shuǐ|💧
+阴|yīn|cloudy; shade|阴天|yīn tiān|🌥️
+根|gēn|root|树根|shù gēn|🌳
+枝|zhī|branch|树枝|shù zhī|🌿
+苗|miáo|sprout; seedling|小苗|xiǎo miáo|🌱
+粒|lì|grain|米粒|mǐ lì|🍚
+竹|zhú|bamboo|竹子|zhú zi|🎋
+松|sōng|pine; loose|松树|sōng shù|🌲
+柳|liǔ|willow|柳树|liǔ shù|🌿
+荷|hé|lotus|荷花|hé huā|🪷
+菊|jú|chrysanthemum|菊花|jú huā|🌼
+兰|lán|orchid|兰花|lán huā|🌸
+梅|méi|plum blossom|梅花|méi huā|🌸
+泥|ní|mud|泥土|ní tǔ|🟫
+尘|chén|dust|灰尘|huī chén|🌫️
+波|bō|wave|波浪|bō làng|🌊
+浪|làng|wave|海浪|hǎi làng|🌊
+流|liú|flow|河流|hé liú|🏞️
+泉|quán|spring (water)|泉水|quán shuǐ|⛲
+溪|xī|stream|小溪|xiǎo xī|🏞️
+池|chí|pond; pool|水池|shuǐ chí|🏊
+滴|dī|drop|水滴|shuǐ dī|💧
+洞|dòng|hole; cave|山洞|shān dòng|🕳️
+峰|fēng|peak|山峰|shān fēng|🏔️
+谷|gǔ|valley; grain|山谷|shān gǔ|🏞️
+野|yě|wild|野外|yě wài|🏕️
+景|jǐng|view; scenery|风景|fēng jǐng|🏞️
+环|huán|ring; surround|环境|huán jìng|🌍
+境|jìng|border; place|环境|huán jìng|🌳
+宇|yǔ|universe|宇宙|yǔ zhòu|🌌
+宙|zhòu|universe|宇宙|yǔ zhòu|🪐
+亮|liàng|bright|月亮|yuè liang|🌕
+暗|àn|dark|黑暗|hēi àn|🌑
+影|yǐng|shadow; film|影子|yǐng zi|👤
+#运动爱好|Sports and hobbies|⚽
+运|yùn|move; transport|运动|yùn dòng|🏃
+篮|lán|basket|篮球|lán qiú|🏀
+排|pái|row; line up|排球|pái qiú|🏐
+泳|yǒng|swim|游泳|yóu yǒng|🏊
+操|cāo|exercise; drill|体操|tǐ cāo|🤸
+队|duì|team; line|球队|qiú duì|👥
+员|yuán|member|队员|duì yuán|🧑‍🤝‍🧑
+胜|shèng|win|胜利|shèng lì|🏆
+利|lì|benefit; sharp|胜利|shèng lì|✌️
+输|shū|lose|输赢|shū yíng|😞
+赢|yíng|win|赢了|yíng le|🥳
+冠|guàn|champion; crown|冠军|guàn jūn|🥇
+军|jūn|army|军人|jūn rén|🪖
+棋|qí|chess|下棋|xià qí|♟️
+琴|qín|(musical instrument)|钢琴|gāng qín|🎹
+钢|gāng|steel|钢琴|gāng qín|🎹
+鼓|gǔ|drum|打鼓|dǎ gǔ|🥁
+戏|xì|play; show|游戏|yóu xì|🎮
+剧|jù|drama|戏剧|xì jù|🎭
+拳|quán|fist; boxing|拳头|quán tou|👊
+踢|tī|kick|踢球|tī qiú|⚽
+投|tóu|throw|投篮|tóu lán|🏀
+钓|diào|fish (with a rod)|钓鱼|diào yú|🎣
+滑|huá|slide; slippery|滑梯|huá tī|🛝
+营|yíng|camp|露营|lù yíng|🏕️
+团|tuán|group; round|团体|tuán tǐ|👥
+集|jí|gather; collect|收集|shōu jí|🗃️
+摄|shè|take (a photo)|摄影|shè yǐng|📸
+趣|qù|interest; fun|兴趣|xìng qù|🤩
+步|bù|step|跑步|pǎo bù|👣
+积|jī|build up|积木|jī mù|🧱
+筝|zhēng|kite|风筝|fēng zheng|🪁
+吹|chuī|blow|吹气|chuī qì|🌬️
+弹|tán|play (piano); bounce|弹琴|tán qín|🎹
+武|wǔ|martial|武术|wǔ shù|🥋
+术|shù|skill; art|美术|měi shù|🎨
+演|yǎn|perform|表演|biǎo yǎn|🎭
+奏|zòu|play (music)|演奏|yǎn zòu|🎻
+观|guān|watch; view|观看|guān kàn|👀
+众|zhòng|crowd|观众|guān zhòng|👥
+#社会|Society and Singapore|🇸🇬
+社|shè|society|社会|shè huì|🏙️
+华|huá|Chinese; splendid|华人|huá rén|🏮
+族|zú|race; clan|民族|mín zú|👨‍👩‍👧
+印|yìn|print; India|印度|yìn dù|🖨️
+英|yīng|hero; English|英文|yīng wén|🔤
+汉|hàn|Han Chinese|汉字|hàn zì|🀄
+政|zhèng|politics; government|政府|zhèng fǔ|🏛️
+府|fǔ|government office|政府|zhèng fǔ|🏛️
+统|tǒng|unite; whole|总统|zǒng tǒng|🏛️
+法|fǎ|law; method|方法|fāng fǎ|⚖️
+律|lǜ|law; rule|法律|fǎ lǜ|⚖️
+警|jǐng|police; warn|警察|jǐng chá|👮
+察|chá|inspect|警察|jǐng chá|👮
+消|xiāo|remove; put out|消防|xiāo fáng|🚒
+防|fáng|defend; prevent|消防|xiāo fáng|🛡️
+兵|bīng|soldier|士兵|shì bīng|🪖
+农|nóng|farming|农民|nóng mín|🧑‍🌾
+厂|chǎng|factory|工厂|gōng chǎng|🏭
+职|zhí|job; duty|职业|zhí yè|💼
+银|yín|silver|银行|yín háng|🏦
+保|bǎo|protect; keep|保护|bǎo hù|🛡️
+护|hù|protect|保护|bǎo hù|🩹
+邻|lín|neighbour|邻居|lín jū|🏘️
+居|jū|live; home|邻居|lín jū|🏡
+区|qū|area; district|地区|dì qū|🗺️
+组|zǔ|group|小组|xiǎo zǔ|👥
+织|zhī|weave|组织|zǔ zhī|🧶
+义|yì|justice; meaning|意义|yì yì|⚖️
+务|wù|affair; duty|服务|fú wù|🛎️
+志|zhì|will; aim|志愿|zhì yuàn|🙋
+献|xiàn|offer; give|贡献|gòng xiàn|🎁
+贡|gòng|tribute|贡献|gòng xiàn|🎁
+貌|mào|appearance|礼貌|lǐ mào|🙇
+尊|zūn|respect|尊重|zūn zhòng|🙇
+敬|jìng|respect|尊敬|zūn jìng|🙏
+守|shǒu|guard; keep|守时|shǒu shí|⏱️
+责|zé|duty; blame|责任|zé rèn|📋
+任|rèn|duty; let|责任|zé rèn|📋
+规|guī|rule|规则|guī zé|📏
+则|zé|rule|规则|guī zé|📜
+#节日文化|Festivals and culture|🏮
+庆|qìng|celebrate|国庆|guó qìng|🎆
+旗|qí|flag|国旗|guó qí|🚩
+笼|lóng|cage; lantern|灯笼|dēng long|🏮
+鞭|biān|whip|鞭炮|biān pào|🧨
+炮|pào|firecracker; cannon|鞭炮|biān pào|🧨
+粽|zòng|rice dumpling|粽子|zòng zi|🍙
+舟|zhōu|boat|龙舟|lóng zhōu|🛶
+饺|jiǎo|dumpling|饺子|jiǎo zi|🥟
+赏|shǎng|admire; reward|欣赏|xīn shǎng|🌕
+欣|xīn|glad|欣赏|xīn shǎng|😊
+福|fú|good fortune|幸福|xìng fú|🧧
+幸|xìng|lucky|幸福|xìng fú|🍀
+祝|zhù|wish; bless|祝福|zhù fú|🎊
+贺|hè|congratulate|祝贺|zhù hè|🎉
+恭|gōng|respectful|恭喜|gōng xǐ|🙏
+拜|bài|pay respects; visit|拜年|bài nián|🧧
+庙|miào|temple|寺庙|sì miào|🛕
+寺|sì|temple|寺庙|sì miào|🛕
+烛|zhú|candle|蜡烛|là zhú|🕯️
+蜡|là|wax|蜡烛|là zhú|🕯️
+历|lì|history; calendar|历史|lì shǐ|📜
+史|shǐ|history|历史|lì shǐ|📜
+古|gǔ|ancient|古代|gǔ dài|🏺
+代|dài|generation; era|古代|gǔ dài|⏳
+传|chuán|pass on|传统|chuán tǒng|🎎
+承|chéng|carry on; bear|传承|chuán chéng|🤲
+诗|shī|poem|古诗|gǔ shī|📜
+唐|táng|Tang (dynasty)|唐朝|táng cháo|🏯
+朝|cháo|dynasty; facing|朝代|cháo dài|🏯
+帝|dì|emperor|皇帝|huáng dì|👑
+皇|huáng|emperor|皇帝|huáng dì|👑
+宫|gōng|palace|皇宫|huáng gōng|🏯
+墨|mò|ink|墨水|mò shuǐ|🖋️
+剪|jiǎn|cut (scissors)|剪纸|jiǎn zhǐ|✂️
+艺|yì|art; skill|艺术|yì shù|🎨
+丝|sī|silk; thread|丝绸|sī chóu|🧣
+绸|chóu|silk cloth|丝绸|sī chóu|🧣
+瓷|cí|porcelain|瓷器|cí qì|🏺
+神|shén|god; spirit|神话|shén huà|🧞
+仙|xiān|immortal; fairy|神仙|shén xiān|🧚
+#学习方法|Thinking and learning|🧠
+道|dào|way; road|知道|zhī dao|🛤️
+办|bàn|handle; do|办法|bàn fǎ|🛠️
+计|jì|count; plan|计划|jì huà|🗒️
+划|huà|plan; row (a boat)|计划|jì huà|📋
+标|biāo|mark; sign|目标|mù biāo|🎯
+准|zhǔn|accurate; allow|准备|zhǔn bèi|🎯
+备|bèi|prepare|准备|zhǔn bèi|🎒
+努|nǔ|strive|努力|nǔ lì|💪
+功|gōng|merit; skill|成功|chéng gōng|🏆
+失|shī|lose|失败|shī bài|📉
+败|bài|fail; defeat|失败|shī bài|😞
+错|cuò|wrong|错误|cuò wù|❌
+误|wù|mistake|错误|cuò wù|⚠️
+改|gǎi|change; correct|改正|gǎi zhèng|✏️
+提|tí|lift; raise|提高|tí gāo|📈
+容|róng|contain; allow|容易|róng yì|📦
+易|yì|easy; change|容易|róng yì|👌
+简|jiǎn|simple|简单|jiǎn dān|1️⃣
+单|dān|single; simple|简单|jiǎn dān|☝️
+复|fù|repeat; complex|复习|fù xí|🔁
+杂|zá|mixed|复杂|fù zá|🧶
+清|qīng|clear|清楚|qīng chu|🔎
+楚|chǔ|clear|清楚|qīng chu|👓
+解|jiě|untie; solve|解决|jiě jué|🔓
+决|jué|decide|决定|jué dìng|✅
+判|pàn|judge|判断|pàn duàn|⚖️
+断|duàn|break; judge|判断|pàn duàn|✂️
+较|jiào|compare; fairly|比较|bǐ jiào|⚖️
+研|yán|research; grind|研究|yán jiū|🔬
+究|jiū|investigate|研究|yán jiū|🔍
+科|kē|science; subject|科学|kē xué|🧪
+验|yàn|test; check|实验|shí yàn|🧫
+证|zhèng|prove; certificate|证明|zhèng míng|📜
+据|jù|according to|根据|gēn jù|📑
+例|lì|example|例子|lì zi|💡
+案|àn|case; answer|答案|dá àn|✅
+概|gài|general|大概|dà gài|🤷
+忆|yì|recall|记忆|jì yì|🧠
+智|zhì|wisdom|智慧|zhì huì|🦉
+慧|huì|wise|智慧|zhì huì|🦉
+#品德习惯|Good character and habits|🌟
+聪|cōng|clever|聪明|cōng ming|🧠
+笨|bèn|clumsy; slow|笨重|bèn zhòng|🐌
+诚|chéng|honest|诚实|chéng shí|🤞
+善|shàn|kind; good|善良|shàn liáng|😇
+良|liáng|good|善良|shàn liáng|💗
+耐|nài|endure|耐心|nài xīn|⏳
+细|xì|thin; careful|细心|xì xīn|🔎
+粗|cū|thick; careless|粗心|cū xīn|🤦
+专|zhuān|focused; special|专心|zhuān xīn|🎯
+注|zhù|pour; focus|注意|zhù yì|⚠️
+懒|lǎn|lazy|偷懒|tōu lǎn|🦥
+勤|qín|hardworking|勤劳|qín láo|🐝
+劳|láo|labour|劳动|láo dòng|👷
+约|yuē|agree; save|节约|jié yuē|🤝
+费|fèi|cost; waste|浪费|làng fèi|💸
+净|jìng|clean|干净|gān jìng|✨
+脏|zāng|dirty|脏乱|zāng luàn|🦠
+乱|luàn|messy|混乱|hùn luàn|🌀
+骄|jiāo|proud|骄傲|jiāo ào|🦚
+傲|ào|proud|骄傲|jiāo ào|😤
+谦|qiān|modest|谦虚|qiān xū|🙇
+虚|xū|empty; modest|谦虚|qiān xū|🫙
+互|hù|mutual|互相|hù xiāng|🔁
+助|zhù|help|帮助|bāng zhù|🤝
+享|xiǎng|enjoy; share|分享|fēn xiǎng|🍰
+合|hé|join; fit|合作|hé zuò|🤝
+孝|xiào|respect parents|孝顺|xiào shùn|👨‍👩‍👦
+顺|shùn|smooth; obey|顺利|shùn lì|👌
+顾|gù|look after|照顾|zhào gù|🤲
+负|fù|bear; carry|负责|fù zé|🎒
+坚|jiān|firm|坚持|jiān chí|💪
+持|chí|hold; keep on|坚持|jiān chí|🧗
+诺|nuò|promise|承诺|chéng nuò|🤞
+宽|kuān|wide; forgiving|宽容|kuān róng|🤗
+极|jí|extreme|积极|jī jí|⚡
+偷|tōu|steal; secretly|小偷|xiǎo tōu|🦹
+骗|piàn|cheat; lie|欺骗|qī piàn|🤥
+欺|qī|bully; cheat|欺负|qī fu|😠
+惜|xī|cherish|爱惜|ài xī|💗
+惯|guàn|habit|习惯|xí guàn|🔁
+#量词|Measure words and amounts|📏
+件|jiàn|item; piece|事件|shì jiàn|👕
+况|kuàng|situation|情况|qíng kuàng|📋
+示|shì|show|表示|biǎo shì|🪧
+达|dá|reach; express|表达|biǎo dá|💬
+条|tiáo|strip; (long things)|面条|miàn tiáo|🍜
+张|zhāng|sheet; (flat things)|一张|yì zhāng|📄
+匹|pǐ|(for horses)|一匹|yì pǐ|🐎
+座|zuò|seat; (for buildings)|座位|zuò wèi|💺
+辆|liàng|(for vehicles)|一辆|yí liàng|🚗
+份|fèn|portion; copy|一份|yí fèn|🍱
+群|qún|group; herd|一群|yì qún|🐑
+堆|duī|pile|一堆|yì duī|⛰️
+层|céng|layer; floor|一层|yì céng|🍰
+列|liè|row; line|排列|pái liè|🚃
+段|duàn|section|一段|yí duàn|📏
+篇|piān|(for essays)|一篇|yì piān|📄
+首|shǒu|head; (for songs)|一首|yì shǒu|🎶
+页|yè|page|一页|yí yè|📃
+封|fēng|seal; (for letters)|一封|yì fēng|✉️
+颗|kē|(for small round things)|一颗|yì kē|⭐
+棵|kē|(for trees)|一棵|yì kē|🌳
+株|zhū|(for plants)|一株|yì zhū|🪴
+支|zhī|(for pens)|一支|yì zhī|✏️
+册|cè|volume; booklet|手册|shǒu cè|📘
+台|tái|platform; (for machines)|一台|yì tái|💻
+届|jiè|(for sessions, years)|一届|yí jiè|🎓
+架|jià|frame; (for planes)|一架|yí jià|✈️
+艘|sōu|(for ships)|一艘|yì sōu|🚢
+顶|dǐng|top; (for hats)|山顶|shān dǐng|⛰️
+副|fù|pair; deputy|一副|yí fù|👓
+套|tào|set; cover|一套|yí tào|🧥
+阵|zhèn|burst; spell|一阵|yí zhèn|💨
+遍|biàn|time (from start to end)|一遍|yí biàn|🔁
+趟|tàng|trip|一趟|yí tàng|🚶
+圈|quān|circle; lap|一圈|yì quān|⭕
+斤|jīn|catty (half a kg)|一斤|yì jīn|⚖️
+克|kè|gram|公克|gōng kè|⚖️
+寸|cùn|inch|尺寸|chǐ cùn|📐
+量|liàng|amount|数量|shù liàng|📊
+毫|háo|milli-; fine hair|毫米|háo mǐ|📏
+#中学常用字|Secondary words|📈
+济|jì|aid; help|经济|jīng jì|💹
+展|zhǎn|unfold; develop|发展|fā zhǎn|📈
+产|chǎn|produce|生产|shēng chǎn|🏭
+品|pǐn|product; quality|产品|chǎn pǐn|📦
+质|zhì|quality; nature|质量|zhì liàng|🏅
+资|zī|capital; resources|资料|zī liào|📑
+料|liào|material|材料|cái liào|🧱
+材|cái|material|材料|cái liào|🪵
+源|yuán|source|资源|zī yuán|⛲
+技|jì|skill|技术|jì shù|🛠️
+设|shè|set up|设计|shè jì|📐
+施|shī|carry out|设施|shè shī|🏗️
+管|guǎn|manage; tube|管理|guǎn lǐ|🗂️
+活|huó|live; lively|生活|shēng huó|🌱
+效|xiào|effect|效果|xiào guǒ|✨
+响|xiǎng|sound; loud|影响|yǐng xiǎng|🔊
+增|zēng|increase|增加|zēng jiā|📈
+降|jiàng|fall; drop|下降|xià jiàng|📉
+升|shēng|rise|上升|shàng shēng|📈
+革|gé|leather; reform|改革|gǎi gé|🔄
+创|chuàng|create|创新|chuàng xīn|💡
+污|wū|dirty|污染|wū rǎn|🏭
+染|rǎn|dye; pollute|污染|wū rǎn|🎨
+危|wēi|danger|危险|wēi xiǎn|⚠️
+险|xiǎn|danger|危险|wēi xiǎn|⚠️
+救|jiù|rescue|救命|jiù mìng|🆘
+命|mìng|life; order|生命|shēng mìng|💓
+死|sǐ|die|生死|shēng sǐ|🥀
+存|cún|keep; save|存钱|cún qián|🐷
+取|qǔ|take; get|取得|qǔ dé|🫴
+获|huò|obtain; win|获得|huò dé|🏅
+奖|jiǎng|prize; reward|奖品|jiǎng pǐn|🏆
+励|lì|encourage|鼓励|gǔ lì|📣
+赞|zàn|praise|赞美|zàn měi|👍
+批|pī|criticise; batch|批评|pī píng|🗯️
+评|píng|comment; judge|评论|píng lùn|💬
+论|lùn|discuss; theory|讨论|tǎo lùn|🗣️
+讨|tǎo|discuss|讨论|tǎo lùn|💬
+议|yì|discuss; suggest|会议|huì yì|🧑‍💼
+举|jǔ|lift; raise|举手|jǔ shǒu|🙋`;
+
+/* picture → character (象形字): simple original drawings, 100×100 */
+const HZPIC={
+日:'<circle cx="50" cy="50" r="24" fill="#f6c23e"/><g stroke="#f6a93e" stroke-width="5" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g>',
+月:'<path d="M62 10A40 40 0 1 0 62 90A48 48 0 0 1 62 10Z" fill="#f2d16b"/><circle cx="40" cy="40" r="3" fill="#e2b84a"/><circle cx="34" cy="60" r="4" fill="#e2b84a"/>',
+山:'<path d="M6 86L28 44L40 60L54 16L68 52L78 38L94 86Z" fill="#7fae6e"/>',
+水:'<g fill="none" stroke="#3c8dde" stroke-width="6" stroke-linecap="round"><path d="M50 8c-12 14 12 22 0 38s12 26 0 46"/><path d="M24 22c-8 10 8 16 0 26s8 16 0 26"/><path d="M76 22c-8 10 8 16 0 26s8 16 0 26"/></g>',
+火:'<path d="M50 6C62 26 80 36 74 62C70 82 58 92 50 92C38 92 24 82 26 62C27 50 34 44 38 34C40 46 44 50 48 52C46 36 44 22 50 6Z" fill="#f07b2c"/><path d="M50 50C56 60 62 66 60 76C58 84 54 88 50 88C44 88 40 82 41 76C42 68 48 64 50 50Z" fill="#f9c74f"/>',
+木:'<rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="26" fill="#5fae5a"/><path d="M50 88l-16 6M50 88l16 6" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>',
+林:'<g transform="translate(-22 6) scale(.8)"><rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="24" fill="#5fae5a"/></g><g transform="translate(38 6) scale(.8)"><rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="24" fill="#4f9d4c"/></g>',
+森:'<g transform="translate(25 0) scale(.5)"><rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="24" fill="#4f9d4c"/></g><g transform="translate(0 46) scale(.5)"><rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="24" fill="#5fae5a"/></g><g transform="translate(50 46) scale(.5)"><rect x="45" y="44" width="10" height="44" rx="3" fill="#8a5a33"/><circle cx="50" cy="34" r="24" fill="#6dbb5f"/></g>',
+人:'<g fill="none" stroke="#c0704a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="16" r="9" fill="#f3c9a8" stroke="none"/><path d="M54 28L48 58L30 90M48 58L68 90M52 36L34 52M52 36L66 54"/></g>',
+大:'<g fill="none" stroke="#c0704a" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="16" r="9" fill="#f3c9a8" stroke="none"/><path d="M50 28V58M12 40L50 36L88 40M50 58L26 92M50 58L74 92"/></g>',
+口:'<path d="M14 50C24 30 76 30 86 50C76 74 24 74 14 50Z" fill="#e2585b"/><path d="M22 50C34 42 66 42 78 50C66 60 34 60 22 50Z" fill="#7a1f2b"/>',
+目:'<path d="M8 50C26 22 74 22 92 50C74 78 26 78 8 50Z" fill="#fff" stroke="#444" stroke-width="4"/><circle cx="50" cy="50" r="17" fill="#6b4a2b"/><circle cx="50" cy="50" r="8" fill="#111"/><circle cx="45" cy="45" r="3" fill="#fff"/>',
+耳:'<path d="M40 12C70 8 84 30 78 52C74 66 62 68 60 80C58 92 44 94 38 84" fill="#f3c9a8" stroke="#c08a64" stroke-width="5" stroke-linecap="round"/><path d="M48 30C62 28 68 40 62 50C58 56 52 54 54 64" fill="none" stroke="#c08a64" stroke-width="4" stroke-linecap="round"/>',
+手:'<path d="M30 92V56L18 40C14 34 22 28 27 34L34 44V16C34 9 43 9 43 16V40V10C43 3 52 3 52 10V40V14C52 7 61 7 61 14V44V24C61 17 70 17 70 24V66C70 82 60 92 48 92Z" fill="#f3c9a8" stroke="#c08a64" stroke-width="3"/>',
+心:'<path d="M50 88C20 66 8 50 8 34C8 20 18 12 30 12C40 12 46 18 50 26C54 18 60 12 70 12C82 12 92 20 92 34C92 50 80 66 50 88Z" fill="#e2585b"/>',
+田:'<rect x="10" y="10" width="80" height="80" rx="4" fill="#9ccc65" stroke="#6b8e23" stroke-width="5"/><path d="M50 10V90M10 50H90" stroke="#6b8e23" stroke-width="5"/><g stroke="#4c7a1a" stroke-width="3" stroke-linecap="round"><path d="M22 22v14M32 22v14M62 22v14M72 22v14M22 62v14M32 62v14M62 62v14M72 62v14"/></g>',
+雨:'<path d="M22 46C10 46 10 28 24 28C26 16 44 12 52 22C60 12 80 18 78 32C90 32 90 46 78 46Z" fill="#b0bec5"/><g stroke="#3c8dde" stroke-width="5" stroke-linecap="round"><path d="M28 58l-4 10M48 58l-4 10M68 58l-4 10M38 76l-4 10M58 76l-4 10"/></g>',
+云:'<path d="M20 70C4 70 4 46 22 46C22 28 46 22 56 36C64 24 86 30 84 48C98 50 96 70 82 70Z" fill="#e3edf5" stroke="#90a4ae" stroke-width="4"/>',
+门:'<rect x="12" y="12" width="76" height="80" rx="4" fill="#a1683a"/><rect x="18" y="20" width="30" height="66" fill="#c98c5a"/><rect x="52" y="20" width="30" height="66" fill="#c98c5a"/><circle cx="44" cy="54" r="3" fill="#f6c23e"/><circle cx="56" cy="54" r="3" fill="#f6c23e"/>',
+车:'<rect x="34" y="30" width="32" height="40" rx="4" fill="#e57373"/><rect x="8" y="16" width="14" height="68" rx="4" fill="#555"/><rect x="78" y="16" width="14" height="68" rx="4" fill="#555"/><path d="M22 50H78" stroke="#555" stroke-width="6"/>',
+舟:'<path d="M6 58H94L80 80H20Z" fill="#a1683a"/><path d="M50 58V12" stroke="#6d4c41" stroke-width="4"/><path d="M52 14L82 52H52Z" fill="#fff" stroke="#90a4ae" stroke-width="3"/><path d="M4 90c10-6 18 6 28 0s18 6 28 0s18 6 28 0" fill="none" stroke="#3c8dde" stroke-width="4"/>',
+刀:'<path d="M20 14L74 68L62 80L14 24Z" fill="#cfd8dc" stroke="#78909c" stroke-width="3"/><path d="M66 72L82 88" stroke="#6d4c41" stroke-width="12" stroke-linecap="round"/>',
+马:'<path d="M20 44C20 34 32 30 46 32L64 30L70 14L80 18L86 34L76 40L74 50C74 58 66 60 60 60H30C24 60 20 54 20 44Z" fill="#a1683a"/><path d="M28 58V88M40 60V88M60 60V88M70 56V86" stroke="#6d4c41" stroke-width="6" stroke-linecap="round"/><path d="M20 44C12 50 10 62 14 70" stroke="#6d4c41" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M64 30C66 22 70 18 74 16" stroke="#3e2723" stroke-width="5" fill="none"/>',
+鸟:'<ellipse cx="48" cy="54" rx="28" ry="20" fill="#4fa3e0"/><circle cx="72" cy="34" r="13" fill="#4fa3e0"/><path d="M84 32L96 36L84 40Z" fill="#f6a93e"/><circle cx="75" cy="31" r="3" fill="#111"/><path d="M28 50C36 40 56 40 60 54C50 62 36 62 28 50Z" fill="#2f7fbf"/><path d="M22 54L4 46L10 62Z" fill="#2f7fbf"/><path d="M42 74V88M54 74V88" stroke="#f6a93e" stroke-width="4"/>',
+鱼:'<path d="M14 50C28 26 62 26 76 50C62 74 28 74 14 50Z" fill="#f08a5d"/><path d="M74 50L94 32V68Z" fill="#e5673a"/><circle cx="30" cy="46" r="4" fill="#111"/><path d="M44 36C50 44 50 56 44 64M54 36C60 44 60 56 54 64" stroke="#e5673a" stroke-width="3" fill="none"/>',
+牛:'<path d="M26 30C26 54 34 80 50 80C66 80 74 54 74 30Z" fill="#a1683a"/><path d="M26 32C14 30 8 20 10 10C16 20 22 22 30 24M74 32C86 30 92 20 90 10C84 20 78 22 70 24" stroke="#e0d5c1" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="70" rx="14" ry="9" fill="#e7b9a0"/><circle cx="40" cy="44" r="4" fill="#111"/><circle cx="60" cy="44" r="4" fill="#111"/>',
+羊:'<circle cx="50" cy="58" r="24" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="3"/><path d="M30 42C16 36 14 18 28 16C38 16 40 28 32 30M70 42C84 36 86 18 72 16C62 16 60 28 68 30" stroke="#a1887f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="42" cy="56" r="3.5" fill="#111"/><circle cx="58" cy="56" r="3.5" fill="#111"/><ellipse cx="50" cy="70" rx="7" ry="5" fill="#f3c9a8"/>',
+虫:'<path d="M14 70C14 40 40 40 44 60C48 80 72 82 78 60C82 44 70 32 60 38" fill="none" stroke="#7cb342" stroke-width="14" stroke-linecap="round"/><circle cx="60" cy="38" r="10" fill="#7cb342"/><circle cx="57" cy="35" r="3" fill="#111"/>',
+竹:'<g stroke="#43a047" stroke-width="8" stroke-linecap="round"><path d="M34 92V10M66 92V16"/></g><g stroke="#2e7d32" stroke-width="3"><path d="M30 34h8M30 62h8M62 40h8M62 70h8"/></g><g fill="#66bb6a"><path d="M34 34C20 30 10 22 8 14C20 16 30 22 34 34Z"/><path d="M66 40C80 36 90 28 92 20C80 22 70 28 66 40Z"/><path d="M34 62C46 56 54 48 56 40C44 44 36 52 34 62Z"/></g>',
+米:'<path d="M50 10V90M10 50H90" stroke="#bfa77a" stroke-width="4"/><g fill="#f5ecd2" stroke="#bfa77a" stroke-width="2"><ellipse cx="28" cy="28" rx="7" ry="11" transform="rotate(-40 28 28)"/><ellipse cx="72" cy="28" rx="7" ry="11" transform="rotate(40 72 28)"/><ellipse cx="28" cy="72" rx="7" ry="11" transform="rotate(40 28 72)"/><ellipse cx="72" cy="72" rx="7" ry="11" transform="rotate(-40 72 72)"/></g>',
+上:'<path d="M10 80H90" stroke="#795548" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="40" r="12" fill="#f6c23e"/><path d="M50 72V58M42 64L50 56L58 64" stroke="#3c8dde" stroke-width="4" fill="none" stroke-linecap="round"/>',
+下:'<path d="M10 20H90" stroke="#795548" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="62" r="12" fill="#3c8dde"/><path d="M50 28V42M42 36L50 44L58 36" stroke="#f07b2c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+子:'<circle cx="50" cy="24" r="16" fill="#f3c9a8"/><path d="M34 46C40 40 60 40 66 46L62 88H38Z" fill="#81c784"/><path d="M34 52L14 44M66 52L86 44" stroke="#f3c9a8" stroke-width="8" stroke-linecap="round"/><circle cx="44" cy="22" r="2.5" fill="#111"/><circle cx="56" cy="22" r="2.5" fill="#111"/>',
+石:'<path d="M10 10H90V22H30L20 40" stroke="#8d6e63" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 86C22 86 20 70 30 62C38 54 62 52 70 62C80 72 76 86 66 86Z" fill="#9e9e9e"/>',
+};
+
+/* ---------- 汉字 1000: picture characters with sound, writing and spaced review ---------- */
+const HZ=[],HZL=[];
+(()=>{let L=null;HZRAW.split('\n').forEach(ln=>{if(!ln.trim())return;if(ln[0]==='#'){const [t,en,e]=ln.slice(1).split('|');L={t,en,e,i:HZL.length,cs:[]};HZL.push(L);return}
+  const [c,py,m,w,wp,e]=ln.split('|');const o={c,py,m,w,wp,e:e||'',L:L.i,n:HZ.length};HZ.push(o);L.cs.push(o)})})();
+const HZM={};HZ.forEach(o=>{HZM[o.c]=o;if(!PYC[o.c])PYC[o.c]=o.py});
+const HZI=[0,1,2,4,8,16],HZ_FONT='"Kaiti SC","STKaiti","KaiTi","Kaiti TC","BiauKai","PingFang SC","Microsoft YaHei",serif';
+const hzMastered=K=>Object.values((K||S).hz||{}).filter(e=>e[0]>=3).length;
+const hzE=c=>(S.hz&&S.hz[c])||null,hzB=c=>{const e=hzE(c);return e?e[0]:0};
+const dBetween=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const hzDue=()=>HZ.filter(o=>{const e=hzE(o.c);return e&&e[0]>0&&e[0]<6&&dBetween(e[1],dk())>=HZI[e[0]]});
+const hzNew=n=>HZ.filter(o=>!hzE(o.c)).slice(0,n);
+const hzPic=(o,big)=>HZPIC[o.c]?`<svg viewBox="0 0 100 100" class="hzsvg" aria-hidden="true">${HZPIC[o.c]}</svg>`:o.e?`<span class="hzemo${big?' big':''}" aria-hidden="true">${o.e}</span>`:`<span class="hzemo ph${big?' big':''}" aria-hidden="true">${esc(o.c)}</span>`;
+let HV={v:'home'},HW=null;
+
+/* ---------- views ---------- */
+function renderHz(force){const box=$('hzBox');if(!box||!role)return;if(!force&&HV.v!=='home'&&HV.v!=='lesson')return;stopWriter();
+  box.innerHTML=HV.v==='home'?hzHome():HV.v==='lesson'?hzLesson():HV.v==='card'?hzCard():HV.v==='quiz'?hzQuiz():HV.v==='done'?hzDone():'';
+  if(HV.v==='card')setTimeout(()=>hzWriteMode(HV.wm||'show'),0);
+  if(HV.v==='quiz'&&HV.q[HV.i]&&HV.q[HV.i].k==='snd'&&!HV.ans)setTimeout(()=>sayZh(HV.q[HV.i].o.c),250)}
+function hzHome(){const known=hzMastered(),seen=Object.keys(S.hz||{}).length,due=hzDue().length,nw=hzNew(5);
+  const tiles=HZL.map(L=>{const k=L.cs.filter(o=>hzB(o.c)>=3).length,s=L.cs.filter(o=>hzE(o.c)).length;
+    return `<button class="hztile" data-hzl="${L.i}"><span class="hzt-e">${L.e}</span><b>${L.i+1}. ${esc(L.t)}</b><span class="muted">${esc(L.en)}</span><span class="hzbar"><i style="width:${k/40*100}%"></i><i class="s" style="width:${Math.max(0,s-k)/40*100}%"></i></span><span class="muted sm2">${k}/40 mastered</span></button>`}).join('');
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">汉字 1000 <span class="muted" style="font-weight:400;font-size:14px">Picture characters</span></h3><span class="muted">${known} / 1000</span></div>
+    <div class="hzbar big"><i style="width:${known/10}%"></i><i class="s" style="width:${Math.max(0,seen-known)/10}%"></i></div>
+    <p class="muted" style="margin:6px 0 10px"><b style="color:var(--hi)">${known}</b> mastered · ${seen-known} learning · ${due} due for review today</p>
+    <div class="row">${nw.length?`<button data-hzgo="learn">▶ Learn ${nw.length} new</button>`:''}${due?`<button class="${nw.length?'ghost':''}" data-hzgo="review">🔁 Review ${due}</button>`:''}${seen>=4?'<button class="ghost" data-hzgo="mix">🎲 Mixed game</button>':''}</div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">A character is mastered after you get it right in 3 separate sessions, spread over days. Missed ones come back the next day.</p></div>
+    <div class="hztiles">${tiles}</div>`}
+function hzLesson(){const L=HZL[HV.L];
+  return `<div class="qbar"><button class="ghost sm" data-hzback="home">← 汉字 1000</button><b>${L.e} ${esc(L.t)} · ${esc(L.en)}</b></div>
+    <div class="row" style="margin:10px 0"><button data-hzgo="lcards">📖 Study cards</button><button class="ghost" data-hzgo="lquiz">🎯 Quiz this set</button></div>
+    <div class="hzgrid">${L.cs.map((o,j)=>{const b=hzB(o.c),st=b>=3?'ok':hzE(o.c)?'mid':'';return `<button class="hzc ${st}" data-hzc="${esc(o.c)}" aria-label="${esc(o.c)} ${esc(o.py)} ${esc(o.m)}"><span class="hzc-e">${o.e||''}</span><span class="hzc-p">${esc(o.py)}</span><span class="hzc-c">${esc(o.c)}</span>${st==='ok'?'<span class="hzc-k">✓</span>':''}</button>`}).join('')}</div>`}
+function hzCard(){const list=HV.list,o=HZM[list[HV.i]],L=HZL[o.L],b=hzB(o.c);
+  const pic=HZPIC[o.c]?`<div class="hzorigin"><svg viewBox="0 0 100 100" class="hzsvg" aria-hidden="true">${HZPIC[o.c]}</svg><span class="hzarrow">→</span><span class="hzbigc">${esc(o.c)}</span></div><p class="muted" style="text-align:center;margin:0">象形字 · this character began as a picture</p>`:`<div class="hzorigin">${hzPic(o,1)}</div>`;
+  return `<div class="qbar"><button class="ghost sm" data-hzback="${HV.from||'home'}">← Back</button><b>${HV.i+1} / ${list.length}</b><span class="muted">${esc(L.t)}</span></div>
+   <div class="hzcard">${pic}
+    <div class="hzmain"><div class="hzpy">${esc(o.py)}</div><div class="hzgridbox" id="hzW"><span class="hzglyph">${esc(o.c)}</span></div>
+      <div class="row" style="justify-content:center;margin-top:8px"><button class="sm" data-hzsay="${esc(o.c)}">🔊 Say it</button><button class="ghost sm" data-hzw="show">✍️ Stroke order</button><button class="ghost sm" data-hzw="quiz">✏️ Write it</button><button class="ghost sm" data-hzw="trace">👆 Trace</button><button class="ghost sm" data-hzw="clear">🧽 Clear</button></div>
+      <p class="muted" id="hzWmsg" style="text-align:center;font-size:13px;min-height:18px;margin:6px 0 0"></p></div>
+    <p class="hzmean">${esc(o.m)}</p>
+    <div class="hzword"><span class="hzwc">${esc(o.w)}</span><span class="hzwp">${esc(o.wp)}</span><button class="ghost sm" data-hzsay="${esc(o.w)}" aria-label="Say the word">🔊</button></div>
+    <p class="muted" style="text-align:center;margin:6px 0 0">${b>=3?'✓ Mastered':hzE(o.c)?'Learning · box '+b+' of 3':'New character'}</p></div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="ghost" data-hznav="-1" ${HV.i?'':'disabled'}>‹ Prev</button>
+    ${hzE(o.c)?'':`<button class="ghost" data-hzmark="${esc(o.c)}">I've seen it</button>`}
+    ${HV.i<list.length-1?'<button data-hznav="1">Next ›</button>':HV.quizAfter?'<button data-hzgo="qafter">Quiz me on these 🎯</button>':'<button data-hzback="'+(HV.from||'home')+'">Done</button>'}</div>`}
+function hzQuiz(){const q=HV.q[HV.i],o=q.o,a=HV.ans;
+  let prompt='';
+  if(q.k==='pic')prompt=`<div class="hzqpic">${hzPic(o,1)}</div><p class="hzqtxt">Which character means <b>${esc(o.m)}</b>?</p>`;
+  else if(q.k==='snd')prompt=`<div class="hzqpic"><button class="hzbigspk" data-hzsay="${esc(o.c)}" aria-label="Play the sound again">🔊</button></div><p class="hzqtxt">Listen. Which character is it?</p>`;
+  else if(q.k==='py')prompt=`<div class="hzqpic"><span class="hzbigc">${esc(o.c)}</span></div><p class="hzqtxt">How do you read this character?</p>`;
+  else prompt=`<div class="hzqpic"><span class="hzbigc">${esc(o.c)}</span></div><p class="hzqtxt">What does it mean?</p>`;
+  const opts=q.opts.map((t,j)=>{const cls=a?(j===q.a?'ok':j===a.pick?'bad':''):'';const lab=(q.k==='pic'||q.k==='snd')?`<span class="hzoc">${esc(t)}</span>`:esc(t);return `<button class="opt hzopt ${cls}" data-hzans="${j}" ${a?'disabled':''}>${lab}</button>`}).join('');
+  const fb=a?`<div class="hzfb ${a.ok?'ok':'bad'}"><b>${a.ok?'Correct!':'Not quite.'}</b> ${esc(o.c)} <b>${esc(o.py)}</b> · ${esc(o.m)} · ${esc(o.w)} (${esc(o.wp)}) <button class="ghost sm" data-hzsay="${esc(o.w)}">🔊</button></div><button data-hznext="1" style="margin-top:10px">${HV.i<HV.q.length-1?'Next ›':'See results'}</button>`:'';
+  return `<div class="qbar"><button class="ghost sm" data-hzquit="1">Quit</button><b>${esc(HV.title)}</b><span class="muted">${HV.i+1} / ${HV.q.length}</span></div>
+    <div class="bar" style="margin:6px 0 12px"><i style="width:${HV.i/HV.q.length*100}%"></i></div>${prompt}<div class="hzopts ${q.k==='pic'||q.k==='snd'?'chars':''}">${opts}</div>${fb}`}
+function hzDone(){const r=HV.result;return `<div class="card" style="text-align:center"><p style="font-size:46px;margin:0">${r.ok===r.n?'🏆':r.ok>=r.n*.7?'🌟':'💪'}</p><h3>${r.ok} / ${r.n} correct</h3>
+  ${r.nm?`<p><b>${r.nm}</b> character${r.nm>1?'s':''} newly mastered!</p>`:''}<p class="muted">${esc(r.msg||'')}</p>
+  ${r.miss.length?`<p>Practise again: ${r.miss.map(c=>`<button class="ghost sm" data-hzc="${esc(c)}">${esc(c)}</button>`).join(' ')}</p>`:''}
+  <div class="row" style="justify-content:center"><button data-hzback="home">Back to 汉字 1000</button>${HV.L!=null?'<button class="ghost" data-hzback="lesson">Back to the set</button>':''}</div></div>`}
+
+/* ---------- quiz building ---------- */
+function hzMakeQuiz(chars,title,L){const pool=chars.map(c=>HZM[c]).filter(Boolean),q=[];
+  shuffle(pool).slice(0,10).forEach((o,i)=>{const kinds=['pic','snd','py','mean'];const k=kinds[(i+Math.floor(Math.random()*4))%4];
+    const near=shuffle(HZL[o.L].cs.filter(x=>x.c!==o.c)).concat(shuffle(HZ.filter(x=>x.L!==o.L)).slice(0,20));
+    const val=x=>k==='py'?x.py:k==='mean'?x.m:x.c,seen=new Set([val(o)]),d=[];
+    for(const x of near){const v=val(x);if(!seen.has(v)){seen.add(v);d.push(v)}if(d.length===3)break}
+    const opts=shuffle([val(o),...d]);q.push({o,k,opts,a:opts.indexOf(val(o))})});
+  HV={v:'quiz',q,i:0,ans:null,res:{},title,t0:Date.now(),L:L??null};renderHz(1);scrollTo(0,0)}
+async function hzFinish(){const r=Object.entries(HV.res),ok=r.filter(x=>x[1]).length,before=hzMastered();
+  const L=HV.L;await act('hzS',{r:r.map(([c,v])=>[c,v?1:0]),ok,n:r.length,secs:Math.round((Date.now()-HV.t0)/1000)});
+  HV={v:'done',L,result:{ok,n:r.length,nm:Math.max(0,hzMastered()-before),miss:r.filter(x=>!x[1]).map(x=>x[0]),msg:ok?'+'+Math.min(40,ok*2)+' XP and more for new mastered characters':''}};renderHz(1);scrollTo(0,0)}
+
+/* ---------- writing: stroke order (online) or tracing (offline) ---------- */
+let HWP=null;
+function loadHW(){if(window.HanziWriter)return Promise.resolve(true);if(HWP)return HWP;
+  HWP=new Promise(res=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hanzi-writer@3/dist/hanzi-writer.min.js';s.async=true;
+    const t=setTimeout(()=>res(false),9000);s.onload=()=>{clearTimeout(t);res(!!window.HanziWriter)};s.onerror=()=>{clearTimeout(t);HWP=null;res(false)};document.head.appendChild(s)});return HWP}
+function stopWriter(){if(HW&&HW.w){try{HW.w.cancelQuiz&&HW.w.cancelQuiz()}catch(e){}}HW=null}
+async function hzWriteMode(mode){if(mode==='clear'){if(HW&&HW.trace)HW.clear();else if(HW&&HW.w)hzWriteMode(HV.wm||'show');return}HV.wm=mode;const el=$('hzW'),msg=$('hzWmsg');if(!el)return;const c=HZM[HV.list[HV.i]].c;stopWriter();
+  if(mode==='trace')return hzTrace(el,c,msg);
+  if(mode==='show'&&!window.HanziWriter&&!HWP){el.innerHTML=`<span class="hzglyph">${esc(c)}</span>`;loadHW();return}
+  msg.textContent='Loading strokes…';const ok=await loadHW();if(!$('hzW')||HZM[HV.list[HV.i]].c!==c)return;
+  if(!ok){msg.textContent='Stroke order needs the internet. Trace the character instead:';return hzTrace(el,c,msg)}
+  el.innerHTML='';const sz=Math.min(240,el.clientWidth||240);let failed=false;
+  const w=HanziWriter.create(el,c,{width:sz,height:sz,padding:12,showOutline:true,strokeColor:'#0e5a47',radicalColor:'#d9534f',outlineColor:'#d8e2dc',highlightColor:'#f6a93e',drawingColor:'#0e5a47',drawingWidth:22,strokeAnimationSpeed:1,delayBetweenStrokes:250,showCharacter:mode!=='quiz',
+    onLoadCharDataError:()=>{failed=true;msg.textContent='No stroke data for this character. Trace it instead:';hzTrace(el,c,msg)}});
+  HW={w,c};if(failed)return;
+  if(mode==='show'){msg.textContent='Watch the strokes in order. Red shows the radical.';w.animateCharacter()}
+  else{msg.textContent='Write it stroke by stroke. A hint appears after 2 misses.';let miss=0;
+    w.quiz({showHintAfterMisses:2,onMistake:()=>{miss++},onComplete:s=>{const m=s.totalMistakes;msg.textContent=m===0?'Perfect writing! 🌟':m<4?'Well done! '+m+' small slip'+(m>1?'s':'')+'.':'Done. Try again to make it smoother.';if(m<4)sayZh(c)}})}}
+function hzTrace(el,c,msg){const sz=Math.min(260,(el.clientWidth||260));el.innerHTML=`<canvas width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px;touch-action:none"></canvas>`;
+  const cv=el.firstChild,x=cv.getContext('2d');x.scale(2,2);
+  const bg=()=>{x.clearRect(0,0,sz,sz);x.font=`${sz*.78}px ${HZ_FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(14,90,71,.16)';x.fillText(c,sz/2,sz*.53)};bg();
+  x.lineCap='round';x.lineJoin='round';let dn=false;
+  const p=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*sz/r.width,(e.clientY-r.top)*sz/r.height]};
+  cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const[a,b]=p(e);x.beginPath();x.moveTo(a,b);x.strokeStyle='#0e5a47';x.lineWidth=sz/18};
+  cv.onpointermove=e=>{if(!dn)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke()};cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+  if(msg&&!msg.textContent)msg.textContent='Trace over the grey character with your finger.';
+  HW={trace:true,clear:bg}}
+
+/* ---------- events ---------- */
+if(typeof document!=='undefined'&&document.addEventListener){
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!role)return;const D=b.dataset;
+  if(D.hzsay!==undefined){sayZh(D.hzsay,b);return}
+  if(D.hzl!==undefined){HV={v:'lesson',L:+D.hzl};renderHz(1);scrollTo(0,$('hzBox').offsetTop-70);return}
+  if(D.hzback){if(D.hzback==='lesson'&&HV.L!=null)HV={v:'lesson',L:HV.L};else if(D.hzback==='lesson'&&HV.list)HV={v:'lesson',L:HZM[HV.list[0]].L};else HV={v:'home'};renderHz(1);return}
+  if(D.hzc){const o=HZM[D.hzc];if(!o)return;const inLesson=HV.v==='lesson';HV={v:'card',list:inLesson?HZL[o.L].cs.map(x=>x.c):[o.c],i:inLesson?HZL[o.L].cs.indexOf(o):0,from:'lesson',L:o.L};renderHz(1);scrollTo(0,$('hzBox').offsetTop-70);return}
+  if(D.hznav){HV.i=Math.max(0,Math.min(HV.list.length-1,HV.i+ +D.hznav));HV.wm='show';renderHz(1);return}
+  if(D.hzw){hzWriteMode(D.hzw);return}
+  if(D.hzmark){await act('hzS',{r:[[D.hzmark,1]],self:1,ok:0,n:1,secs:0});if(HV.v==='card')renderHz(1);return}
+  if(D.hzgo){const g=D.hzgo;
+    if(g==='learn'){const n=hzNew(5).map(o=>o.c);if(!n.length)return toast('You have met all 1000 characters!');HV={v:'card',list:n,i:0,from:'home',quizAfter:1,L:HZM[n[0]].L};renderHz(1)}
+    else if(g==='review'){const d=shuffle(hzDue()).slice(0,10).map(o=>o.c);if(!d.length)return toast('Nothing due. Learn some new characters!');hzMakeQuiz(d,'Review')}
+    else if(g==='mix'){const s=shuffle(Object.keys(S.hz||{})).slice(0,10);if(s.length<4)return toast('Learn a few characters first.');hzMakeQuiz(s,'Mixed game')}
+    else if(g==='lcards'){const L=HZL[HV.L];const first=Math.max(0,L.cs.findIndex(o=>!hzE(o.c)));HV={v:'card',list:L.cs.map(o=>o.c),i:first,from:'lesson',L:L.i};renderHz(1)}
+    else if(g==='lquiz'){const L=HZL[HV.L];const seen=L.cs.filter(o=>hzE(o.c)&&hzB(o.c)<3),pick=(seen.length>=6?seen:L.cs).map(o=>o.c);hzMakeQuiz(pick,L.t+' quiz',L.i)}
+    else if(g==='qafter'){hzMakeQuiz(HV.list.slice(),'New characters',HV.L)}
+    if(cfg.ui.tab!=='chinese'){cfg.ui.tab='chinese';saveUI()}scrollTo(0,$('hzBox')?$('hzBox').offsetTop-70:0);return}
+  if(D.hzans!==undefined&&HV.v==='quiz'&&!HV.ans){const q=HV.q[HV.i],pick=+D.hzans,ok=pick===q.a;HV.ans={pick,ok};
+    HV.res[q.o.c]=(HV.res[q.o.c]===undefined?true:HV.res[q.o.c])&&ok;if(ok)sayZh(q.o.c);renderHz(1);return}
+  if(D.hznext){if(HV.i<HV.q.length-1){HV.i++;HV.ans=null;renderHz(1)}else hzFinish();return}
+  if(D.hzquit){if(Object.keys(HV.res).length&&confirm('Save the answers so far?'))return hzFinish();HV=HV.L!=null?{v:'lesson',L:HV.L}:{v:'home'};renderHz(1);return}
+});
+}
+
 /* ---------- views ---------- */
 const day=()=>S.log[dk()]||{};
 function streak(){let n=0,d=new Date();const on=k=>{const l=S.log[k];return l&&(l.f||l.cn||l.hw||l.ls)};if(!on(dk(d)))d.setDate(d.getDate()-1);while(on(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -2451,7 +3676,7 @@ function render(){
   $('capNote').textContent='Earned from focus sessions. Daily limit: '+(S.cap>=9999?'none':S.cap+' min')+', used today: '+usedOnS(S,dk())+' min.';
   $('notes').innerHTML=S.notes.filter(n=>n.d>=wkK).slice(-2).reverse().map(n=>`<div class="note"><b>From your parents</b> · ${fmtD(n.d)}${n.x?` · +${+n.x} XP`:''}<br>${esc(n.t)}</div>`).join('');
   $('rqList').innerHTML=S.redeemed.slice(-5).reverse().map(r=>`<li><span class="txt">${esc(r.n)}</span><span class="tag">${r.st==='pending'?'Waiting for parent':r.st==='given'?'Approved':'Declined · refunded'}</span></li>`).join('');
-  renderLearn();renderFiles();clearTimeout(render.fc);render.fc=setTimeout(fCleanup,4000);
+  renderLearn();renderFiles();renderHz();clearTimeout(render.fc);render.fc=setTimeout(fCleanup,4000);
   renderRc();if(role==='parent')renderParent();renderTimer()}
 const last7=()=>[...Array(7)].map((_,i)=>dk(new Date(Date.now()-(6-i)*864e5)));
 const usedOn=k=>usedOnS(S,k);
